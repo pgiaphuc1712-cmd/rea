@@ -134,7 +134,7 @@
 
   <div id="hud" class="hidden">
     <button type="button" id="btn-menu" aria-label="Open menu">☰</button>
-    <div id="hint">W A S D drive · Space handbrake · Shift nitro · C camera · R reset · Esc menu</div>
+    <div id="hint">W A S D drive · Space handbrake · Shift nitro · C camera · L lights · R reset · Esc menu</div>
     <div id="speedo">
       <div id="hud-surface">Grass</div>
       <div class="speed-row"><span id="hud-speed">0</span><span class="unit">km/h</span><span id="hud-gear">1</span></div>
@@ -175,7 +175,7 @@
         <button type="button" data-tod="golden" aria-pressed="true">Golden hour</button>
         <button type="button" data-tod="dusk" aria-pressed="false">Dusk</button>
       </div>
-      <p class="keys-hint">W A S D / arrows — drive · Space — handbrake · Shift — nitro · C — camera · R — reset car · Esc — pause menu</p>
+      <p class="keys-hint">W A S D / arrows — drive · Space — handbrake · Shift — nitro · C — camera · L — lights · R — reset car · Esc — pause menu</p>
     </div>
   </div>
 
@@ -206,6 +206,7 @@
         <button type="button" id="tgl-assists" aria-pressed="true">Driving assists</button>
         <button type="button" id="tgl-wet" aria-pressed="false">Wet surface</button>
         <button type="button" id="tgl-substep" aria-pressed="false">500 Hz physics</button>
+        <button type="button" id="tgl-lights" aria-pressed="true">Lights (L)</button>
       </div>
       <div class="pause-actions">
         <button type="button" id="btn-reset-car">Reset car</button>
@@ -341,6 +342,7 @@ let substep = false;
 let freeRoam = true;
 let finished = false;
 let gameState = 'menu';
+let lightsOn = true;
 let menuAngle = 0.6;
 let camMode = 0;
 let todIndex = 0;
@@ -744,12 +746,12 @@ function updateVehicle(alpha, time) {
     if (w.front) w.steerG.rotation.y = car.wheelAngle;
     w.spin.rotation.x = wheelSpin;
   }
-  carMesh.tailMat.emissiveIntensity = car.braking ? 3.2 : 0.9;
+  carMesh.tailMat.emissiveIntensity = car.braking ? 3.4 : (lightsOn ? 1.5 : 0.55);
   carMesh.flame.visible = car.nitroTicks > 0;
   if (carMesh.flame.visible) carMesh.flame.scale.set(1, 1, 0.8 + Math.random() * 0.7);
-  const hl = world.state.headlightFactor * 220;
-  for (const s of carMesh.headlights) s.intensity = hl;
-  carMesh.headMat.emissiveIntensity = 0.7 + world.state.headlightFactor * 2.2;
+  const lf = lightsOn ? Math.max(world.state.headlightFactor, 0.55) : 0;
+  for (const s of carMesh.headlights) s.intensity = lf * 300;
+  carMesh.headMat.emissiveIntensity = lightsOn ? 1.1 + lf * 2.8 : 0.35;
 
   world.sun.position.set(x + world.state.sunDir.x * 170, world.state.sunDir.y * 170 + y, z + world.state.sunDir.z * 170);
   world.sun.target.position.set(x, y, z);
@@ -861,6 +863,7 @@ window.addEventListener('keydown', (e) => {
   if (gameState !== 'drive') return;
   if (k === 'r') reset();
   if (k === 'c') camMode = (camMode + 1) % 4;
+  if (k === 'l') { lightsOn = !lightsOn; syncToggle('tgl-lights', lightsOn); }
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur', () => keys.clear());
@@ -954,6 +957,10 @@ $('tgl-wet').addEventListener('click', () => {
 $('tgl-substep').addEventListener('click', () => {
   substep = !substep;
   syncToggle('tgl-substep', substep);
+});
+$('tgl-lights').addEventListener('click', () => {
+  lightsOn = !lightsOn;
+  syncToggle('tgl-lights', lightsOn);
 });
 document.querySelectorAll('[data-touch]').forEach((btn) => {
   const name = btn.dataset.touch;

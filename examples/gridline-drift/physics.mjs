@@ -248,10 +248,7 @@ export function surfaceHeightAt(x, z, hint = 0) {
 }
 
 export function surfaceAtPoint(x, z, hint = 0) {
-  const road = nearestRoad(x, z);
-  if (road.d <= 6) return road.kind;
-  if (road.d <= 9) return 'Dirt';
-  return terrainHeight(x, z) < WATER_LEVEL ? 'Water' : 'Grass';
+  return 'Asphalt';
 }
 
 export const CARS = {

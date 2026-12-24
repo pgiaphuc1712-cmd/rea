@@ -285,7 +285,7 @@ export function buildCar(carId) {
 
   const headlights = [];
   for (const x of [-0.55, 0.55]) {
-    const spot = new THREE.SpotLight(0xffe9bb, 0, 65, 0.42, 0.5, 1.1);
+    const spot = new THREE.SpotLight(0xffe9bb, 0, 85, 0.46, 0.55, 1.15);
     spot.position.set(x, 0.62, -2.2);
     const target = new THREE.Object3D();
     target.position.set(x * 1.4, 0.05, -26);
@@ -313,14 +313,14 @@ export const TIME_PRESETS = {
     sunColor: 0xfff3dd, sunIntensity: 3.1,
     hemiSky: 0xbfd9ff, hemiGround: 0x8a7f63, hemiIntensity: 0.85,
     skyTop: 0x2f6fd6, skyHorizon: 0xbfe0f7, fog: 0xc4dcee, fogDensity: 0.00045,
-    exposure: 1.05, headlights: 0, water: 0x1a6d8c,
+    exposure: 1.05, headlights: 0.5, water: 0x1a6d8c,
   },
   golden: {
     sunDir: new THREE.Vector3(-0.85, 0.28, 0.35).normalize(),
     sunColor: 0xffb45e, sunIntensity: 3.3,
     hemiSky: 0x9db8e8, hemiGround: 0x7d6a4e, hemiIntensity: 0.62,
     skyTop: 0x3a5fa8, skyHorizon: 0xffc98a, fog: 0xe8c493, fogDensity: 0.00058,
-    exposure: 1.12, headlights: 0.35, water: 0x2a6d84,
+    exposure: 1.12, headlights: 0.8, water: 0x2a6d84,
   },
   dusk: {
     sunDir: new THREE.Vector3(-0.95, 0.1, -0.2).normalize(),
@@ -739,7 +739,7 @@ export async function loadCarGLB(carId) {
   const headlights = [];
   for (const s of [-1, 1]) {
     const x = s * trackHalf * 0.62;
-    const spot = new THREE.SpotLight(0xffe9bb, 0, 65, 0.42, 0.5, 1.1);
+    const spot = new THREE.SpotLight(0xffe9bb, 0, 85, 0.46, 0.55, 1.15);
     spot.position.set(x, 0.62, noseZ + 0.35);
     const target = new THREE.Object3D();
     target.position.set(x * 1.5, 0.05, noseZ - 24);
