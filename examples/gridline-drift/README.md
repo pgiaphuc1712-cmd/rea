@@ -1,0 +1,73 @@
+# Gridline Drift 3D — reverse-engineering three browser racers, rebuilt
+
+A playable 3D reconstruction built from three sources. Serve this
+folder and open `index.html`:
+
+```bash
+python3 -m http.server 4173 --bind 0.0.0.0 --directory examples/gridline-drift
+```
+
+It is a vertical slice toward a Horizon-scale browser game: a
+2.8 km loop joined by a four-road network (Harbor Road, Meadow
+Road, Cedar Pass gravel, South Shore Road) across a free-roam
+island (fields, village, lake shore, mountains), living traffic,
+speed traps, drift zones, fast travel, XP levels, chunked LOD
+scenery streaming, adaptive resolution, quality presets, drift
+scoring with replay verification, and a live draw-call/triangle
+budget readout.
+
+## Deeper research
+
+`RESEARCH.md` is the full teardown: Fuji Drift's 1.1 GB precompute
+budget and measured frame costs, LibreCorsa's meshopt/KTX2/worker
+pipeline and quality ladders, what could (and could not) be
+extracted from Gridline, the five budgets a Horizon-scale browser
+build must fit at once, a target architecture, and a phased roadmap.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `physics.mjs` | Fuji Drift driving model reimplemented (120 Hz step, friction-circle bicycle tyre, load transfer, powertrain/boost, nitro, wrong-way recovery), plus elevation/terrain/surfaces for free roam, a height-reconciled four-road network joining the loop with no cliffs at the junctions, LibreCorsa-inspired thermal tyre bands, drift scoring (`Lap`, `SkillChain`) and deterministic replay verification (`verifyLap`) |
+| `world.mjs` | Deterministic procedural world data: 4,200 trees, rocks, bushes, houses, festival tents and colliders, tiled into 240 m chunks; speed traps, drift zones and fast-travel destinations placed on the road network |
+| `scene3d.mjs` | Three.js scene: terrain heightfield, road ribbons for the loop and the four network roads with gravel sectors, guardrails, gantry, lake, mountain ring, sky/clouds, chunked instanced scenery with near/far LOD, instanced traffic routes, speed-trap camera props, time-of-day presets, and the two hero cars built in code |
+| `index.html` | The game: chase/bonnet/drone cameras, circuit + free-roam modes, traffic collisions and near-misses, SkillChain banking, speed traps and drift zones awarding XP/levels, impact damage with smoke, rain, fast travel, photo mode, skid marks, particles, minimap (network roads, traps, destinations, traffic), HUD with live fps/draws/tris, adaptive resolution |
+| `index-2d.html` | The earlier top-down version, kept so the same physics can be compared in 2D |
+| `vendor/` | Three.js r187 (`three.module.js` + `three.core.js`) and its MIT license |
+| `physics.test.mjs`, `world.test.mjs` | 29 tests: model behaviour, scoring, replay determinism/tamper rejection, elevation/terrain, free roam, colliders, world placement rules, road-network height reconciliation, destination cliff/driveability guards |
+
+## Controls
+
+W/↑ throttle · S/↓ brake/reverse · A/D steer · Space handbrake ·
+Shift nitro · C camera · R reset · T fast travel to the next destination · P photo mode (drag to orbit, wheel to zoom) · drag mouse to look.
+Touch buttons appear on coarse pointers.
+
+Modes: **Circuit** (boundary + lap scoring + replay verification)
+and **Free roam** (the whole island road network, off-road surfaces, traffic cars you can hit or near-miss, tree/house collisions, lake, speed traps, drift zones and fast travel). Quality presets High/Medium/Low change pixel
+ratio, shadow resolution, view distance and LOD range; the
+renderer also adapts its internal scale (100% → 85% → 70% → 60%)
+under sustained load, Fuji-style.
+
+## Sources and licensing
+
+- **Fuji Drift** (`diffusionstudio/fuji-drift`, MIT): the driving
+  model values and scoring rules are reimplemented in `physics.mjs`
+  under the MIT license (see `vendor/THREE-LICENSE.txt` for Three).
+  Measured asset facts used in the research: hero GLB 11.4 MB /
+  302k triangles.
+- **LibreCorsa** (`librecorsa/librecorsa`, AGPL-3.0): concepts only
+  (500 Hz sub-steps, thermal three-band tyre, streaming/quality
+  discipline). No code copied.
+- **Gamelarp Gridline** (closed): public pages only — design system
+  (Abyss `#070b16`, Sapphire `#2c6bef`, gem gold) and the
+  Kairo R / Vetra RS garage pairing (AWD vs RWD cars here). No
+  mechanics are claimed; none could be observed.
+
+All car/world art in this slice is procedural code — no original
+assets are shipped.
+
+## Run the checks
+
+```bash
+node --test examples/gridline-drift/physics.test.mjs examples/gridline-drift/world.test.mjs
+```
