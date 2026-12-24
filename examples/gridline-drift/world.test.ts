@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { advance, nearby, spawn, STEP, surfaceHeightAt, TRACK, WATER_LEVEL } from './physics.mjs';
-import { buildWorldData, chunkKey, DESTINATIONS, DRIFT_ZONES, nearbyColliders, SPEED_TRAPS, VIEW_RADIUS } from './world.mjs';
-import { nearestRoad, roadDistanceAt } from './physics.mjs';
+import { advance, nearby, spawn, STEP, surfaceHeightAt, TRACK, WATER_LEVEL } from './physics.ts';
+import { buildWorldData, chunkKey, DESTINATIONS, DRIFT_ZONES, nearbyColliders, SPEED_TRAPS, VIEW_RADIUS } from './world.ts';
+import { nearestRoad, roadDistanceAt } from './physics.ts';
 
 test('world generation is deterministic', () => {
   const a = buildWorldData(1729);

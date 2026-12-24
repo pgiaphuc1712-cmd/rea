@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { advance, CARS, clamp, driftAngle, Lap, loadFactor, spawn, STEP, surfaceAtPoint, surfaceHeightAt, terrainHeight, trackElevation, nearestRoad, ROAD_NETWORK, roadDistanceAt, SkillChain, TRACK, verifyLap, WATER_LEVEL, wrapS } from './physics.mjs';
+import { advance, CARS, clamp, driftAngle, Lap, loadFactor, spawn, STEP, surfaceAtPoint, surfaceHeightAt, terrainHeight, trackElevation, nearestRoad, ROAD_NETWORK, roadDistanceAt, SkillChain, TRACK, verifyLap, WATER_LEVEL, wrapS, type CarState } from './physics.ts';
 
 test('track is a closed loop of plausible length', () => {
   assert.ok(TRACK.length > 2000 && TRACK.length < 4000, `length ${TRACK.length}`);
@@ -171,7 +171,7 @@ test('skill chain banks after the timer and resets combo', () => {
   car.forward = 14; car.sideways = -6;
   for (let i = 0; i < 120; i++) chain.update(car, STEP, false);
   assert.ok(chain.pending > 0, `pending ${chain.pending}`);
-  let banked = null;
+  let banked: { type: string; points: number } | undefined = undefined;
   for (let i = 0; i < 600 && !banked; i++) {
     const events = chain.update(car, STEP, false);
     car.sideways = 0; car.forward = 0;
@@ -201,7 +201,7 @@ test('near miss needs speed and respects its cooldown', () => {
   assert.equal(chain.nearMiss(20), null);
 });
 
-function placeOnTrack(car, s) {
+function placeOnTrack(car: CarState, s: number): void {
   const smp = TRACK.samples.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a));
   car.x = smp.x;
   car.z = smp.z;
@@ -209,7 +209,7 @@ function placeOnTrack(car, s) {
   car.hint = TRACK.samples.indexOf(smp);
 }
 
-function setTyreTemps(car, v) {
+function setTyreTemps(car: CarState, v: number): void {
   for (const th of [car.thF, car.thR]) {
     th.surf = [v, v + 5, v];
     th.bulk = th.surf.map((x) => x - 9);
@@ -218,12 +218,12 @@ function setTyreTemps(car, v) {
   car.tyre = [...car.thF.surf];
 }
 
-function circleRig(tempInit) {
+function circleRig(tempInit: number | null): { car: CarState; radius: number } {
   const car = spawn(0, 'kairo');
   placeOnTrack(car, 1500);
   car.forward = 18;
   if (tempInit !== null) setTyreTemps(car, tempInit);
-  const radii = [];
+  const radii: number[] = [];
   for (let t = 0; t < 12 * 120; t++) {
     const throttle = clamp((18 - car.forward) * 0.3, 0, 1);
     advance(car, { steer: 0.55, throttle, brake: 0, handbrake: false, nitro: false }, STEP, { freeRoam: true });

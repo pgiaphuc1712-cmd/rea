@@ -1,12 +1,53 @@
 import * as THREE from 'three';
-import { clamp, nearestRoad, ROAD_NETWORK, surfaceAt, terrainHeight, trackElevation, TRACK, WATER_LEVEL } from './physics.mjs';
-import { buildWorldData, SPEED_TRAPS } from './world.mjs';
+import { clamp, nearestRoad, ROAD_NETWORK, surfaceAt, terrainHeight, trackElevation, TRACK, WATER_LEVEL } from './physics.ts';
+import { buildWorldData, SPEED_TRAPS, type WorldData, type ScatterItem } from './world.ts';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
-function mat4(x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+export interface WheelRig { steerG: THREE.Group; spin: THREE.Group; front: boolean; }
+export interface CarRig {
+  vehicle: THREE.Group;
+  body: THREE.Object3D;
+  wheels: WheelRig[];
+  headlights: THREE.SpotLight[];
+  headMat: THREE.MeshStandardMaterial;
+  tailMat: THREE.MeshStandardMaterial;
+  headMats: THREE.MeshStandardMaterial[];
+  tailMats: THREE.MeshStandardMaterial[];
+  flame: THREE.Mesh;
+  paint: THREE.Material;
+}
+export interface TimePreset {
+  sunDir: THREE.Vector3; sunColor: number; sunIntensity: number;
+  hemiSky: number; hemiGround: number; hemiIntensity: number;
+  skyTop: number; skyHorizon: number; fog: number; fogDensity: number;
+  exposure: number; headlights: number; water: number;
+}
+export type TimePresetName = 'midday' | 'golden' | 'dusk';
+export interface SceneThemeState { sunDir: THREE.Vector3; headlightFactor: number; preset: string; }
+export interface ChunkVisual { cx: number; cz: number; root: THREE.Group; near: THREE.Group; far: THREE.Group; }
+export interface World3D {
+  scene: THREE.Scene;
+  sun: THREE.DirectionalLight;
+  hemi: THREE.HemisphereLight;
+  sky: THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>;
+  skyUniforms: Record<string, THREE.IUniform>;
+  clouds: THREE.Group;
+  waterMat: THREE.MeshPhysicalMaterial;
+  data: WorldData;
+  chunkObjs: ChunkVisual[];
+  state: SceneThemeState;
+  trafficAgents: unknown[];
+  updateTraffic: () => void;
+  applyTimeOfDay: (name: string) => TimePreset;
+  updateChunks: (carX: number, carZ: number, viewRadius: number, lodDistance: number) => void;
+  updateSkyAndClouds: (carX: number, carZ: number, dt: number) => void;
+}
+
+
+function mat4(x: number, y: number, z: number, rx: number = 0, ry: number = 0, rz: number = 0, sx: number = 1, sy: number = 1, sz: number = 1): THREE.Matrix4 {
   const m = new THREE.Matrix4();
   m.compose(
     new THREE.Vector3(x, y, z),
@@ -16,11 +57,11 @@ function mat4(x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
   return m;
 }
 
-export function mergeParts(parts) {
-  const positions = [];
-  const normals = [];
-  const colors = [];
-  const uvs = [];
+export function mergeParts(parts: { geo: THREE.BufferGeometry; matrix?: THREE.Matrix4; color: number }[]): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const colors: number[] = [];
+  const uvs: number[] = [];
   for (const part of parts) {
     const geo = part.geo.index ? part.geo.toNonIndexed() : part.geo;
     if (part.matrix) geo.applyMatrix4(part.matrix);
@@ -44,7 +85,7 @@ export function mergeParts(parts) {
   return out;
 }
 
-function pineGeo(far) {
+function pineGeo(far: boolean): THREE.BufferGeometry {
   if (far) return mergeParts([
     { geo: new THREE.CylinderGeometry(0.14, 0.22, 2.2, 5), matrix: mat4(0, 1.1, 0), color: 0x5a4230 },
     { geo: new THREE.ConeGeometry(1.5, 4.6, 7), matrix: mat4(0, 4.0, 0), color: 0x2e5d33 },
@@ -57,7 +98,7 @@ function pineGeo(far) {
   ]);
 }
 
-function roundTreeGeo(far) {
+function roundTreeGeo(far: boolean): THREE.BufferGeometry {
   if (far) return mergeParts([
     { geo: new THREE.CylinderGeometry(0.16, 0.26, 2.4, 5), matrix: mat4(0, 1.2, 0), color: 0x6b4c36 },
     { geo: new THREE.IcosahedronGeometry(1.7, 1), matrix: mat4(0, 3.6, 0), color: 0x4a7a35 },
@@ -70,7 +111,7 @@ function roundTreeGeo(far) {
   ]);
 }
 
-function blossomGeo(far) {
+function blossomGeo(far: boolean): THREE.BufferGeometry {
   if (far) return mergeParts([
     { geo: new THREE.CylinderGeometry(0.14, 0.24, 2.2, 5), matrix: mat4(0, 1.1, 0), color: 0x5d4034 },
     { geo: new THREE.IcosahedronGeometry(1.6, 1), matrix: mat4(0, 3.4, 0), color: 0xd9a7bd },
@@ -123,7 +164,7 @@ function tentGeo() {
   ]);
 }
 
-function instanced(geo, material, list, colorFn) {
+function instanced(geo: THREE.BufferGeometry, material: THREE.Material, list: ScatterItem[], colorFn?: (item: ScatterItem, color: THREE.Color, i: number) => void): THREE.InstancedMesh | null {
   if (!list.length) return null;
   const mesh = new THREE.InstancedMesh(geo, material, list.length);
   const dummy = new THREE.Object3D();
@@ -135,7 +176,7 @@ function instanced(geo, material, list, colorFn) {
     dummy.updateMatrix();
     mesh.setMatrixAt(i, dummy.matrix);
     if (colorFn) {
-      colorFn(item, color);
+      colorFn(item, color, i);
       mesh.setColorAt(i, color);
     }
   });
@@ -146,17 +187,17 @@ function instanced(geo, material, list, colorFn) {
   return mesh;
 }
 
-function canvasTexture(draw, w = 1024, h = 160) {
+function canvasTexture(draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, w: number = 1024, h: number = 160): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
+  draw(c.getContext('2d')!, w, h);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   return tex;
 }
 
-export function buildCar(carId) {
+export function buildCar(carId: string): CarRig {
   const isKairo = carId === 'kairo';
   const paint = new THREE.MeshPhysicalMaterial({
     color: isKairo ? 0x1f5fe0 : 0xd9761a,
@@ -211,7 +252,7 @@ export function buildCar(carId) {
   roof.castShadow = true;
   body.add(roof);
 
-  const addBox = (w, h, d, x, y, z, mat, rx = 0) => {
+  const addBox = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material, rx: number = 0) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
     mesh.position.set(x, y, z);
     mesh.rotation.x = rx;
@@ -252,8 +293,8 @@ export function buildCar(carId) {
   stripe.rotation.x = 0.04;
   body.add(stripe);
 
-  const wheels = [];
-  const makeWheel = (x, z, front) => {
+  const wheels: WheelRig[] = [];
+  const makeWheel = (x: number, z: number, front: boolean): WheelRig => {
     const steerG = new THREE.Group();
     steerG.position.set(x, 0.33, z);
     const spin = new THREE.Group();
@@ -277,13 +318,14 @@ export function buildCar(carId) {
     steerG.add(spin);
     vehicle.add(steerG);
     wheels.push({ steerG, spin, front });
+    return { steerG, spin, front };
   };
   makeWheel(-0.84, -1.33, true);
   makeWheel(0.84, -1.33, true);
   makeWheel(-0.84, 1.33, false);
   makeWheel(0.84, 1.33, false);
 
-  const headlights = [];
+  const headlights: THREE.SpotLight[] = [];
   for (const x of [-0.55, 0.55]) {
     const spot = new THREE.SpotLight(0xffe9bb, 0, 85, 0.46, 0.55, 1.15);
     spot.position.set(x, 0.62, -2.2);
@@ -307,7 +349,7 @@ export function buildCar(carId) {
   return { vehicle, body, wheels, headlights, headMat, tailMat, headMats: [headMat], tailMats: [tailMat], flame, paint };
 }
 
-export const TIME_PRESETS = {
+export const TIME_PRESETS: Record<TimePresetName, TimePreset> = {
   midday: {
     sunDir: new THREE.Vector3(0.45, 0.9, 0.3).normalize(),
     sunColor: 0xfff3dd, sunIntensity: 3.1,
@@ -331,7 +373,7 @@ export const TIME_PRESETS = {
   },
 };
 
-export function buildScene3D() {
+export function buildScene3D(): World3D {
   const scene = new THREE.Scene();
   scene.userData.groundMeshes = [];
   scene.fog = new THREE.FogExp2(0xc4dcee, 0.00055);
@@ -449,7 +491,7 @@ export function buildScene3D() {
   {
     const across = [-6.2, -4.6, -3.1, -1.6, 0, 1.6, 3.1, 4.6, 6.2];
     const samples = TRACK.samples;
-    const verts = [], cols = [], idx = [];
+    const verts: number[] = [], cols: number[] = [], idx: number[] = [];
     const cAsphalt = new THREE.Color(0x2c3036);
     const cAsphalt2 = new THREE.Color(0x343942);
     const cGravel = new THREE.Color(0x8a7355);
@@ -516,7 +558,7 @@ export function buildScene3D() {
   for (const roadDef of ROAD_NETWORK) {
     const pts = roadDef.points;
     const acrossOff = [-5.5, -3.4, -1.7, 0, 1.7, 3.4, 5.5];
-    const verts = [], cols = [], idx = [];
+    const verts: number[] = [], cols: number[] = [], idx: number[] = [];
     const cA = new THREE.Color(roadDef.kind === 'Gravel' ? 0x7d6750 : 0x2e333b);
     const cB = new THREE.Color(roadDef.kind === 'Gravel' ? 0x6b5844 : 0x383e47);
     const cEdgeN = new THREE.Color(0xcfd6de);
@@ -555,7 +597,7 @@ export function buildScene3D() {
   const sceneryMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
   const treeNearGeos = [pineGeo(false), roundTreeGeo(false), blossomGeo(false)];
   const treeFarGeos = [pineGeo(true), roundTreeGeo(true), blossomGeo(true)];
-  const chunkObjs = [];
+  const chunkObjs: ChunkVisual[] = [];
   for (const chunk of data.chunks) {
     const root = new THREE.Group();
     const near = new THREE.Group();
@@ -572,7 +614,7 @@ export function buildScene3D() {
       }
     }
     const sharedGeo = { rock: rockGeo(), bush: bushGeo(), house: houseGeo(), tent: tentGeo() };
-    const addBoth = (geo, list, colorFn) => {
+    const addBoth = (geo: THREE.BufferGeometry, list: ScatterItem[], colorFn?: (item: ScatterItem, color: THREE.Color, i: number) => void) => {
       const nm = instanced(geo, sceneryMat, list, colorFn);
       if (nm) near.add(nm);
       const fm = instanced(geo, sceneryMat, list, colorFn);
@@ -583,24 +625,24 @@ export function buildScene3D() {
     };
     addBoth(sharedGeo.rock, chunk.rocks);
     addBoth(sharedGeo.bush, chunk.bushes);
-    addBoth(sharedGeo.house, chunk.houses, (item, color) => color.setHSL(0.1, 0.25, 0.82 + item.tint * 0.18));
+    addBoth(sharedGeo.house, chunk.houses, (item, color) => color.setHSL(0.1, 0.25, 0.82 + (item.tint ?? 0) * 0.18));
     addBoth(sharedGeo.tent, chunk.tents);
     root.traverse((o) => { o.matrixAutoUpdate = false; });
     scene.add(root);
     chunkObjs.push({ cx: chunk.cx, cz: chunk.cz, root, near, far });
   }
 
-  const trafficAgents = [];
+  const trafficAgents: unknown[] = [];
   function updateTraffic() {}
 
-  const state = {
+  const state: SceneThemeState = {
     sunDir: TIME_PRESETS.midday.sunDir.clone(),
     headlightFactor: 0,
     preset: 'midday',
   };
 
-  function applyTimeOfDay(name) {
-    const preset = TIME_PRESETS[name] ?? TIME_PRESETS.midday;
+  function applyTimeOfDay(name: string): TimePreset {
+    const preset = TIME_PRESETS[name as TimePresetName] ?? TIME_PRESETS.midday;
     state.preset = name;
     state.sunDir.copy(preset.sunDir);
     state.headlightFactor = preset.headlights;
@@ -613,14 +655,13 @@ export function buildScene3D() {
     skyUniforms.horizonColor.value.set(preset.skyHorizon);
     skyUniforms.sunDirection.value.copy(preset.sunDir);
     skyUniforms.sunColor.value.set(preset.sunColor);
-    scene.fog.color.set(preset.fog);
-    scene.fog.density = preset.fogDensity;
+    (scene.fog as THREE.FogExp2).color.set(preset.fog);
+    (scene.fog as THREE.FogExp2).density = preset.fogDensity;
     waterMat.color.set(preset.water);
-    if (buildScene3D._lampHeadMat) buildScene3D._lampHeadMat.emissiveIntensity = 0.25 + preset.headlights * 2.4;
     return preset;
   }
 
-  function updateChunks(carX, carZ, viewRadius, lodDistance) {
+  function updateChunks(carX: number, carZ: number, viewRadius: number, lodDistance: number): void {
     for (const c of chunkObjs) {
       const d = Math.hypot(c.cx - carX, c.cz - carZ);
       const visible = d < viewRadius + 240;
@@ -633,7 +674,7 @@ export function buildScene3D() {
     }
   }
 
-  function updateSkyAndClouds(carX, carZ, dt) {
+  function updateSkyAndClouds(carX: number, carZ: number, dt: number): void {
     sky.position.set(carX, 0, carZ);
     clouds.rotation.y += dt * 0.0022;
     clouds.position.set(carX, 0, carZ);
@@ -651,9 +692,9 @@ const gltfLoader = new GLTFLoader();
 gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 const carGlbBuffers = new Map();
 
-async function fetchCarBuffer(carId) {
+async function fetchCarBuffer(carId: string): Promise<ArrayBuffer> {
   if (!carGlbBuffers.has(carId)) {
-    const url = new URL(`./assets/cars/${carId}.glb`, import.meta.url);
+    const url = new URL(`assets/cars/${carId}.glb`, document.baseURI);
     const res = await fetch(url);
     if (!res.ok) throw new Error(`car glb ${carId} ${res.status}`);
     carGlbBuffers.set(carId, await res.arrayBuffer());
@@ -661,7 +702,7 @@ async function fetchCarBuffer(carId) {
   return carGlbBuffers.get(carId);
 }
 
-export async function loadCarGLB(carId) {
+export async function loadCarGLB(carId: string): Promise<CarRig> {
   const buffer = await fetchCarBuffer(carId);
   const gltf = await gltfLoader.parseAsync(buffer, '');
   const root = gltf.scene;
@@ -671,9 +712,9 @@ export async function loadCarGLB(carId) {
   const orient = new THREE.Group();
   orient.add(root);
   body.add(orient);
-  const named = {};
+  const named: Record<string, THREE.Object3D> = {};
   root.traverse((o) => { named[o.name] = o; });
-  const wpos = (name) => {
+  const wpos = (name: string): THREE.Vector3 => {
     const p = new THREE.Vector3();
     named[name].getWorldPosition(p);
     return p;
@@ -689,36 +730,37 @@ export async function loadCarGLB(carId) {
   }
   orient.rotation.y = yaw;
   vehicle.updateMatrixWorld(true);
-  let headMat = null;
-  let tailMat = null;
-  let paint = null;
+  let headMat: THREE.MeshStandardMaterial | null = null;
+  let tailMat: THREE.MeshStandardMaterial | null = null;
+  let paint: THREE.MeshStandardMaterial | null = null;
   root.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!(o instanceof THREE.Mesh)) return;
     o.castShadow = true;
-    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const mesh = o as THREE.Mesh;
+    const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.Material[];
     let needsUv = false;
     for (const m of mats) {
-      if (m.map || m.normalMap || m.roughnessMap || m.metalnessMap) needsUv = true;
+      const sm = m as THREE.MeshStandardMaterial; if (sm.map || sm.normalMap || sm.roughnessMap || sm.metalnessMap) needsUv = true;
       const n = (m.name || '').toLowerCase();
-      if (!headMat && /drl|headlight|headlamp/.test(n)) headMat = m;
-      else if (!tailMat && /ruby|taillight|tail lamp|light guide/.test(n)) tailMat = m;
-      else if (!paint && /(race|paint|livery)/.test(n)) paint = m;
+      if (!headMat && /drl|headlight|headlamp/.test(n)) headMat = m as THREE.MeshStandardMaterial;
+      else if (!tailMat && /ruby|taillight|tail lamp|light guide/.test(n)) tailMat = m as THREE.MeshStandardMaterial;
+      else if (!paint && /(race|paint|livery)/.test(n)) paint = m as THREE.MeshStandardMaterial;
     }
-    if (needsUv && !o.geometry.attributes.uv) {
-      const count = o.geometry.attributes.position.count;
-      o.geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+    if (needsUv && !mesh.geometry.attributes.uv) {
+      const count = mesh.geometry.attributes.position.count;
+      mesh.geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
     }
     if (/light|lens|drl/.test((o.name || '').toLowerCase())) o.castShadow = false;
   });
   vehicle.updateMatrixWorld(true);
-  const wheels = [];
+  const wheels: WheelRig[] = [];
   const wheelDefs = [
     ['FL', true],
     ['FR', true],
     ['RL', false],
     ['RR', false],
   ];
-  for (const [tag, front] of wheelDefs) {
+  for (const [tag, front] of wheelDefs as [string, boolean][]) {
     const node = named[`Wheel_${tag}`] || named[`spin_${tag}`];
     if (!node) throw new Error(`missing wheel ${tag}`);
     const pos = new THREE.Vector3();
@@ -740,7 +782,7 @@ export async function loadCarGLB(carId) {
   const noseZ = bbox.min.z;
   const rearZ = bbox.max.z;
   const trackHalf = wheels.reduce((a, w) => Math.max(a, Math.abs(w.steerG.position.x)), 0.8);
-  const headlights = [];
+  const headlights: THREE.SpotLight[] = [];
   for (const s of [-1, 1]) {
     const x = s * trackHalf * 0.62;
     const spot = new THREE.SpotLight(0xffe9bb, 0, 85, 0.46, 0.55, 1.15);
@@ -760,10 +802,10 @@ export async function loadCarGLB(carId) {
   flame.position.set(0, 0.32, rearZ + 0.1);
   flame.visible = false;
   body.add(flame);
-  const headMats = [];
-  const tailMats = [];
+  const headMats: THREE.MeshStandardMaterial[] = [];
+  const tailMats: THREE.MeshStandardMaterial[] = [];
   if (headMat) {
-    headMat.emissive = new THREE.Color(0xffdf9e);
+    (headMat as THREE.MeshStandardMaterial).emissive = new THREE.Color(0xffdf9e);
     headMats.push(headMat);
   } else {
     headMat = new THREE.MeshStandardMaterial({ color: 0xfff2cf, emissive: 0xffdf9e, emissiveIntensity: 1.2, roughness: 0.25, metalness: 0.1 });
@@ -776,7 +818,7 @@ export async function loadCarGLB(carId) {
     }
   }
   if (tailMat) {
-    tailMat.emissive = new THREE.Color(0xff2233);
+    (tailMat as THREE.MeshStandardMaterial).emissive = new THREE.Color(0xff2233);
     tailMats.push(tailMat);
   } else {
     tailMat = new THREE.MeshStandardMaterial({ color: 0x7d1220, emissive: 0xd81f35, emissiveIntensity: 1.2, roughness: 0.3, metalness: 0.1 });
@@ -787,7 +829,7 @@ export async function loadCarGLB(carId) {
     vehicle.add(bar);
   }
   if (!paint) paint = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.4 });
-  if (paint && !paint.isMeshPhysicalMaterial) {
+  if (paint && !(paint instanceof THREE.MeshPhysicalMaterial)) {
     const phys = new THREE.MeshPhysicalMaterial({
       color: paint.color, map: paint.map, roughnessMap: paint.roughnessMap,
       metalnessMap: paint.metalnessMap, normalMap: paint.normalMap,
@@ -795,26 +837,28 @@ export async function loadCarGLB(carId) {
       clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.25,
     });
     root.traverse((o) => {
-      if (!o.isMesh) return;
-      if (Array.isArray(o.material)) o.material = o.material.map((m) => (m === paint ? phys : m));
-      else if (o.material === paint) o.material = phys;
+      if (!(o instanceof THREE.Mesh)) return;
+      const mesh = o as THREE.Mesh;
+      if (Array.isArray(mesh.material)) mesh.material = mesh.material.map((m) => (m === paint ? phys : m));
+      else if (mesh.material === paint) mesh.material = phys;
     });
     paint = phys;
   }
   return { vehicle, body, wheels, headlights, headMat, tailMat, headMats, tailMats, flame, paint };
 }
 
-export async function loadMapGLB(world) {
+export async function loadMapGLB(world: World3D): Promise<boolean> {
   try {
-    const url = new URL('./assets/map.glb', import.meta.url);
+    const url = new URL('assets/map.glb', document.baseURI);
     const res = await fetch(url);
     if (!res.ok) return false;
     const gltf = await gltfLoader.parseAsync(await res.arrayBuffer(), '');
     gltf.scene.traverse((o) => {
-      if (!o.isMesh) return;
-      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      if (!(o instanceof THREE.Mesh)) return;
+      const mesh = o as THREE.Mesh;
+      const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.Material[];
       const isGround = mats.some((m) => m.name.startsWith('terrain_') || m.name.startsWith('road') || m.name === 'dirt_mat');
-      if (isGround) for (const m of mats) { if (m.map) { m.bumpMap = m.map; m.bumpScale = 0.6; } }
+      if (isGround) for (const m of mats) { const sm = m as THREE.MeshStandardMaterial; if (sm.map) { sm.bumpMap = sm.map; sm.bumpScale = 0.6; } }
       o.castShadow = !isGround;
       o.receiveShadow = true;
     });

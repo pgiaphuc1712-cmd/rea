@@ -4,13 +4,59 @@ export const NITRO_DURATION = 2;
 export const NITRO_COOLDOWN = 5;
 export const WHEELBASE = 2.665;
 export const GRAVITY = 9.81;
-export const FRICTION = { Asphalt: 1.87, Concrete: 1.73, Gravel: 1.55, Dirt: 1.28, Grass: 1.02, Water: 0.55 };
+export const FRICTION: Record<SurfaceName, number> = { Asphalt: 1.87, Concrete: 1.73, Gravel: 1.55, Dirt: 1.28, Grass: 1.02, Water: 0.55 };
 export const WORLD_RADIUS = 980;
 export const WATER_LEVEL = -1.5;
 
-export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-export const lerp = (a, b, t) => a + (b - a) * t;
-export function smooth(x, a, b) {
+export type SurfaceName = 'Asphalt' | 'Concrete' | 'Gravel' | 'Dirt' | 'Grass' | 'Water';
+export type RoadKind = 'Asphalt' | 'Gravel';
+
+export interface TrackSample { x: number; z: number; s: number; tx: number; tz: number; rx: number; rz: number; }
+export interface TrackData { samples: TrackSample[]; length: number; halfWidth: number; boundary: number; }
+export interface NearbyResult { s: number; d: number; index: number; tx: number; tz: number; rx: number; rz: number; }
+export interface RoadPoint { x: number; z: number; y: number; s: number; }
+export interface NetworkRoad { id: string; name: string; kind: RoadKind; points: RoadPoint[]; closed: boolean; }
+export interface RoadAnchorPoint extends RoadPoint { kind: SurfaceName; road: string; }
+export interface NearestRoadResult extends RoadAnchorPoint { d: number; }
+export interface Collider { x: number; z: number; r: number; }
+
+export interface CarProfile {
+  id: string; name: string; drive: string; rearShare: number;
+  power: number; grip: number; note: string;
+}
+
+export interface AxleThermal { surf: number[]; bulk: number[]; gas: number; }
+
+export interface CarState {
+  carId: string; x: number; z: number; s: number; yaw: number; hint: number;
+  forward: number; sideways: number; yawRate: number; steering: number; wheelAngle: number;
+  gas: number; lock: number; skid: number; transfer: number; lift: number;
+  gear: number; rpm: number; boost: number; shiftTime: number;
+  nitroTicks: number; cooldownTicks: number; nitroHeld: boolean;
+  wrongWayTicks: number; recovered: boolean; impact: number; braking: boolean;
+  tyre: number[]; wear: number; grade: number; surface: SurfaceName;
+  deflF: number; deflR: number; ndSlipF: number; ndSlipR: number;
+  tyrePressure: number; gasTemp: number; latGSmooth: number; latSide: number;
+  thF: AxleThermal; thR: AxleThermal;
+  brakeTime?: number;
+}
+
+export interface DriveInput {
+  steer: number; throttle: number; brake: number;
+  handbrake?: boolean; nitro?: boolean;
+}
+
+export interface DriveOpts { freeRoam?: boolean; colliders?: Collider[] | null; }
+export interface AdvanceOpts { substep?: boolean; wet?: boolean; freeRoam?: boolean; colliders?: Collider[] | null; }
+export interface VerifyOpts { substep?: boolean; wet?: boolean; carId?: string; }
+
+export interface LapRecording { start: number; controls: number[][]; }
+export interface LapResult { points: number; distance: number; ms: number; }
+export interface ChainEvent { type: string; points: number; }
+
+export const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
+export const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+export function smooth(x: number, a: number, b: number): number {
   const t = clamp((x - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
 }
@@ -21,7 +67,7 @@ const CONTROL = [
   [-120, -90], [-140, -30], [-120, 20], [-130, 80], [-90, 120], [-40, 140],
 ].map(([x, z]) => [x * 2.8, z * 2.8]);
 
-function catmull(p0, p1, p2, p3, t) {
+function catmull(p0: number[], p1: number[], p2: number[], p3: number[], t: number): number[] {
   const t2 = t * t, t3 = t2 * t;
   return [
     0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
@@ -29,8 +75,8 @@ function catmull(p0, p1, p2, p3, t) {
   ];
 }
 
-export function buildTrack() {
-  const pts = [];
+export function buildTrack(): TrackData {
+  const pts: number[][] = [];
   const n = CONTROL.length;
   for (let i = 0; i < n; i++) {
     const p0 = CONTROL[(i - 1 + n) % n], p1 = CONTROL[i];
@@ -39,7 +85,7 @@ export function buildTrack() {
     for (let j = 0; j < steps; j++) pts.push(catmull(p0, p1, p2, p3, j / steps));
   }
 
-  const samples = [];
+  const samples: TrackSample[] = [];
   let s = 0;
   for (let i = 0; i < pts.length; i++) {
     const [x, z] = pts[i];
@@ -49,14 +95,14 @@ export function buildTrack() {
     const tx = (nx - x) / len, tz = (nz - z) / len;
     samples.push({ x, z, s, tx, tz, rx: tz, rz: -tx });
   }
-  const length = s + Math.hypot(pts[0][0] - pts.at(-1)[0], pts[0][1] - pts.at(-1)[1]);
+  const length = s + Math.hypot(pts[0][0] - pts.at(-1)![0], pts[0][1] - pts.at(-1)![1]);
   return { samples, length, halfWidth: 6, boundary: 8.5 };
 }
 
 export const TRACK = buildTrack();
-export const wrapS = (s) => ((s % TRACK.length) + TRACK.length) % TRACK.length;
+export const wrapS = (s: number): number => ((s % TRACK.length) + TRACK.length) % TRACK.length;
 
-export function nearby(x, z, hint = 0) {
+export function nearby(x: number, z: number, hint = 0): NearbyResult {
   const { samples } = TRACK;
   let best = hint, bestD = Infinity;
   for (let k = -40; k <= 40; k++) {
@@ -75,21 +121,21 @@ export function nearby(x, z, hint = 0) {
   return { s: smp.s, d, index: best, tx: smp.tx, tz: smp.tz, rx: smp.rx, rz: smp.rz };
 }
 
-export function surfaceAt(s) {
+export function surfaceAt(s: number): SurfaceName {
   const f = wrapS(s) / TRACK.length;
   return (f >= 0.24 && f <= 0.46) || (f >= 0.68 && f <= 0.86) ? 'Gravel' : 'Asphalt';
 }
 
-export function trackElevation(s) {
+export function trackElevation(s: number): number {
   return 0;
 }
 
-export function rawHeight(x, z) {
+export function rawHeight(x: number, z: number): number {
   return 0;
 }
 
-function samplePolyline(controls, closed) {
-  const pts = [];
+function samplePolyline(controls: number[][], closed: boolean): number[][] {
+  const pts: number[][] = [];
   const n = controls.length;
   const spans = closed ? n : n - 1;
   for (let i = 0; i < spans; i++) {
@@ -108,8 +154,8 @@ function samplePolyline(controls, closed) {
   return pts;
 }
 
-function nearestTrackPoint(x, z) {
-  let best = TRACK.samples[0];
+function nearestTrackPoint(x: number, z: number): TrackSample {
+  let best: TrackSample = TRACK.samples[0];
   let bestD = Infinity;
   for (const smp of TRACK.samples) {
     const d = (x - smp.x) ** 2 + (z - smp.z) ** 2;
@@ -118,7 +164,7 @@ function nearestTrackPoint(x, z) {
   return best;
 }
 
-function buildNetworkRoad(id, name, kind, controls) {
+function buildNetworkRoad(id: string, name: string, kind: RoadKind, controls: number[][]): NetworkRoad {
   const snapped = controls.map(([x, z], i) => {
     if (i === 0 || i === controls.length - 1) {
       const smp = nearestTrackPoint(x, z);
@@ -194,23 +240,23 @@ function reconcileRoadHeights() {
 
 reconcileRoadHeights();
 
-export const ROAD_POINTS = [
+export const ROAD_POINTS: RoadAnchorPoint[] = [
   ...TRACK.samples.map((smp) => ({ x: smp.x, z: smp.z, y: trackElevation(smp.s), kind: surfaceAt(smp.s), road: 'main', s: smp.s })),
   ...ROAD_NETWORK.flatMap((road) => road.points.map((pt) => ({ ...pt, kind: road.kind, road: road.id }))),
 ];
 
 const ROAD_CELL = 40;
-const roadGrid = new Map();
+const roadGrid = new Map<string, number[]>();
 ROAD_POINTS.forEach((pt, index) => {
   const key = `${Math.floor(pt.x / ROAD_CELL)},${Math.floor(pt.z / ROAD_CELL)}`;
   if (!roadGrid.has(key)) roadGrid.set(key, []);
-  roadGrid.get(key).push(index);
+  roadGrid.get(key)!.push(index);
 });
 
-export function nearestRoad(x, z) {
+export function nearestRoad(x: number, z: number): NearestRoadResult {
   const cx = Math.floor(x / ROAD_CELL);
   const cz = Math.floor(z / ROAD_CELL);
-  let best = null;
+  let best: RoadAnchorPoint | null = null;
   let bestD = Infinity;
   for (let gx = cx - 2; gx <= cx + 2; gx++) {
     for (let gz = cz - 2; gz <= cz + 2; gz++) {
@@ -229,29 +275,29 @@ export function nearestRoad(x, z) {
       if (d < bestD) { bestD = d; best = pt; }
     }
   }
-  return { ...best, d: Math.sqrt(bestD) };
+  return { ...(best as RoadAnchorPoint), d: Math.sqrt(bestD) };
 }
 
-export function roadDistanceAt(x, z) {
+export function roadDistanceAt(x: number, z: number): number {
   return nearestRoad(x, z).d;
 }
 
-export function terrainHeight(x, z, hint = 0) {
+export function terrainHeight(x: number, z: number, hint = 0): number {
   const road = nearestRoad(x, z);
   return lerp(rawHeight(x, z), road.y - 0.12, 1 - smooth(road.d, 7, 26));
 }
 
-export function surfaceHeightAt(x, z, hint = 0) {
+export function surfaceHeightAt(x: number, z: number, hint = 0): number {
   const road = nearestRoad(x, z);
   if (road.d <= 6.5) return road.y + 0.14 * Math.max(0, 1 - (road.d / 6) ** 2);
   return terrainHeight(x, z);
 }
 
-export function surfaceAtPoint(x, z, hint = 0) {
+export function surfaceAtPoint(x: number, z: number, hint = 0): SurfaceName {
   return 'Asphalt';
 }
 
-export const CARS = {
+export const CARS: Record<string, CarProfile> = {
   kairo: {
     id: 'kairo', name: 'Vane 02 KAIRO', drive: 'AWD', rearShare: 0.625,
     power: 1.0, grip: 1.0, note: 'Rear-biased AWD. Forgiving, pulls out of slides.',
@@ -262,7 +308,7 @@ export const CARS = {
   },
 };
 
-export function spawn(s = 0, carId = 'kairo') {
+export function spawn(s = 0, carId: string = 'kairo'): CarState {
   const smp = TRACK.samples.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a));
   const yaw = Math.atan2(smp.tx, -smp.tz);
   return {
@@ -281,16 +327,16 @@ export function spawn(s = 0, carId = 'kairo') {
   };
 }
 
-export const slip = (car) => Math.atan2(-car.sideways, car.forward);
+export const slip = (car: CarState): number => Math.atan2(-car.sideways, car.forward);
 
-function axleSlip(car, front) {
+function axleSlip(car: CarState, front: boolean): number {
   const half = WHEELBASE / 2;
   const sideways = car.sideways + (front ? half : -half) * car.yawRate;
   const steering = front ? car.wheelAngle * clamp(car.forward / 3, -1, 1) : 0;
   return steering - Math.atan2(sideways, Math.max(3, Math.abs(car.forward)));
 }
 
-function tyre(angle, load, longitudinal, stiffness, falloff) {
+function tyre(angle: number, load: number, longitudinal: number, stiffness: number, falloff: number): number {
   const capacity = Math.sqrt(Math.max(0, load * load - longitudinal * longitudinal));
   return capacity * Math.tanh(stiffness * angle) * (1 - falloff * smooth(Math.abs(angle), 0.14, 0.55));
 }
@@ -298,7 +344,7 @@ function tyre(angle, load, longitudinal, stiffness, falloff) {
 const GEARS = [3.28, 3.83, 2.36, 1.685, 1.31, 1, 0.793];
 const WHEEL_R = 0.3266;
 
-function powertrain(car, dt, backing, slide, spec) {
+function powertrain(car: CarState, dt: number, backing: boolean, slide: number, spec: CarProfile): number {
   const speed = Math.abs(car.forward);
   const toRPM = (3.545 * 30) / (Math.PI * WHEEL_R);
   const turning = speed * toRPM;
@@ -328,7 +374,7 @@ function powertrain(car, dt, backing, slide, spec) {
   return torque * (1 - 0.27 * (1 - coupling)) * spec.power;
 }
 
-function nitro(car, input, dt) {
+function nitro(car: CarState, input: DriveInput, dt: number): number {
   const pressed = input.nitro && !car.nitroHeld;
   car.nitroHeld = !!input.nitro;
   const enabled = input.nitro && !input.brake && car.forward >= 0;
@@ -342,7 +388,7 @@ function nitro(car, input, dt) {
   return 14 * (1 - smooth(car.forward, 30, 52));
 }
 
-function approach(v, target, rate, dt) {
+function approach(v: number, target: number, rate: number, dt: number): number {
   return v + clamp(target - v, -rate * dt, rate * dt);
 }
 
@@ -350,9 +396,9 @@ const HEAT_K = 0.3;
 const SIGMA_F = 0.55;
 const SIGMA_R = 0.42;
 
-export const loadFactor = (share, exponent) => Math.pow(Math.max(0.15, share / 0.5), exponent - 1);
+export const loadFactor = (share: number, exponent: number): number => Math.pow(Math.max(0.15, share / 0.5), exponent - 1);
 
-function ensureTyreState(car) {
+function ensureTyreState(car: CarState): void {
   if (!car.thF) car.thF = { surf: [85, 92, 85], bulk: [76, 83, 76], gas: 20 };
   if (!car.thR) car.thR = { surf: [85, 92, 85], bulk: [76, 83, 76], gas: 20 };
   if (!car.tyre) car.tyre = [85, 92, 85];
@@ -365,7 +411,7 @@ function ensureTyreState(car) {
   if (car.tyrePressure === undefined) car.tyrePressure = 30;
 }
 
-function bandPerf(temp, optTemp) {
+function bandPerf(temp: number, optTemp: number): number {
   const below = optTemp - temp;
   if (below > 0) {
     const t = clamp(below / 52, 0, 1);
@@ -375,7 +421,7 @@ function bandPerf(temp, optTemp) {
   return 1 - 0.24 * t * t;
 }
 
-function bandShares(latG, side) {
+function bandShares(latG: number, side: number): number[] {
   const shares = [0.3, 0.4, 0.3];
   const shift = clamp(latG, 0, 1.3) * 0.11;
   if (side >= 0) { shares[0] -= shift; shares[2] += shift; }
@@ -384,20 +430,20 @@ function bandShares(latG, side) {
   return shares.map((v) => Math.max(0.1, v / sum));
 }
 
-function axlePressure(th) {
+function axlePressure(th: AxleThermal): number {
   const coldAbs = 30 + 14.7;
   const raw = coldAbs * (th.gas + 273.15) / (20 + 273.15);
   return coldAbs + (raw - coldAbs) * 0.88 - 14.7;
 }
 
-function axleThermalGrip(th, pressurePsi, shares) {
+function axleThermalGrip(th: AxleThermal, pressurePsi: number, shares: number[]): number {
   const opt = 100 + (pressurePsi - 32) * 0.12;
   let g = 0;
   for (let b = 0; b < 3; b++) g += shares[b] * bandPerf(0.62 * th.surf[b] + 0.38 * th.bulk[b], opt);
   return clamp(g, 0.5, 1.08);
 }
 
-function stepAxleThermal(th, heatPower, shares, dt, amb, speedNorm, wetCool) {
+function stepAxleThermal(th: AxleThermal, heatPower: number, shares: number[], dt: number, amb: number, speedNorm: number, wetCool: number): void {
   const roadCool = 0.024 + 0.04 * speedNorm + wetCool;
   for (let b = 0; b < 3; b++) {
     const heatIn = heatPower * (0.3 + shares[b] * 1.6);
@@ -414,7 +460,7 @@ function stepAxleThermal(th, heatPower, shares, dt, amb, speedNorm, wetCool) {
   th.gas += (bulkMean - th.gas) * Math.min(1, dt * 0.25);
 }
 
-export function drive(car, input, dt = STEP, wet = false, opts = {}) {
+export function drive(car: CarState, input: DriveInput, dt: number = STEP, wet: boolean = false, opts: DriveOpts = {}): boolean {
   const spec = CARS[car.carId] ?? CARS.kairo;
   const road = nearby(car.x, car.z, car.hint);
   car.hint = road.index;
@@ -622,7 +668,7 @@ export function drive(car, input, dt = STEP, wet = false, opts = {}) {
   return hit;
 }
 
-export function advance(car, input, dt, { substep = false, wet = false, freeRoam = false, colliders = null } = {}) {
+export function advance(car: CarState, input: DriveInput, dt: number, { substep = false, wet = false, freeRoam = false, colliders = null }: AdvanceOpts = {}): boolean {
   const step = substep ? STEP / SUBSTEPS : STEP;
   let hit = false;
   let remaining = dt;
@@ -634,12 +680,24 @@ export function advance(car, input, dt, { substep = false, wet = false, freeRoam
   return hit;
 }
 
-export function driftAngle(car) {
+export function driftAngle(car: CarState): number {
   const angle = Math.round(slip(car) * 180 / Math.PI);
   return car.forward > 0 && Math.abs(angle) >= 9 && Math.hypot(car.forward, car.sideways) > 6 ? angle : 0;
 }
 
 export class Lap {
+  start: number;
+  ticks: number;
+  progress: number;
+  distance: number;
+  points: number;
+  combo: number;
+  station: number;
+  furthest: number;
+  lastSlide: number;
+  direction: number;
+  linkedMeters: number;
+  recording: LapRecording;
   constructor(start = 0) {
     this.start = start;
     this.ticks = 0;
@@ -655,14 +713,14 @@ export class Lap {
     this.recording = { start, controls: [] };
   }
   get finished() { return this.progress >= TRACK.length; }
-  get result() {
+  get result(): LapResult {
     return {
       points: Math.round(this.points),
       distance: Math.round(this.distance),
       ms: Math.round(this.ticks * STEP * 1000),
     };
   }
-  record(input) {
+  record(input: DriveInput): void {
     const { controls } = this.recording;
     const prev = controls.at(-1);
     const flags = Number(!!input.handbrake) + (input.nitro ? 2 : 0);
@@ -672,7 +730,7 @@ export class Lap {
     if (prev && prev[1] === steer && prev[2] === throttle && prev[3] === brake && prev[4] === flags) prev[0]++;
     else controls.push([1, steer, throttle, brake, flags]);
   }
-  advance(car, hit) {
+  advance(car: CarState, hit: boolean): void {
     this.ticks++;
     const L = TRACK.length;
     this.progress += (((car.s - this.station + L / 2) % L + L) % L - L / 2);
@@ -700,6 +758,14 @@ export class Lap {
 
 
 export class SkillChain {
+  pending: number;
+  banked: number;
+  combo: number;
+  timer: number;
+  direction: number;
+  linked: number;
+  nearMissCooldown: number;
+  driftDistance: number;
   constructor() {
     this.pending = 0;
     this.banked = 0;
@@ -710,9 +776,9 @@ export class SkillChain {
     this.nearMissCooldown = 0;
     this.driftDistance = 0;
   }
-  get active() { return this.pending > 0; }
-  update(car, dt, hit) {
-    const events = [];
+  get active(): boolean { return this.pending > 0; }
+  update(car: CarState, dt: number, hit: boolean): ChainEvent[] {
+    const events: ChainEvent[] = [];
     this.nearMissCooldown = Math.max(0, this.nearMissCooldown - dt);
     if (hit) {
       if (this.pending > 0) events.push({ type: 'lost', points: Math.round(this.pending) });
@@ -753,7 +819,7 @@ export class SkillChain {
     }
     return events;
   }
-  nearMiss(speed) {
+  nearMiss(speed: number): ChainEvent | null {
     if (this.nearMissCooldown > 0 || speed < 12) return null;
     this.nearMissCooldown = 0.9;
     const points = Math.round(120 * this.combo);
@@ -763,7 +829,7 @@ export class SkillChain {
   }
 }
 
-export function verifyLap(recording, { substep = false, wet = false, carId = 'kairo' } = {}) {
+export function verifyLap(recording: LapRecording, { substep = false, wet = false, carId = 'kairo' }: VerifyOpts = {}): LapResult | null {
   const { start, controls } = recording;
   if (!Number.isFinite(start) || start < 0 || start >= TRACK.length || !Array.isArray(controls)) return null;
   let ticks = 0;

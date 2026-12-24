@@ -1,0 +1,22 @@
+{
+  "name": "gridline-drift",
+  "version": "1.0.0",
+  "description": "A playable 3D reconstruction built from three sources. Serve this folder and open `index.html`:",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test physics.test.ts world.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "typescript": "^7.1.2"
+  },
+  "type": "module"
+}
