@@ -242,12 +242,13 @@
 </footer>
 
 <script type="importmap">
-{ "imports": { "three": "./vendor/three.module.js" } }
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/examples/jsm/" } }
 </script>
 <script type="module">
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { advance, clamp, driftAngle, Lap, nearby, ROAD_NETWORK, SkillChain, spawn, STEP, surfaceAt, surfaceHeightAt, TRACK, verifyLap } from './physics.mjs';
-import { buildCar, buildScene3D } from './scene3d.mjs';
+import { buildCar, buildScene3D, loadCarGLB } from './scene3d.mjs';
 import { DESTINATIONS, DRIFT_ZONES, nearbyColliders, SPEED_TRAPS } from './world.mjs';
 
 const canvas = document.getElementById('game');
@@ -285,21 +286,34 @@ const camera = new THREE.PerspectiveCamera(62, 16 / 9, 0.1, 7000);
 const world = buildScene3D();
 const scene = world.scene;
 scene.add(camera);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.4;
 
 let carMesh = null;
 let carId = 'kairo';
-function swapCarMesh(id) {
+let carMeshToken = 0;
+async function swapCarMesh(id) {
+  const token = ++carMeshToken;
+  let rig = null;
+  try {
+    rig = await loadCarGLB(id);
+  } catch {
+    rig = null;
+  }
+  if (token !== carMeshToken) return;
   if (carMesh) {
     scene.remove(carMesh.vehicle);
     carMesh.vehicle.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
-      if (o.material && o.material.dispose) o.material.dispose();
+      const mats = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+      for (const m of mats) m.dispose();
     });
   }
-  carMesh = buildCar(id);
+  carMesh = rig || buildCar(id);
   scene.add(carMesh.vehicle);
 }
-swapCarMesh(carId);
+await swapCarMesh(carId);
 
 let car = spawn(0, carId);
 let lap = new Lap(30);

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10131c; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const carId = params.get('car') || 'kairo';
+const view = params.get('view') || 'hero';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(2);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a2233);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+
+const sun = new THREE.DirectionalLight(0xffe6c0, 3.2);
+sun.position.set(6, 9, -4);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -6; sun.shadow.camera.right = 6;
+sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -6;
+scene.add(sun);
+scene.add(new THREE.HemisphereLight(0x9db8e8, 0x4a4238, 0.85));
+const fill = new THREE.DirectionalLight(0xbfd4ff, 0.8);
+fill.position.set(-6, 3, 5);
+scene.add(fill);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshStandardMaterial({ color: 0x2c3138, roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+const grid = new THREE.GridHelper(18, 18, 0x3d4656, 0x2a3038);
+grid.position.y = 0.01;
+scene.add(grid);
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync(`./assets/cars/${carId}.glb`);
+const vehicle = new THREE.Group();
+const orient = new THREE.Group();
+orient.rotation.y = Math.PI / 2;
+orient.add(gltf.scene);
+vehicle.add(orient);
+gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
+scene.add(vehicle);
+
+vehicle.updateMatrixWorld(true);
+const spinTest = params.get('spin') === '1';
+if (spinTest) {
+  const wraps = {};
+  gltf.scene.traverse((o) => { if (o.name.startsWith('spin_')) wraps[o.name] = o; });
+  for (const [tag, x, z] of [['FL', -0.82, -1.33], ['FR', 0.82, -1.33]]) {
+    const steerG = new THREE.Group();
+    steerG.position.set(x, 0.34, z);
+    const spinG = new THREE.Group();
+    steerG.add(spinG);
+    vehicle.add(steerG);
+    vehicle.updateMatrixWorld(true);
+    spinG.attach(wraps[`spin_${tag}`]);
+  }
+  vehicle.children.forEach((g) => {
+    if (g.position.x === -0.82 && g.position.z === -1.33) { g.rotation.y = -0.42; g.children[0].rotation.x = 0.85; }
+    if (g.position.x === 0.82 && g.position.z === -1.33) { g.rotation.y = 0.42; g.children[0].rotation.x = 2.4; }
+  });
+}
+
+if (view === 'side') camera.position.set(7.4, 1.15, 0);
+else if (view === 'front') camera.position.set(0, 1.1, -7.2);
+else if (view === 'rear') camera.position.set(-5.4, 2.3, 5.2);
+else if (view === 'top') camera.position.set(0.01, 9.5, 0.01);
+else if (view === 'wheel') camera.position.set(2.6, 0.75, -3.1);
+else camera.position.set(5.4, 2.1, -5.4);
+if (view === 'wheel') camera.lookAt(0.82, 0.34, -1.33);
+else camera.lookAt(0, 0.55, 0);
+renderer.render(scene, camera);
+window.__ready = true;
+</script>
+</body>
+</html>

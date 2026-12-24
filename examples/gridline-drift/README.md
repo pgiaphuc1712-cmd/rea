@@ -30,10 +30,12 @@ build must fit at once, a target architecture, and a phased roadmap.
 | --- | --- |
 | `physics.mjs` | Fuji Drift driving model reimplemented (120 Hz step, friction-circle bicycle tyre, load transfer, powertrain/boost, nitro, wrong-way recovery), plus elevation/terrain/surfaces for free roam, a height-reconciled four-road network joining the loop with no cliffs at the junctions, LibreCorsa-inspired thermal tyres (banded surface/bulk layers plus inflation pressure), relaxation-length transient response, load-sensitive grip, drift scoring (`Lap`, `SkillChain`) and deterministic replay verification (`verifyLap`) |
 | `world.mjs` | Deterministic procedural world data: 4,200 trees, rocks, bushes, houses, festival tents and colliders, tiled into 240 m chunks; speed traps, drift zones and fast-travel destinations placed on the road network |
-| `scene3d.mjs` | Three.js scene: terrain heightfield, road ribbons for the loop and the four network roads with gravel sectors, guardrails, gantry, lake, mountain ring, sky/clouds, chunked instanced scenery with near/far LOD, instanced traffic routes, speed-trap camera props, time-of-day presets, and the two hero cars built in code |
+| `scene3d.mjs` | Three.js scene: terrain heightfield, road ribbons for the loop and the four network roads with gravel sectors, guardrails, gantry, lake, mountain ring, sky/clouds, chunked instanced scenery with near/far LOD, instanced traffic routes, speed-trap camera props, time-of-day presets, and the player cars loaded from Blender-built GLBs (`loadCarGLB`, meshopt-decoded, with the procedural builder kept as fallback) |
 | `index.html` | The game: chase/bonnet/drone cameras, circuit + free-roam modes, traffic collisions and near-misses, SkillChain banking, speed traps and drift zones awarding XP/levels, impact damage with smoke, rain, fast travel, photo mode, skid marks, particles, minimap (network roads, traps, destinations, traffic), HUD with live fps/draws/tris, rung-ladder adaptive quality governor, slip-based pedal assists |
 | `index-2d.html` | The earlier top-down version, kept so the same physics can be compared in 2D |
 | `vendor/` | Three.js r187 (`three.module.js` + `three.core.js`) and its MIT license |
+| `assets/cars/` | Blender-modelled Kairo R and Vetra RS hero cars (55 KB each after gltfpack meshopt compression), with steer/spin wheel pivots baked into the node hierarchy |
+| `tools/` | `build_cars.py` (headless-Blender car modelling + GLB export) and `mk_blender_stubs.py` (X11/GL stub libraries so `bpy` runs headless) |
 | `physics.test.mjs`, `world.test.mjs` | 35 tests: model behaviour, scoring, replay determinism/tamper rejection, elevation/terrain, free roam, colliders, world placement rules, road-network height reconciliation, destination cliff/driveability guards, tyre thermal/load-sensitivity/relaxation behaviour |
 | `LIBRECORSA_TEARDOWN.md` | Teardown of LibreCorsa's worker physics clock, tyre model, streaming pipeline and quality governor, mapped against what this build adopted | |
 
@@ -64,8 +66,8 @@ under sustained load, Fuji-style.
   Kairo R / Vetra RS garage pairing (AWD vs RWD cars here). No
   mechanics are claimed; none could be observed.
 
-All car/world art in this slice is procedural code — no original
-assets are shipped.
+World art is procedural code; the two hero cars are modelled in
+Blender by `tools/build_cars.py` — no third-party assets are shipped.
 
 ## Run the checks
 

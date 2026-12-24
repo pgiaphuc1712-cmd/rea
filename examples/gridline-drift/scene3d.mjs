@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { clamp, nearestRoad, ROAD_NETWORK, surfaceAt, terrainHeight, trackElevation, TRACK, WATER_LEVEL } from './physics.mjs';
 import { buildWorldData, SPEED_TRAPS } from './world.mjs';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -907,3 +909,90 @@ export function buildScene3D() {
   return { scene, sun, hemi, sky, skyUniforms, clouds, waterMat, data, chunkObjs, state, trafficAgents, updateTraffic, applyTimeOfDay, updateChunks, updateSkyAndClouds };
 }
 
+
+const gltfLoader = new GLTFLoader();
+gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+const carGlbBuffers = new Map();
+
+async function fetchCarBuffer(carId) {
+  if (!carGlbBuffers.has(carId)) {
+    const url = new URL(`./assets/cars/${carId}.glb`, import.meta.url);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`car glb ${carId} ${res.status}`);
+    carGlbBuffers.set(carId, await res.arrayBuffer());
+  }
+  return carGlbBuffers.get(carId);
+}
+
+export async function loadCarGLB(carId) {
+  const buffer = await fetchCarBuffer(carId);
+  const gltf = await gltfLoader.parseAsync(buffer, '');
+  const root = gltf.scene;
+  const vehicle = new THREE.Group();
+  const body = new THREE.Group();
+  vehicle.add(body);
+  const orient = new THREE.Group();
+  orient.rotation.y = Math.PI / 2;
+  orient.add(root);
+  body.add(orient);
+  let headMat = null;
+  let tailMat = null;
+  let paint = null;
+  const spinNodes = {};
+  root.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        if (m.name === 'headlight') headMat = m;
+        else if (m.name === 'taillight') tailMat = m;
+        else if (m.name.startsWith('paint') && !paint) paint = m;
+      }
+      if (o.name === 'taillight') o.castShadow = false;
+    }
+    if (o.name.startsWith('spin_')) spinNodes[o.name] = o;
+  });
+  vehicle.updateMatrixWorld(true);
+  const wheels = [];
+  const wheelDefs = [
+    ['FL', -0.82, -1.33, true],
+    ['FR', 0.82, -1.33, true],
+    ['RL', -0.82, 1.33, false],
+    ['RR', 0.82, 1.33, false],
+  ];
+  for (const [tag, x, z, front] of wheelDefs) {
+    const node = spinNodes[`spin_${tag}`];
+    if (!node) throw new Error(`missing wheel ${tag}`);
+    const steerG = new THREE.Group();
+    steerG.position.set(x, 0.34, z);
+    const spin = new THREE.Group();
+    steerG.add(spin);
+    vehicle.add(steerG);
+    vehicle.updateMatrixWorld(true);
+    spin.attach(node);
+    wheels.push({ steerG, spin, front });
+  }
+  const headlights = [];
+  for (const x of [-0.55, 0.55]) {
+    const spot = new THREE.SpotLight(0xffe9bb, 0, 65, 0.42, 0.5, 1.1);
+    spot.position.set(x, 0.62, -2.2);
+    const target = new THREE.Object3D();
+    target.position.set(x * 1.4, 0.05, -26);
+    vehicle.add(target);
+    spot.target = target;
+    vehicle.add(spot);
+    headlights.push(spot);
+  }
+  const flame = new THREE.Mesh(
+    new THREE.ConeGeometry(0.13, 0.85, 10),
+    new THREE.MeshBasicMaterial({ color: 0x6db3ff, transparent: true, opacity: 0.85 })
+  );
+  flame.rotation.x = -Math.PI / 2;
+  flame.position.set(0, 0.32, 2.5);
+  flame.visible = false;
+  body.add(flame);
+  if (!headMat) headMat = new THREE.MeshStandardMaterial({ color: 0xfff2cf, emissive: 0xffdf9e, emissiveIntensity: 0.7, roughness: 0.2 });
+  if (!tailMat) tailMat = new THREE.MeshStandardMaterial({ color: 0x7d1220, emissive: 0xd81f35, emissiveIntensity: 0.9, roughness: 0.3 });
+  if (!paint) paint = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.4 });
+  return { vehicle, body, wheels, headlights, tailMat, headMat, flame, paint };
+}
