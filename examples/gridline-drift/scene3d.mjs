@@ -908,6 +908,10 @@ export function buildScene3D() {
     sky.position.set(carX, 0, carZ);
     clouds.rotation.y += dt * 0.0022;
     clouds.position.set(carX, 0, carZ);
+    if (waterMat.normalMap) {
+      waterMat.normalMap.offset.x = (waterMat.normalMap.offset.x + dt * 0.006) % 1;
+      waterMat.normalMap.offset.y = (waterMat.normalMap.offset.y + dt * 0.0022) % 1;
+    }
   }
 
   return { scene, sun, hemi, sky, skyUniforms, clouds, waterMat, data, chunkObjs, state, trafficAgents, updateTraffic, applyTimeOfDay, updateChunks, updateSkyAndClouds };
@@ -936,52 +940,84 @@ export async function loadCarGLB(carId) {
   const body = new THREE.Group();
   vehicle.add(body);
   const orient = new THREE.Group();
-  orient.rotation.y = Math.PI / 2;
   orient.add(root);
   body.add(orient);
+  const named = {};
+  root.traverse((o) => { named[o.name] = o; });
+  const wpos = (name) => {
+    const p = new THREE.Vector3();
+    named[name].getWorldPosition(p);
+    return p;
+  };
+  let yaw = Math.PI / 2;
+  if (named.Wheel_FL && named.Wheel_FR && named.Wheel_RL && named.Wheel_RR) {
+    const fc = wpos('Wheel_FL').add(wpos('Wheel_FR')).multiplyScalar(0.5);
+    const rc = wpos('Wheel_RL').add(wpos('Wheel_RR')).multiplyScalar(0.5);
+    const fwd = fc.sub(rc);
+    fwd.y = 0;
+    fwd.normalize();
+    yaw = Math.atan2(fwd.x, -fwd.z);
+  }
+  orient.rotation.y = yaw;
+  vehicle.updateMatrixWorld(true);
   let headMat = null;
   let tailMat = null;
   let paint = null;
-  const spinNodes = {};
   root.traverse((o) => {
-    if (o.isMesh) {
-      o.castShadow = true;
-      const mats = Array.isArray(o.material) ? o.material : [o.material];
-      for (const m of mats) {
-        if (m.name === 'headlight') headMat = m;
-        else if (m.name === 'taillight') tailMat = m;
-        else if (m.name.startsWith('paint') && !paint) paint = m;
-      }
-      if (o.name === 'taillight') o.castShadow = false;
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    let needsUv = false;
+    for (const m of mats) {
+      if (m.map || m.normalMap || m.roughnessMap || m.metalnessMap) needsUv = true;
+      const n = (m.name || '').toLowerCase();
+      if (!headMat && /drl|headlight|headlamp/.test(n)) headMat = m;
+      else if (!tailMat && /ruby|taillight|tail lamp|light guide/.test(n)) tailMat = m;
+      else if (!paint && /(race|paint|livery)/.test(n)) paint = m;
     }
-    if (o.name.startsWith('spin_')) spinNodes[o.name] = o;
+    if (needsUv && !o.geometry.attributes.uv) {
+      const count = o.geometry.attributes.position.count;
+      o.geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+    }
+    if (/light|lens|drl/.test((o.name || '').toLowerCase())) o.castShadow = false;
   });
   vehicle.updateMatrixWorld(true);
   const wheels = [];
   const wheelDefs = [
-    ['FL', -0.82, -1.33, true],
-    ['FR', 0.82, -1.33, true],
-    ['RL', -0.82, 1.33, false],
-    ['RR', 0.82, 1.33, false],
+    ['FL', true],
+    ['FR', true],
+    ['RL', false],
+    ['RR', false],
   ];
-  for (const [tag, x, z, front] of wheelDefs) {
-    const node = spinNodes[`spin_${tag}`];
+  for (const [tag, front] of wheelDefs) {
+    const node = named[`Wheel_${tag}`] || named[`spin_${tag}`];
     if (!node) throw new Error(`missing wheel ${tag}`);
+    const pos = new THREE.Vector3();
+    node.getWorldPosition(pos);
+    vehicle.worldToLocal(pos);
     const steerG = new THREE.Group();
-    steerG.position.set(x, 0.34, z);
+    steerG.position.copy(pos);
     const spin = new THREE.Group();
     steerG.add(spin);
     vehicle.add(steerG);
     vehicle.updateMatrixWorld(true);
     spin.attach(node);
+    const cal = named[`Caliper_${tag}`];
+    if (cal) steerG.attach(cal);
     wheels.push({ steerG, spin, front });
   }
+  vehicle.updateMatrixWorld(true);
+  const bbox = new THREE.Box3().setFromObject(vehicle);
+  const noseZ = bbox.min.z;
+  const rearZ = bbox.max.z;
+  const trackHalf = wheels.reduce((a, w) => Math.max(a, Math.abs(w.steerG.position.x)), 0.8);
   const headlights = [];
-  for (const x of [-0.55, 0.55]) {
+  for (const s of [-1, 1]) {
+    const x = s * trackHalf * 0.62;
     const spot = new THREE.SpotLight(0xffe9bb, 0, 65, 0.42, 0.5, 1.1);
-    spot.position.set(x, 0.62, -2.2);
+    spot.position.set(x, 0.62, noseZ + 0.35);
     const target = new THREE.Object3D();
-    target.position.set(x * 1.4, 0.05, -26);
+    target.position.set(x * 1.5, 0.05, noseZ - 24);
     vehicle.add(target);
     spot.target = target;
     vehicle.add(spot);
@@ -992,7 +1028,7 @@ export async function loadCarGLB(carId) {
     new THREE.MeshBasicMaterial({ color: 0x6db3ff, transparent: true, opacity: 0.85 })
   );
   flame.rotation.x = -Math.PI / 2;
-  flame.position.set(0, 0.32, 2.5);
+  flame.position.set(0, 0.32, rearZ + 0.1);
   flame.visible = false;
   body.add(flame);
   if (!headMat) headMat = new THREE.MeshStandardMaterial({ color: 0xfff2cf, emissive: 0xffdf9e, emissiveIntensity: 0.7, roughness: 0.2 });
@@ -1010,7 +1046,7 @@ export async function loadMapGLB(world) {
     gltf.scene.traverse((o) => {
       if (!o.isMesh) return;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
-      const isGround = mats.some((m) => m.name === 'terrain_mat' || m.name === 'road_mat');
+      const isGround = mats.some((m) => m.name.startsWith('terrain_') || m.name.startsWith('road') || m.name === 'dirt_mat');
       o.castShadow = !isGround;
       o.receiveShadow = true;
     });

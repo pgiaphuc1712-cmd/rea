@@ -266,11 +266,11 @@ export function surfaceAtPoint(x, z, hint = 0) {
 
 export const CARS = {
   kairo: {
-    id: 'kairo', name: 'Kairo R', drive: 'AWD', rearShare: 0.625,
+    id: 'kairo', name: 'Vane 02 KAIRO', drive: 'AWD', rearShare: 0.625,
     power: 1.0, grip: 1.0, note: 'Rear-biased AWD. Forgiving, pulls out of slides.',
   },
   vetra: {
-    id: 'vetra', name: 'Vetra RS', drive: 'RWD', rearShare: 0.92,
+    id: 'vetra', name: 'Vesper K-04 II', drive: 'RWD', rearShare: 0.92,
     power: 1.06, grip: 0.97, note: 'Rear-wheel drive. Loose, faster on the straight.',
   },
 };
