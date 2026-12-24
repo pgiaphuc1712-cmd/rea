@@ -27,6 +27,7 @@
   }
   #app { position: fixed; inset: 0; }
   canvas#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #vignette { position: absolute; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(ellipse at center, transparent 52%, rgba(3, 5, 10, 0.38) 100%); }
   .hidden { display: none !important; }
 
   /* Minimal in-game HUD */
@@ -131,6 +132,7 @@
 <body>
 <div id="app">
   <canvas id="game" width="960" height="540" tabindex="0" aria-label="Gridline Drift free roam. W A S D to drive, drag mouse to look around."></canvas>
+  <div id="vignette"></div>
 
   <div id="hud" class="hidden">
     <button type="button" id="btn-menu" aria-label="Open menu">☰</button>
@@ -746,12 +748,12 @@ function updateVehicle(alpha, time) {
     if (w.front) w.steerG.rotation.y = car.wheelAngle;
     w.spin.rotation.x = wheelSpin;
   }
-  carMesh.tailMat.emissiveIntensity = car.braking ? 3.4 : (lightsOn ? 1.5 : 0.55);
+  for (const m of carMesh.tailMats || [carMesh.tailMat]) m.emissiveIntensity = car.braking ? 2.6 : (lightsOn ? 1.5 : 0.55);
   carMesh.flame.visible = car.nitroTicks > 0;
   if (carMesh.flame.visible) carMesh.flame.scale.set(1, 1, 0.8 + Math.random() * 0.7);
   const lf = lightsOn ? Math.max(world.state.headlightFactor, 0.55) : 0;
   for (const s of carMesh.headlights) s.intensity = lf * 300;
-  carMesh.headMat.emissiveIntensity = lightsOn ? 1.1 + lf * 2.8 : 0.35;
+  for (const m of carMesh.headMats || [carMesh.headMat]) m.emissiveIntensity = lightsOn ? 1.2 + lf * 3 : 0.35;
 
   world.sun.position.set(x + world.state.sunDir.x * 170, world.state.sunDir.y * 170 + y, z + world.state.sunDir.z * 170);
   world.sun.target.position.set(x, y, z);

@@ -304,7 +304,7 @@ export function buildCar(carId) {
   flame.visible = false;
   body.add(flame);
 
-  return { vehicle, body, wheels, headlights, tailMat, headMat, flame, paint };
+  return { vehicle, body, wheels, headlights, headMat, tailMat, headMats: [headMat], tailMats: [tailMat], flame, paint };
 }
 
 export const TIME_PRESETS = {
@@ -352,6 +352,8 @@ export function buildScene3D() {
   const skyUniforms = {
     topColor: { value: new THREE.Color(0x2f6fd6) },
     horizonColor: { value: new THREE.Color(0xbfe0f7) },
+    sunDirection: { value: new THREE.Vector3(0, 1, 0) },
+    sunColor: { value: new THREE.Color(0xffffff) },
     offset: { value: 33 },
     exponent: { value: 0.72 },
   };
@@ -360,7 +362,7 @@ export function buildScene3D() {
     new THREE.ShaderMaterial({
       uniforms: skyUniforms,
       vertexShader: 'varying vec3 vWorldPosition; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vWorldPosition = wp.xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: 'uniform vec3 topColor; uniform vec3 horizonColor; uniform float offset; uniform float exponent; varying vec3 vWorldPosition; void main(){ float h = normalize(vWorldPosition + vec3(0.0, offset, 0.0)).y; gl_FragColor = vec4(mix(horizonColor, topColor, pow(max(h, 0.0), exponent)), 1.0); }',
+      fragmentShader: 'uniform vec3 topColor; uniform vec3 horizonColor; uniform vec3 sunDirection; uniform vec3 sunColor; uniform float offset; uniform float exponent; varying vec3 vWorldPosition; void main(){ vec3 dir = normalize(vWorldPosition - cameraPosition); float h = normalize(vWorldPosition + vec3(0.0, offset, 0.0)).y; vec3 col = mix(horizonColor, topColor, pow(max(h, 0.0), exponent)); float sd = max(dot(dir, normalize(sunDirection)), 0.0); col += sunColor * (pow(sd, 350.0) * 1.7 + pow(sd, 10.0) * 0.22); gl_FragColor = vec4(col, 1.0); }',
       side: THREE.BackSide, depthWrite: false, fog: false,
     })
   );
@@ -609,6 +611,8 @@ export function buildScene3D() {
     hemi.intensity = preset.hemiIntensity;
     skyUniforms.topColor.value.set(preset.skyTop);
     skyUniforms.horizonColor.value.set(preset.skyHorizon);
+    skyUniforms.sunDirection.value.copy(preset.sunDir);
+    skyUniforms.sunColor.value.set(preset.sunColor);
     scene.fog.color.set(preset.fog);
     scene.fog.density = preset.fogDensity;
     waterMat.color.set(preset.water);
@@ -756,10 +760,48 @@ export async function loadCarGLB(carId) {
   flame.position.set(0, 0.32, rearZ + 0.1);
   flame.visible = false;
   body.add(flame);
-  if (!headMat) headMat = new THREE.MeshStandardMaterial({ color: 0xfff2cf, emissive: 0xffdf9e, emissiveIntensity: 0.7, roughness: 0.2 });
-  if (!tailMat) tailMat = new THREE.MeshStandardMaterial({ color: 0x7d1220, emissive: 0xd81f35, emissiveIntensity: 0.9, roughness: 0.3 });
+  const headMats = [];
+  const tailMats = [];
+  if (headMat) {
+    headMat.emissive = new THREE.Color(0xffdf9e);
+    headMats.push(headMat);
+  } else {
+    headMat = new THREE.MeshStandardMaterial({ color: 0xfff2cf, emissive: 0xffdf9e, emissiveIntensity: 1.2, roughness: 0.25, metalness: 0.1 });
+    headMats.push(headMat);
+    for (const s of [-1, 1]) {
+      const lens = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.11, 0.05), headMat);
+      lens.position.set(s * trackHalf * 0.62, 0.66, noseZ - 0.02);
+      lens.castShadow = false;
+      vehicle.add(lens);
+    }
+  }
+  if (tailMat) {
+    tailMat.emissive = new THREE.Color(0xff2233);
+    tailMats.push(tailMat);
+  } else {
+    tailMat = new THREE.MeshStandardMaterial({ color: 0x7d1220, emissive: 0xd81f35, emissiveIntensity: 1.2, roughness: 0.3, metalness: 0.1 });
+    tailMats.push(tailMat);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(trackHalf * 1.72, 0.11, 0.05), tailMat);
+    bar.position.set(0, 0.72, rearZ + 0.02);
+    bar.castShadow = false;
+    vehicle.add(bar);
+  }
   if (!paint) paint = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.4 });
-  return { vehicle, body, wheels, headlights, tailMat, headMat, flame, paint };
+  if (paint && !paint.isMeshPhysicalMaterial) {
+    const phys = new THREE.MeshPhysicalMaterial({
+      color: paint.color, map: paint.map, roughnessMap: paint.roughnessMap,
+      metalnessMap: paint.metalnessMap, normalMap: paint.normalMap,
+      roughness: paint.roughness, metalness: paint.metalness,
+      clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.25,
+    });
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      if (Array.isArray(o.material)) o.material = o.material.map((m) => (m === paint ? phys : m));
+      else if (o.material === paint) o.material = phys;
+    });
+    paint = phys;
+  }
+  return { vehicle, body, wheels, headlights, headMat, tailMat, headMats, tailMats, flame, paint };
 }
 
 export async function loadMapGLB(world) {
@@ -772,6 +814,7 @@ export async function loadMapGLB(world) {
       if (!o.isMesh) return;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       const isGround = mats.some((m) => m.name.startsWith('terrain_') || m.name.startsWith('road') || m.name === 'dirt_mat');
+      if (isGround) for (const m of mats) { if (m.map) { m.bumpMap = m.map; m.bumpScale = 0.6; } }
       o.castShadow = !isGround;
       o.receiveShadow = true;
     });
