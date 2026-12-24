@@ -1,5 +1,6 @@
 import bpy
 import sys
+import math
 import os
 from mathutils import Matrix
 
@@ -171,6 +172,7 @@ trim = make_mat('trim_black', (0.012, 0.012, 0.014), metallic=0.3, roughness=0.5
 tire_m = make_mat('tire', (0.012, 0.012, 0.013), metallic=0.0, roughness=0.95)
 rim_m = make_mat('rim', (0.72, 0.74, 0.78), metallic=0.9, roughness=0.35)
 rim_dark = make_mat('rim_dark', (0.05, 0.05, 0.06), metallic=0.4, roughness=0.6)
+caliper_m = make_mat('caliper', (0.55, 0.06, 0.05), metallic=0.2, roughness=0.4)
 disc_m = make_mat('brake_disc', (0.28, 0.28, 0.3), metallic=0.9, roughness=0.5)
 head_m = make_mat('headlight', (0.9, 0.92, 0.88), metallic=0.1, roughness=0.25, emission=(1.0, 0.88, 0.62), emission_strength=2.2)
 tail_m = make_mat('taillight', (0.35, 0.01, 0.03), metallic=0.2, roughness=0.3, emission=(1.0, 0.04, 0.07), emission_strength=1.6)
@@ -265,31 +267,75 @@ else:
     cyl('exhaust_R', 0.045, 0.18, (-2.31, -0.45, 0.28), metal_dark, rot=(0, 1.5708, 0), parent=root)
 
 
+def lathe_tyre(tag, parent):
+    half = [(0.200, 0.058), (0.226, 0.073), (0.259, 0.085), (0.289, 0.091), (0.313, 0.091),
+            (0.331, 0.085), (0.342, 0.075), (0.346, 0.062), (0.347, 0.051), (0.3442, 0.039),
+            (0.3472, 0.027), (0.3476, 0.014), (0.3480, 0.0)]
+    profile = [(r, -y) for r, y in reversed(half[:-1])] + half
+    seg = 40
+    verts = []
+    for r, y in profile:
+        for j in range(seg):
+            a = 2.0 * math.pi * j / seg
+            verts.append((r * math.cos(a), y, r * math.sin(a)))
+    faces = []
+    for i in range(len(profile) - 1):
+        for j in range(seg):
+            j2 = (j + 1) % seg
+            a0 = i * seg + j
+            faces.append((a0, a0 + seg, a0 + seg + (j2 - j if j2 > j else seg - j - 1) if False else i * seg + j2, i * seg + j))
+    faces = []
+    for i in range(len(profile) - 1):
+        for j in range(seg):
+            j2 = (j + 1) % seg
+            faces.append((i * seg + j, (i + 1) * seg + j, (i + 1) * seg + j2, i * seg + j2))
+    me = bpy.data.meshes.new(f'tyre_mesh_{tag}')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    me.materials.append(tire_m)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    o = bpy.data.objects.new(f'tire_{tag}', me)
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = parent
+    o.location = (0, 0, 0)
+    return o
+
+
 def make_wheel(tag, x, y):
     side = 1 if y > 0 else -1
     steer = empty(f'steer_{tag}', (x, y, 0.34), parent=root)
     spin = empty(f'spin_{tag}', (0, 0, 0), parent=steer)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.255, minor_radius=0.09, major_segments=30, minor_segments=14, location=(0, 0, 0), rotation=(1.5708, 0, 0))
-    tire = bpy.context.active_object
-    tire.name = f'tire_{tag}'
-    tire.data.materials.append(tire_m)
-    tire.parent = spin
-    tire.location = (0, 0, 0)
-    cyl(f'rim_{tag}', 0.20, 0.13, (0, side * 0.005, 0), rim_dark, rot=(1.5708, 0, 0), parent=spin, vertices=28, smooth=False)
-    cyl(f'disc_{tag}', 0.14, 0.03, (0, -side * 0.02, 0), disc_m, rot=(1.5708, 0, 0), parent=spin, vertices=28, smooth=False)
-    cyl(f'hub_{tag}', 0.062, 0.17, (0, side * 0.01, 0), rim_m, rot=(1.5708, 0, 0), parent=spin, vertices=16, smooth=False)
+    lathe_tyre(tag, spin)
+    cyl(f'rim_{tag}', 0.202, 0.13, (0, 0, 0), rim_dark, rot=(1.5708, 0, 0), parent=spin, vertices=28, smooth=False)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.197, minor_radius=0.017, major_segments=36, minor_segments=10, location=(0, side * 0.060, 0), rotation=(1.5708, 0, 0))
+    lip = bpy.context.active_object
+    lip.name = f'rimlip_{tag}'
+    lip.data.materials.append(rim_m)
+    lip.parent = spin
+    lip.location = (0, side * 0.060, 0)
+    shade_smooth(lip)
+    cyl(f'disc_{tag}', 0.148, 0.026, (0, -side * 0.030, 0), disc_m, rot=(1.5708, 0, 0), parent=spin, vertices=32, smooth=False)
+    bpy.ops.mesh.primitive_cube_add(location=(-0.125, -side * 0.030, 0.03))
+    cal = bpy.context.active_object
+    cal.name = f'caliper_{tag}'
+    cal.dimensions = (0.07, 0.055, 0.13)
+    cal.data.materials.append(caliper_m)
+    cal.parent = spin
+    cal.location = (-0.125, -side * 0.030, 0.03)
+    cyl(f'hub_{tag}', 0.055, 0.16, (0, side * 0.012, 0), rim_m, rot=(1.5708, 0, 0), parent=spin, vertices=16, smooth=False)
+    cyl(f'cap_{tag}', 0.032, 0.014, (0, side * 0.090, 0), rim_dark, rot=(1.5708, 0, 0), parent=spin, vertices=16, smooth=False)
     for k in range(5):
         ang = k * 1.2566
         bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0))
         sp = bpy.context.active_object
         sp.name = f'spoke_{tag}_{k}'
-        sp.data.transform(Matrix.Diagonal((0.195, 0.042, 0.046, 1.0)))
+        sp.data.transform(Matrix.Diagonal((0.185, 0.034, 0.033, 1.0)))
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-        sp.data.transform(Matrix.Translation((0.10, 0, 0)) @ Matrix.Rotation(ang, 4, 'Y'))
+        sp.data.transform(Matrix.Translation((0.110, 0, 0)) @ Matrix.Rotation(ang, 4, 'Y'))
         sp.data.materials.append(rim_m)
         sp.parent = spin
-        sp.location = (0, side * 0.076, 0)
-    shade_smooth(tire)
+        sp.location = (0, side * 0.068, 0)
 
 
 make_wheel('FL', 1.33, 0.82)

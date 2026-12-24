@@ -82,12 +82,25 @@ function nearDestination(x, z, r) {
   return false;
 }
 
+const BUILDING_RADII = { Festival: 36, 'Harbor Junction': 30, 'Summit Junction': 55, 'South Shore': 26, 'Old Village': 40 };
+export const BUILDING_SITES = DESTINATIONS.map((d) => ({ name: d.name, x: d.x, z: d.z, r: BUILDING_RADII[d.name] || 24 }));
+
+function nearBuildingSite(x, z) {
+  for (const s of BUILDING_SITES) {
+    const dx = x - s.x, dz = z - s.z;
+    if (dx * dx + dz * dz < s.r * s.r) return true;
+  }
+  return false;
+}
+
+export const BUILDING_COLLIDERS = [{x:23.84,z:444.59,r:3.9},{x:23.12,z:435.38,r:3.9},{x:8.05,z:407.08,r:2.5},{x:16.95,z:406.77,r:2.5},{x:26.99,z:408.54,r:2.5},{x:35.89,z:408.24,r:2.5},{x:43.94,z:409.85,r:2.5},{x:14.12,z:434.3,r:2.5},{x:34.14,z:436.84,r:2.5},{x:43.04,z:436.54,r:2.5},{x:-48.35,z:61.11,r:5.9},{x:-41.59,z:75.44,r:5.9},{x:21.72,z:-4.92,r:5.4},{x:27.82,z:6.78,r:5.4},{x:-16.84,z:20.54,r:3.0},{x:-19.16,z:21.63,r:3.0},{x:-20.58,z:17.73,r:3.0},{x:-16.39,z:15.75,r:3.0},{x:-30.43,z:50.87,r:3.0},{x:1.44,z:29.51,r:1.1},{x:7.41,z:16.85,r:1.1},{x:-57.67,z:-154.47,r:4.4},{x:-51.16,z:-149.96,r:4.4},{x:-42.08,z:-162.01,r:2.9},{x:-52.22,z:-159.06,r:2.2},{x:-50.44,z:-159.79,r:2.2},{x:-52.13,z:-159.81,r:2.2},{x:-46.92,z:-159.33,r:2.4},{x:-34.92,z:402.55,r:1.7},{x:-40.89,z:401.89,r:1.7},{x:-46.85,z:401.24,r:1.7},{x:-52.82,z:400.59,r:1.7},{x:-44.86,z:401.46,r:1.7},{x:13.72,z:409.4,r:3.2},{x:6.81,z:396.01,r:3.2},{x:29.75,z:411.53,r:3.2},{x:51.63,z:412.1,r:3.2},{x:45.64,z:411.67,r:3.2},{x:67.52,z:412.24,r:3.2},{x:6.67,z:394.01,r:3.2},{x:59.59,z:412.42,r:3.2}];
+
 export function buildWorldData(seed = WORLD_SEED) {
   const rand = mulberry32(seed);
   const trees = [];
   const rocks = [];
   const bushes = [];
-  const colliders = [];
+  const colliders = [...BUILDING_COLLIDERS];
 
   for (let attempt = 0; attempt < 15000 && trees.length < 4200; attempt++) {
     const ang = rand() * Math.PI * 2;
@@ -98,6 +111,7 @@ export function buildWorldData(seed = WORLD_SEED) {
     if (rand() > 0.22 + forest * 0.72) continue;
     if (roadDistance(x, z) < 13) continue;
     if (nearDestination(x, z, 9)) continue;
+    if (nearBuildingSite(x, z)) continue;
     const y = terrainHeight(x, z, 0);
     if (y < WATER_LEVEL + 0.5) continue;
     if (slopeAt(x, z, 0) > 0.85) continue;
@@ -114,6 +128,7 @@ export function buildWorldData(seed = WORLD_SEED) {
     const z = Math.sin(ang) * rad;
     if (roadDistance(x, z) < 9) continue;
     if (nearDestination(x, z, 9)) continue;
+    if (nearBuildingSite(x, z)) continue;
     const y = terrainHeight(x, z, 0);
     if (y < WATER_LEVEL + 0.2) continue;
     const scale = 0.5 + rand() * 2.4;
@@ -128,6 +143,7 @@ export function buildWorldData(seed = WORLD_SEED) {
     const z = Math.sin(ang) * rad;
     if (roadDistance(x, z) < 8.5) continue;
     if (nearDestination(x, z, 8)) continue;
+    if (nearBuildingSite(x, z)) continue;
     const y = terrainHeight(x, z, 0);
     if (y < WATER_LEVEL + 0.3) continue;
     bushes.push({ x, z, y, yaw: rand() * Math.PI * 2, scale: 0.6 + rand() * 1.1, chunk: chunkKey(x, z) });
@@ -147,6 +163,7 @@ export function buildWorldData(seed = WORLD_SEED) {
       const z = smp.z + smp.tz * along + smp.rz * out;
       if (terrainHeight(x, z, 0) < WATER_LEVEL + 0.6) continue;
       if (nearDestination(x, z, 12)) continue;
+      if (nearBuildingSite(x, z)) continue;
       const yaw = Math.atan2(smp.tx, -smp.tz) + (rand() - 0.5) * 0.5 + (side < 0 ? Math.PI : 0);
       const house = { x, z, y: terrainHeight(x, z, 0), yaw, scale: 0.85 + rand() * 0.5, tint: rand(), chunk: chunkKey(x, z) };
       houses.push(house);
@@ -164,6 +181,7 @@ export function buildWorldData(seed = WORLD_SEED) {
       const x = smp.x + smp.tx * along + smp.rx * out;
       const z = smp.z + smp.tz * along + smp.rz * out;
       if (nearDestination(x, z, 12)) continue;
+      if (nearBuildingSite(x, z)) continue;
       tents.push({ x, z, y: terrainHeight(x, z, 0), yaw: rand() * Math.PI * 2, scale: 0.9 + rand() * 0.4, tint: rand(), chunk: chunkKey(x, z) });
       colliders.push({ x, z, r: 2.6 });
     }

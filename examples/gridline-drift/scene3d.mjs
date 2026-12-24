@@ -333,6 +333,7 @@ export const TIME_PRESETS = {
 
 export function buildScene3D() {
   const scene = new THREE.Scene();
+  scene.userData.groundMeshes = [];
   scene.fog = new THREE.FogExp2(0xc4dcee, 0.00055);
 
   const sun = new THREE.DirectionalLight(0xfff3dd, 3.1);
@@ -440,6 +441,7 @@ export function buildScene3D() {
     const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }));
     terrain.receiveShadow = true;
     scene.add(terrain);
+    scene.userData.groundMeshes.push(terrain);
   }
 
   {
@@ -496,6 +498,7 @@ export function buildScene3D() {
     const road = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 }));
     road.receiveShadow = true;
     scene.add(road);
+    scene.userData.groundMeshes.push(road);
   }
 
   {
@@ -667,6 +670,7 @@ export function buildScene3D() {
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 }));
     mesh.receiveShadow = true;
     scene.add(mesh);
+    scene.userData.groundMeshes.push(mesh);
   }
 
   for (const trap of SPEED_TRAPS) {
@@ -995,4 +999,25 @@ export async function loadCarGLB(carId) {
   if (!tailMat) tailMat = new THREE.MeshStandardMaterial({ color: 0x7d1220, emissive: 0xd81f35, emissiveIntensity: 0.9, roughness: 0.3 });
   if (!paint) paint = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.4 });
   return { vehicle, body, wheels, headlights, tailMat, headMat, flame, paint };
+}
+
+export async function loadMapGLB(world) {
+  try {
+    const url = new URL('./assets/map.glb', import.meta.url);
+    const res = await fetch(url);
+    if (!res.ok) return false;
+    const gltf = await gltfLoader.parseAsync(await res.arrayBuffer(), '');
+    gltf.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      const isGround = mats.some((m) => m.name === 'terrain_mat' || m.name === 'road_mat');
+      o.castShadow = !isGround;
+      o.receiveShadow = true;
+    });
+    world.scene.add(gltf.scene);
+    for (const m of world.scene.userData.groundMeshes || []) m.visible = false;
+    return true;
+  } catch {
+    return false;
+  }
 }

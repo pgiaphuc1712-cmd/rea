@@ -248,7 +248,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { advance, clamp, driftAngle, Lap, nearby, ROAD_NETWORK, SkillChain, spawn, STEP, surfaceAt, surfaceHeightAt, TRACK, verifyLap } from './physics.mjs';
-import { buildCar, buildScene3D, loadCarGLB } from './scene3d.mjs';
+import { buildCar, buildScene3D, loadCarGLB, loadMapGLB } from './scene3d.mjs';
 import { DESTINATIONS, DRIFT_ZONES, nearbyColliders, SPEED_TRAPS } from './world.mjs';
 
 const canvas = document.getElementById('game');
@@ -289,6 +289,7 @@ scene.add(camera);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.4;
+await loadMapGLB(world);
 
 let carMesh = null;
 let carId = 'kairo';
