@@ -12,41 +12,27 @@ test('world generation is deterministic', () => {
   assert.deepEqual(a.houses[0], b.houses[0]);
 });
 
-test('trees avoid the road corridor and the lake', () => {
+test('flat map has no tree scatter', () => {
   const world = buildWorldData(1729);
-  assert.ok(world.trees.length > 3000, `trees ${world.trees.length}`);
-  for (const tree of world.trees) {
-    assert.ok(tree.y > WATER_LEVEL + 0.4, `tree in water at ${tree.x},${tree.z}`);
-    const d = Math.abs(nearby(tree.x, tree.z, 0).d);
-    assert.ok(d >= 12.5, `tree near road d=${d} at ${tree.x},${tree.z}`);
-    assert.ok(roadDistanceAt(tree.x, tree.z) >= 12.5, `tree on network road at ${tree.x},${tree.z}`);
-  }
+  assert.equal(world.trees.length, 0, `trees ${world.trees.length}`);
 });
 
-test('rocks and bushes stay off the racing surface', () => {
+test('flat map has no rocks or bushes', () => {
   const world = buildWorldData(1729);
-  for (const rock of world.rocks) assert.ok(roadDistanceAt(rock.x, rock.z) >= 8.9);
-  for (const bush of world.bushes) assert.ok(roadDistanceAt(bush.x, bush.z) >= 8.4);
+  assert.equal(world.rocks.length, 0);
+  assert.equal(world.bushes.length, 0);
 });
 
-test('houses form clusters off the track with colliders', () => {
+test('flat map has no houses or colliders', () => {
   const world = buildWorldData(1729);
-  assert.ok(world.houses.length >= 15, `houses ${world.houses.length}`);
-  for (const house of world.houses) {
-    assert.ok(Math.abs(nearby(house.x, house.z, 0).d) > 12);
-    assert.ok(house.y > WATER_LEVEL);
-  }
-  assert.ok(world.colliders.length >= world.trees.length);
+  assert.equal(world.houses.length, 0);
+  assert.equal(world.tents.length, 0);
+  assert.equal(world.colliders.length, 0);
 });
 
-test('chunks tile the explorable disc', () => {
+test('flat map has no populated chunks', () => {
   const world = buildWorldData(1729);
-  assert.ok(world.chunks.length >= 40, `chunks ${world.chunks.length}`);
-  for (const chunk of world.chunks) {
-    const total = chunk.trees.length + chunk.rocks.length + chunk.bushes.length + chunk.houses.length;
-    assert.ok(total > 0, `empty chunk ${chunk.key}`);
-    assert.ok(Math.hypot(chunk.cx, chunk.cz) < VIEW_RADIUS + 240);
-  }
+  assert.equal(world.chunks.length, 0);
   assert.equal(chunkKey(0, 0), chunkKey(10, 10));
   assert.notEqual(chunkKey(0, 0), chunkKey(2000, 0));
 });

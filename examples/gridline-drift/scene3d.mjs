@@ -501,90 +501,6 @@ export function buildScene3D() {
     scene.userData.groundMeshes.push(road);
   }
 
-  {
-    const mat = new THREE.MeshStandardMaterial({ color: 0xb9c0c9, roughness: 0.35, metalness: 0.85 });
-    for (const sideSign of [-1, 1]) {
-      const pts = [];
-      TRACK.samples.forEach((smp, i) => {
-        if (i % 4) return;
-        const off = sideSign * 7.6;
-        pts.push(new THREE.Vector3(smp.x + smp.rx * off, trackElevation(smp.s) + 0.62, smp.z + smp.rz * off));
-      });
-      const curve = new THREE.CatmullRomCurve3(pts, true);
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 360, 0.05, 6, true), mat);
-      tube.castShadow = false;
-      scene.add(tube);
-    }
-    const postGeo = new THREE.BoxGeometry(0.14, 0.62, 0.14);
-    const postMat = new THREE.MeshStandardMaterial({ color: 0x8f969f, roughness: 0.5, metalness: 0.7 });
-    const posts = [];
-    TRACK.samples.forEach((smp, i) => {
-      if (i % 2) return;
-      for (const sideSign of [-1, 1]) {
-        const off = sideSign * 7.6;
-        posts.push({ x: smp.x + smp.rx * off, z: smp.z + smp.rz * off, y: trackElevation(smp.s) + 0.31, yaw: Math.atan2(smp.tx, -smp.tz), scale: 1 });
-      }
-    });
-    const postMesh = instanced(postGeo, postMat, posts);
-    if (postMesh) {
-      postMesh.castShadow = false;
-      scene.add(postMesh);
-    }
-  }
-
-  {
-    const smp = TRACK.samples[0];
-    const group = new THREE.Group();
-    const right = new THREE.Vector3(smp.rx, 0, smp.rz).normalize();
-    const tangent = new THREE.Vector3(smp.tx, 0, smp.tz).normalize();
-    const basis = new THREE.Matrix4().makeBasis(right, UP.clone(), tangent);
-    group.quaternion.setFromRotationMatrix(basis);
-    group.position.set(smp.x, trackElevation(smp.s), smp.z);
-
-    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x22304f, roughness: 0.5, metalness: 0.4 });
-    for (const sx of [-7.8, 7.8]) {
-      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.7, 6.6, 0.7), pillarMat);
-      pillar.position.set(sx, 3.3, 0);
-      pillar.castShadow = true;
-      group.add(pillar);
-    }
-    const bannerTex = canvasTexture((g, w, h) => {
-      g.fillStyle = '#070b16'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#2c6bef'; g.fillRect(0, h - 26, w, 10);
-      g.fillStyle = '#e8b64c'; g.fillRect(0, h - 40, w, 5);
-      g.fillStyle = '#ffffff';
-      g.font = '800 64px Archivo, Arial, sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('GRIDLINE ◆ NORTH SHORE', w / 2, h / 2 - 8);
-      g.font = '600 26px Archivo, Arial, sans-serif';
-      g.fillStyle = '#93a4c4';
-      g.fillText('FREE ROAM · DRIFT · TIME TRIAL', w / 2, h - 58);
-    });
-    const banner = new THREE.Mesh(
-      new THREE.BoxGeometry(16.4, 1.9, 0.35),
-      new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.6, metalness: 0.1 })
-    );
-    banner.position.set(0, 5.9, 0);
-    banner.castShadow = true;
-    group.add(banner);
-
-    const checkTex = canvasTexture((g, w, h) => {
-      const n = 12, m = 3;
-      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
-        g.fillStyle = (i + j) % 2 ? '#111318' : '#e8eef4';
-        g.fillRect(i * w / n, j * h / m, w / n + 1, h / m + 1);
-      }
-    }, 512, 128);
-    checkTex.wrapS = THREE.RepeatWrapping;
-    const lineGeo = new THREE.PlaneGeometry(12.4, 2.4);
-    lineGeo.rotateX(-Math.PI / 2);
-    const line = new THREE.Mesh(lineGeo, new THREE.MeshStandardMaterial({ map: checkTex, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }));
-    line.position.set(0, 0.17, 0);
-    line.receiveShadow = true;
-    group.add(line);
-    scene.add(group);
-  }
-
   const waterMat = new THREE.MeshPhysicalMaterial({ color: 0x1a6d8c, roughness: 0.08, metalness: 0.05, transparent: true, opacity: 0.94 });
   {
     const waterGeo = new THREE.PlaneGeometry(2200, 900, 1, 1);
@@ -593,46 +509,6 @@ export function buildScene3D() {
     water.position.set(0, WATER_LEVEL, 720);
     water.receiveShadow = true;
     scene.add(water);
-  }
-
-  {
-    const seg = 140;
-    const levels = [
-      { r: 1180, y: -12 },
-      { r: 1380, y: 55 },
-      { r: 1600, y: 195 },
-      { r: 1850, y: 40 },
-    ];
-    const verts = [], cols = [], idx = [];
-    const cRock = new THREE.Color(0x6f7076);
-    const cSnow = new THREE.Color(0xf2f5f8);
-    const cLow = new THREE.Color(0x51683f);
-    const tmp = new THREE.Color();
-    for (let i = 0; i <= seg; i++) {
-      const a = (i % seg) / seg * Math.PI * 2;
-      const ridge = 0.65 + 0.35 * Math.sin(a * 5 + 1.2) * Math.cos(a * 3);
-      levels.forEach((lv) => {
-        const y = lv.y * ridge + (lv.y > 100 ? (Math.sin(a * 11) * 38) : 0);
-        verts.push(Math.cos(a) * lv.r, Math.max(-14, y), Math.sin(a) * lv.r);
-        if (Math.max(-14, y) > 165) tmp.copy(cSnow);
-        else if (Math.max(-14, y) > 70) tmp.copy(cRock);
-        else tmp.copy(cLow);
-        cols.push(tmp.r, tmp.g, tmp.b);
-      });
-    }
-    for (let i = 0; i < seg; i++) {
-      for (let k = 0; k < levels.length - 1; k++) {
-        const a = i * levels.length + k, b = (i + 1) * levels.length + k;
-        idx.push(a, b, a + 1, b, b + 1, a + 1);
-      }
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-    geo.setIndex(idx);
-    geo.computeVertexNormals();
-    const ring = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, side: THREE.DoubleSide }));
-    scene.add(ring);
   }
 
   for (const roadDef of ROAD_NETWORK) {
@@ -671,39 +547,6 @@ export function buildScene3D() {
     mesh.receiveShadow = true;
     scene.add(mesh);
     scene.userData.groundMeshes.push(mesh);
-  }
-
-  for (const trap of SPEED_TRAPS) {
-    const group = new THREE.Group();
-    const heading = new THREE.Vector3(Math.sin(trap.yaw), 0, -Math.cos(trap.yaw));
-    const right = new THREE.Vector3(Math.cos(trap.yaw), 0, Math.sin(trap.yaw));
-    const negHeading = heading.clone().multiplyScalar(-1);
-    group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, UP.clone(), negHeading));
-    group.position.set(trap.x, trap.y, trap.z);
-    const poleMatT = new THREE.MeshStandardMaterial({ color: 0x39414d, roughness: 0.5, metalness: 0.7 });
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.6, 8), poleMatT);
-    pole.position.set(7.6, 2.3, 0);
-    pole.castShadow = true;
-    group.add(pole);
-    const boxMat = new THREE.MeshStandardMaterial({ color: 0xe8b64c, roughness: 0.45, metalness: 0.3 });
-    const camBox = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.4, 0.8), boxMat);
-    camBox.position.set(7.6, 4.5, 0);
-    camBox.castShadow = true;
-    group.add(camBox);
-    const lens = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.11, 0.13, 0.22, 10),
-      new THREE.MeshStandardMaterial({ color: 0x10151f, roughness: 0.15, metalness: 0.4 })
-    );
-    lens.rotation.x = Math.PI / 2;
-    lens.position.set(7.6, 4.5, 0.5);
-    group.add(lens);
-    const strip = new THREE.Mesh(
-      new THREE.BoxGeometry(11, 0.05, 0.5),
-      new THREE.MeshStandardMaterial({ color: 0xe8b64c, roughness: 0.8, emissive: 0x8a6a20, emissiveIntensity: 0.35 })
-    );
-    strip.position.set(0, 0.18, 0);
-    group.add(strip);
-    scene.add(group);
   }
 
   const data = buildWorldData();

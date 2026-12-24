@@ -6,7 +6,7 @@ export const WHEELBASE = 2.665;
 export const GRAVITY = 9.81;
 export const FRICTION = { Asphalt: 1.87, Concrete: 1.73, Gravel: 1.55, Dirt: 1.28, Grass: 1.02, Water: 0.55 };
 export const WORLD_RADIUS = 980;
-export const WATER_LEVEL = 0.35;
+export const WATER_LEVEL = -1.5;
 
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -81,21 +81,11 @@ export function surfaceAt(s) {
 }
 
 export function trackElevation(s) {
-  const f = wrapS(s) / TRACK.length;
-  const w = Math.PI * 2;
-  return 18 + 9 * Math.sin(w * f + 0.7) + 5 * Math.sin(w * 3 * f + 2.1) + 2.2 * Math.sin(w * 7 * f + 0.4) + 0.9 * Math.sin(w * 13 * f);
+  return 0;
 }
 
 export function rawHeight(x, z) {
-  let h = 11
-    + 6 * Math.sin(x * 0.011 + 1.7) * Math.cos(z * 0.009 - 0.6)
-    + 3.5 * Math.sin(x * 0.033 + z * 0.021)
-    + 1.6 * Math.sin(x * 0.09) * Math.sin(z * 0.07 + 2.0)
-    + 0.7 * Math.sin(x * 0.023 - z * 0.031);
-  const r = Math.hypot(x, z);
-  h += smooth(r, 640, 1000) * (46 + 22 * Math.sin(x * 0.008 - z * 0.006) + 14 * Math.sin(z * 0.013 + 1.2));
-  const lake = smooth(z, 300, 470) * (1 - smooth(Math.abs(x), 620, 860));
-  return lerp(h, -5, lake);
+  return 0;
 }
 
 function samplePolyline(controls, closed) {
