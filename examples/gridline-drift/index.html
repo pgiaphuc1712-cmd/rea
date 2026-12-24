@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Gridline Drift 3D — a reverse-engineered browser racer</title>
+<title>Gridline Drift — Free Roam</title>
 <meta name="description" content="Playable 3D reconstruction fusing Fuji Drift's 120 Hz drift physics and replay-verified scoring, LibreCorsa's thermal-tyre and 500 Hz ideas and streaming pipeline, and Gamelarp Gridline's dark sapphire/gold presentation, in a free-roam North Shore world." />
 <style>
   :root {
@@ -17,181 +17,203 @@
     --ink-dim: #93a4c4;
     --line: #22304f;
     --danger: #ff5470;
-    --ok: #3ddc97;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
   body {
     background: var(--abyss);
     color: var(--ink);
     font-family: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
-    min-height: 100vh;
   }
-  header {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem;
-    padding: 1rem 1.25rem 0.75rem;
-    border-bottom: 1px solid var(--line);
+  #app { position: fixed; inset: 0; }
+  canvas#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  .hidden { display: none !important; }
+
+  /* Minimal in-game HUD */
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+  #btn-menu {
+    position: absolute; top: 16px; right: 16px; width: 44px; height: 44px;
+    pointer-events: auto; border-radius: 12px; cursor: pointer;
+    background: rgba(7, 11, 22, 0.55); border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff; font-size: 1.15rem; backdrop-filter: blur(6px);
   }
-  header h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.14em; font-weight: 800; }
-  header h1 .gem { color: var(--gold); }
-  header p { margin: 0; color: var(--ink-dim); font-size: 0.9rem; }
-  main { padding: 1rem 1.25rem 2rem; max-width: 1240px; margin: 0 auto; }
-  .stage { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0a1120; }
-  canvas#game { display: block; width: 100%; height: min(68vh, 620px); touch-action: none; cursor: grab; }
-  canvas#game:active { cursor: grabbing; }
-  .hud { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
-  .hud-speed { position: absolute; right: 1rem; bottom: 0.9rem; text-align: right; text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
-  .hud-speed .num { font-size: 2.6rem; font-weight: 800; line-height: 1; }
-  .hud-speed .unit { color: var(--ink-dim); font-size: 0.8rem; letter-spacing: 0.12em; }
-  .hud-speed .gear { color: var(--gold); font-weight: 700; font-size: 1.05rem; }
-  .rpmbar { width: 190px; height: 8px; margin: 0.4rem 0 0 auto; background: rgba(13,21,38,0.65); border-radius: 4px; overflow: hidden; }
-  .rpmbar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sapphire), var(--gold), var(--danger)); }
-  .hud-drift { position: absolute; left: 1rem; top: 0.9rem; text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
-  .hud-drift .pts { font-size: 1.9rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
-  .hud-drift .sub { color: var(--ink); font-size: 0.92rem; }
-  .hud-drift .combo { color: var(--sapphire-bright); font-weight: 700; }
-  .hud-meta { position: absolute; left: 1rem; bottom: 0.9rem; color: var(--ink-dim); font-size: 0.85rem; line-height: 1.5; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
-  .hud-meta b { color: var(--ink); }
-  .hud-stats { position: absolute; right: 1rem; top: 0.9rem; text-align: right; color: var(--ink-dim); font-size: 0.8rem; line-height: 1.55; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
-  .hud-stats b { color: var(--sapphire-bright); }
-  .warn {
-    position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
-    color: var(--danger); font-weight: 800; letter-spacing: 0.2em; font-size: 1.1rem; display: none;
-    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  #btn-menu:hover { background: rgba(17, 28, 51, 0.8); }
+  #hint {
+    position: absolute; left: 18px; bottom: 16px; font-size: 0.8rem; color: rgba(232, 238, 252, 0.85);
+    background: rgba(7, 11, 22, 0.5); padding: 8px 14px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08); transition: opacity 1.4s ease; backdrop-filter: blur(6px);
   }
-  .nitrobar { width: 150px; height: 7px; margin-top: 0.35rem; background: rgba(13,21,38,0.65); border-radius: 4px; overflow: hidden; }
-  .nitrobar > div { height: 100%; width: 100%; background: var(--sapphire-bright); }
-  .nitrobar.ready > div { background: var(--ok); }
-  .hud-chain { margin-top: 0.45rem; color: var(--sapphire-bright); font-weight: 700; font-size: 0.95rem; }
-  .hud-chain b { color: var(--ink); }
-  .chainbar { width: 150px; height: 6px; margin-top: 0.25rem; background: rgba(13,21,38,0.65); border-radius: 3px; overflow: hidden; }
-  .chainbar > div { height: 100%; background: var(--gold); }
-  .hud-event {
-    position: absolute; left: 50%; top: 27%; transform: translateX(-50%);
-    font-weight: 800; letter-spacing: 0.14em; font-size: 1.25rem; color: var(--gold);
-    text-shadow: 0 2px 12px rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.35s; white-space: nowrap;
+  #hint.fade { opacity: 0; }
+  #speedo { position: absolute; right: 24px; bottom: 18px; text-align: right; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
+  #hud-surface { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .speed-row { display: flex; align-items: baseline; gap: 9px; justify-content: flex-end; margin-top: 2px; }
+  #hud-speed { font-size: 3.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit { color: rgba(255,255,255,0.75); font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  #hud-gear {
+    font-size: 1.4rem; font-weight: 700; color: var(--gold); min-width: 44px; text-align: center;
+    border: 1px solid rgba(232, 182, 76, 0.55); border-radius: 9px; padding: 1px 10px;
+    background: rgba(7, 11, 22, 0.55);
   }
-  .hud-event.show { opacity: 1; }
-  .hud-event.bad { color: var(--danger); }
-  .hud-event.info { color: var(--sapphire-bright); }
-  .dmgbar { display: inline-block; width: 90px; height: 6px; background: rgba(13,21,38,0.7); border-radius: 3px; overflow: hidden; vertical-align: middle; }
-  .dmgbar > span { display: block; height: 100%; width: 0%; background: var(--danger); }
-  body.photo .hud { display: none; }
-  body.photo .controls { opacity: 0.3; }
-  body.photo .keys, body.photo .touch { display: none; }
-  canvas#minimap {
-    position: absolute; left: 1rem; bottom: 7.2rem; width: 168px; height: 140px;
-    border-radius: 10px; pointer-events: none; opacity: 0.92;
+  .rpmbar { width: 214px; height: 6px; margin: 9px 0 0 auto; background: rgba(255,255,255,0.16); border-radius: 3px; overflow: hidden; }
+  #rpmfill { height: 100%; width: 0; background: linear-gradient(90deg, var(--sapphire), var(--gold), var(--danger)); }
+
+  /* Menus */
+  .menu { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; z-index: 10; }
+  .menu .panel { pointer-events: auto; }
+  #menu-main { justify-content: flex-start; background: linear-gradient(90deg, rgba(7,11,22,0.85) 0%, rgba(7,11,22,0.55) 45%, rgba(7,11,22,0) 72%); }
+  .menu.center { justify-content: center; background: rgba(7,11,22,0.55); backdrop-filter: blur(6px); }
+  .panel {
+    width: min(450px, 93vw); margin-left: 4vw; padding: 32px 30px; max-height: 94vh; overflow-y: auto;
+    background: rgba(10, 17, 32, 0.8); border: 1px solid rgba(91, 140, 255, 0.28); border-radius: 18px;
+    backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
   }
-  .controls { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; padding: 0.85rem 0 0.25rem; }
-  button {
-    font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
-    color: var(--ink); background: var(--panel-2); border: 1px solid var(--line);
-    border-radius: 10px; padding: 0.55rem 0.95rem;
+  .panel.small { margin-left: 0; width: min(430px, 93vw); }
+  .brand { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.16em; }
+  .brand .gem { color: var(--gold); }
+  .tagline { color: var(--ink-dim); margin: 0.45rem 0 1.25rem; font-size: 0.95rem; }
+  .panel h2 { letter-spacing: 0.22em; margin: 0 0 16px; font-size: 1.25rem; }
+  .car-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .car-card {
+    text-align: left; background: rgba(17, 28, 51, 0.85); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; color: var(--ink); cursor: pointer; font: inherit; transition: border-color 0.15s, transform 0.15s;
   }
-  button:hover { border-color: var(--sapphire); }
-  button[aria-pressed="true"] { background: var(--sapphire); border-color: var(--sapphire); color: #fff; }
-  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .keys { color: var(--ink-dim); font-size: 0.88rem; margin-top: 0.35rem; line-height: 1.6; }
-  kbd {
-    background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px;
-    border-radius: 6px; padding: 0.05rem 0.4rem; font-family: inherit; color: var(--ink); font-size: 0.82rem;
+  .car-card:hover { transform: translateY(-2px); }
+  .car-card.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .car-name { font-weight: 800; letter-spacing: 0.07em; font-size: 0.98rem; }
+  .car-sub { color: var(--ink-dim); font-size: 0.78rem; margin: 0.3rem 0 0.7rem; }
+  .stat { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--ink-dim); margin-top: 5px; }
+  .stat span { width: 44px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .stat .bar { flex: 1; height: 5px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+  .stat .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--sapphire), var(--sapphire-bright)); }
+  .btn-primary {
+    width: 100%; padding: 15px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.24em;
+    color: #14100a; background: linear-gradient(180deg, #f6cd77, var(--gold)); border: none;
+    border-radius: 12px; cursor: pointer; font-family: inherit;
   }
-  .touch { display: none; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
-  .touch button { flex: 1 1 30%; padding: 0.9rem 0.5rem; user-select: none; -webkit-user-select: none; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .row-label { margin: 18px 0 7px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button, .toggles button {
+    flex: 1 1 auto; padding: 9px 8px; background: rgba(17, 28, 51, 0.85); color: var(--ink-dim);
+    border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font: inherit; font-size: 0.85rem;
+  }
+  .seg button:hover, .toggles button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"], .seg button.selected, .toggles button[aria-pressed="true"] {
+    color: #fff; border-color: var(--sapphire-bright); background: rgba(44, 107, 239, 0.38);
+  }
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pause-actions { display: flex; gap: 8px; margin-top: 20px; }
+  .pause-actions button {
+    flex: 1; padding: 11px 8px; background: transparent; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 10px; cursor: pointer; font: inherit; font-size: 0.88rem;
+  }
+  .pause-actions button:hover { border-color: var(--sapphire-bright); }
+  .keys-hint { color: var(--ink-dim); font-size: 0.78rem; line-height: 1.65; margin: 20px 0 0; }
+  .touch {
+    display: none; position: absolute; left: 50%; transform: translateX(-50%); bottom: 104px; z-index: 5;
+    gap: 6px; flex-wrap: wrap; justify-content: center; width: min(560px, 94vw);
+  }
+  .touch button {
+    flex: 1 1 28%; padding: 0.85rem 0.4rem; user-select: none; -webkit-user-select: none;
+    background: rgba(7, 11, 22, 0.55); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px;
+  }
   @media (pointer: coarse) { .touch { display: flex; } }
-  .finish { position: absolute; inset: 0; display: none; place-items: center; background: rgba(7, 11, 22, 0.72); pointer-events: auto; }
-  .finish.show { display: grid; }
-  .finish-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.8rem; text-align: center; max-width: 92%; }
-  .finish-card h2 { margin: 0 0 0.4rem; letter-spacing: 0.12em; }
-  .finish-card p { margin: 0.25rem 0; color: var(--ink-dim); }
-  .finish-card p b { color: var(--ink); }
-  .finish-card .verified { color: var(--ok); font-weight: 700; }
-  section.evidence { margin-top: 2rem; }
-  section.evidence h2 { font-size: 1.05rem; letter-spacing: 0.1em; margin: 0 0 0.6rem; }
-  section.evidence p { color: var(--ink-dim); line-height: 1.65; max-width: 74ch; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-  th, td { border: 1px solid var(--line); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
-  th { background: var(--panel); letter-spacing: 0.06em; }
-  td { color: var(--ink-dim); }
-  td:first-child { color: var(--ink); font-weight: 700; white-space: nowrap; }
-  code { color: var(--gold); font-size: 0.86em; }
-  footer { color: var(--ink-dim); font-size: 0.82rem; padding: 0 1.25rem 1.5rem; max-width: 1240px; margin: 0 auto; line-height: 1.6; }
-  a { color: var(--sapphire-bright); }
+  @media (max-width: 640px) {
+    #menu-main { justify-content: center; }
+    .panel { margin-left: 0; }
+    .car-grid { grid-template-columns: 1fr; }
+    #hud-speed { font-size: 2.6rem; }
+    #hint { display: none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>GRIDLINE<span class="gem"> ◆ </span>DRIFT 3D</h1>
-  <p>The North Shore loop in real 3D — Fuji Drift physics and scoring, LibreCorsa streaming and 500 Hz ideas, Gridline garage presentation. Circuit laps or free roam the whole island.</p>
-</header>
-<main>
-  <div class="stage">
-    <canvas id="game" width="960" height="540" tabindex="0" aria-label="Gridline Drift 3D driving canvas. Use arrow keys or W A S D to drive, drag with the mouse to look around."></canvas>
-    <div class="hud" aria-hidden="true">
-      <div class="hud-drift">
-        <div class="pts" id="hud-points">0</div>
-        <div class="sub"><span id="hud-angle">0°</span> drift · <span class="combo" id="hud-combo">×1.0</span> combo</div>
-        <div class="sub" id="hud-surface">Asphalt</div>
-        <div class="nitrobar ready" id="nitrobar"><div id="nitrofill"></div></div>
-        <div class="hud-chain" id="hud-chain" style="display:none">CHAIN <b id="hud-chainpts">0</b> · ×<span id="hud-chaincombo">1.0</span><div class="chainbar"><div id="chainfill"></div></div></div>
-      </div>
-      <div class="hud-stats">
-        <div><b id="stat-fps">— fps</b></div>
-        <div id="stat-draws">draws —</div>
-        <div id="stat-tris">tris —</div>
-        <div id="stat-scale"></div>
-        <div id="stat-cam">Chase cam</div>
-      </div>
-      <div class="warn" id="hud-wrongway">WRONG WAY</div>
-      <div class="hud-event" id="hud-event"></div>
-      <div class="hud-meta">
-        <div>Tyre bands · pressure <b id="hud-tyre">—</b></div>
-        <div id="hud-lapline">Lap <b id="hud-lap">0.0%</b> · <b id="hud-time">0:00.0</b></div>
-        <div>Mode <b id="hud-mode">Circuit</b> · <span id="hud-tod">Midday</span></div>
-        <div><b id="hud-level">Level 1</b> · XP <span id="hud-xp">0</span> · Damage <span class="dmgbar"><span id="hud-damagefill"></span></span></div>
-        <div id="hud-best"></div>
-      </div>
-      <canvas id="minimap" width="336" height="280"></canvas>
-      <div class="hud-speed">
-        <div><span class="num" id="hud-speed">0</span> <span class="unit">KM/H</span> <span class="gear" id="hud-gear">1</span></div>
-        <div class="rpmbar"><div id="rpmfill"></div></div>
-      </div>
+<body>
+<div id="app">
+  <canvas id="game" width="960" height="540" tabindex="0" aria-label="Gridline Drift free roam. W A S D to drive, drag mouse to look around."></canvas>
+
+  <div id="hud" class="hidden">
+    <button type="button" id="btn-menu" aria-label="Open menu">☰</button>
+    <div id="hint">W A S D drive · Space handbrake · Shift nitro · C camera · R reset · Esc menu</div>
+    <div id="speedo">
+      <div id="hud-surface">Grass</div>
+      <div class="speed-row"><span id="hud-speed">0</span><span class="unit">km/h</span><span id="hud-gear">1</span></div>
+      <div class="rpmbar"><div id="rpmfill"></div></div>
     </div>
-    <div class="finish" id="finish" role="dialog" aria-label="Lap complete">
-      <div class="finish-card">
-        <h2>LAP COMPLETE</h2>
-        <p>Points <b id="fin-points">0</b> · Drift distance <b id="fin-dist">0 m</b> · Time <b id="fin-time">0:00.0</b></p>
-        <p class="verified" id="fin-verify">Verifying replay…</p>
-        <p>Every input tick was recorded. Re-simulating the lap from scratch must reproduce this score exactly — the anti-cheat Fuji Drift runs on its leaderboard.</p>
-        <p><button type="button" id="btn-again">Drive again</button></p>
+  </div>
+
+  <div id="menu-main" class="menu">
+    <div class="panel">
+      <div class="brand"><span class="gem">◆</span> GRIDLINE DRIFT</div>
+      <p class="tagline">Free roam. Pick a car and drive — flat proving ground, no traffic, no rules.</p>
+      <div class="car-grid">
+        <button type="button" class="car-card selected" data-car="kairo">
+          <div class="car-name">VANE 02 KAIRO</div>
+          <div class="car-sub">AWD · rear-biased · forgiving</div>
+          <div class="stat"><span>Power</span><div class="bar"><i style="width:72%"></i></div></div>
+          <div class="stat"><span>Grip</span><div class="bar"><i style="width:82%"></i></div></div>
+          <div class="stat"><span>Drift</span><div class="bar"><i style="width:64%"></i></div></div>
+        </button>
+        <button type="button" class="car-card" data-car="vetra">
+          <div class="car-name">VESPER K-04 II</div>
+          <div class="car-sub">RWD · tail-happy · precise</div>
+          <div class="stat"><span>Power</span><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="stat"><span>Grip</span><div class="bar"><i style="width:66%"></i></div></div>
+          <div class="stat"><span>Drift</span><div class="bar"><i style="width:90%"></i></div></div>
+        </button>
+      </div>
+      <button type="button" id="btn-drive" class="btn-primary">DRIVE</button>
+      <div class="row-label">Graphics</div>
+      <div class="seg" role="group" aria-label="Graphics quality">
+        <button type="button" data-quality="low" aria-pressed="false">Low</button>
+        <button type="button" data-quality="med" aria-pressed="false">Medium</button>
+        <button type="button" data-quality="high" aria-pressed="true">High</button>
+      </div>
+      <div class="row-label">Time of day</div>
+      <div class="seg" role="group" aria-label="Time of day">
+        <button type="button" data-tod="midday" aria-pressed="false">Midday</button>
+        <button type="button" data-tod="golden" aria-pressed="true">Golden hour</button>
+        <button type="button" data-tod="dusk" aria-pressed="false">Dusk</button>
+      </div>
+      <p class="keys-hint">W A S D / arrows — drive · Space — handbrake · Shift — nitro · C — camera · R — reset car · Esc — pause menu</p>
+    </div>
+  </div>
+
+  <div id="menu-pause" class="menu center hidden">
+    <div class="panel small">
+      <h2>PAUSED</h2>
+      <button type="button" id="btn-resume" class="btn-primary">RESUME</button>
+      <div class="row-label">Car</div>
+      <div class="seg" role="group" aria-label="Car">
+        <button type="button" data-car="kairo" class="selected">Vane 02 · AWD</button>
+        <button type="button" data-car="vetra">Vesper K-04 · RWD</button>
+      </div>
+      <div class="row-label">Graphics</div>
+      <div class="seg" role="group" aria-label="Graphics quality">
+        <button type="button" data-quality="low" aria-pressed="false">Low</button>
+        <button type="button" data-quality="med" aria-pressed="false">Medium</button>
+        <button type="button" data-quality="high" aria-pressed="true">High</button>
+      </div>
+      <div class="row-label">Time of day</div>
+      <div class="seg" role="group" aria-label="Time of day">
+        <button type="button" data-tod="midday" aria-pressed="false">Midday</button>
+        <button type="button" data-tod="golden" aria-pressed="true">Golden hour</button>
+        <button type="button" data-tod="dusk" aria-pressed="false">Dusk</button>
+      </div>
+      <div class="row-label">Options</div>
+      <div class="toggles">
+        <button type="button" id="tgl-sound" aria-pressed="false">Sound</button>
+        <button type="button" id="tgl-assists" aria-pressed="true">Driving assists</button>
+        <button type="button" id="tgl-wet" aria-pressed="false">Wet surface</button>
+        <button type="button" id="tgl-substep" aria-pressed="false">500 Hz physics</button>
+      </div>
+      <div class="pause-actions">
+        <button type="button" id="btn-reset-car">Reset car</button>
+        <button type="button" id="btn-main-menu">Main menu</button>
       </div>
     </div>
   </div>
 
-  <div class="controls" role="group" aria-label="Game options">
-    <button type="button" id="car-kairo" aria-pressed="true">Vane 02 · AWD</button>
-    <button type="button" id="car-vetra" aria-pressed="false">Vesper K-04 · RWD</button>
-    <button type="button" id="btn-mode" aria-pressed="false">Free roam</button>
-    <button type="button" id="btn-camera">Camera (C)</button>
-    <button type="button" id="btn-travel">Travel: Harbor Junction</button>
-    <button type="button" id="btn-photo" aria-pressed="false">Photo (P)</button>
-    <button type="button" id="btn-tod">Golden hour</button>
-    <button type="button" id="btn-wet" aria-pressed="false">Wet surface</button>
-        <button type="button" id="btn-assists" aria-pressed="true">Assists</button>
-    <button type="button" id="btn-substep" aria-pressed="false">500 Hz physics</button>
-    <button type="button" id="btn-sound" aria-pressed="false">Sound</button>
-    <button type="button" id="q-high" aria-pressed="true">High</button>
-    <button type="button" id="q-med" aria-pressed="false">Medium</button>
-    <button type="button" id="q-low" aria-pressed="false">Low</button>
-    <button type="button" id="btn-reset">Reset car (R)</button>
-  </div>
-  <p class="keys">
-    <kbd>W</kbd>/<kbd>↑</kbd> throttle · <kbd>S</kbd>/<kbd>↓</kbd> brake &amp; reverse · <kbd>A</kbd><kbd>D</kbd> steer ·
-    <kbd>Space</kbd> handbrake · <kbd>Shift</kbd> nitro · <kbd>C</kbd> camera · <kbd>R</kbd> reset ·
-    Drag mouse to look around. Drift at <b>≥ 9°</b> above 6 m/s to score. In free roam you can drive anywhere — fields, the lake shore, the village.
-    The old top-down version is kept at <a href="./index-2d.html">index-2d.html</a> so the physics can be compared side by side.
-  </p>
   <div class="touch" aria-label="Touch controls">
     <button type="button" data-touch="left">◀ Left</button>
     <button type="button" data-touch="right">Right ▶</button>
@@ -200,46 +222,7 @@
     <button type="button" data-touch="handbrake">Handbrake</button>
     <button type="button" data-touch="nitro">Nitro</button>
   </div>
-
-  <section class="evidence">
-    <h2>WHAT WAS REVERSE-ENGINEERED — NOW IN 3D</h2>
-    <p>
-      The 3D rebuild follows how the two open-source games actually render, not just how they drive. Fuji Drift bakes its
-      sunlight, ambient occlusion and reflection probe, then streams the world by 64-unit regions with terrain occlusion;
-      LibreCorsa ships each circuit as a meshopt/KTX2 glTF from object storage, decodes it in workers, and steps quality
-      down by rungs when frames slip. This page applies the same ideas at showcase scale: chunked instanced scenery with
-      near/far LOD, fog and a mountain ring for the horizon, a following shadow camera, adaptive render scale, and a live
-      draw-call/triangle readout in the corner so you can see the budget being spent.
-    </p>
-    <p>
-      Full numbers — Fuji's 1.1 GB precompute budget, draw-call and triangle counts, LibreCorsa's 18–55 MB per-circuit
-      downloads and hardware tiers, and what a Horizon-scale browser build still needs — are documented in
-      <code>RESEARCH.md</code> next to this page.
-    </p>
-    <table>
-      <tr><th>Source</th><th>Evidence found</th><th>Rebuilt here</th></tr>
-      <tr>
-        <td>Fuji Drift (MIT)</td>
-        <td><code>src/driving.ts</code> 120 Hz model, friction values, rear-biased AWD, steering-limit curve, nitro timing; <code>src/powertrain.ts</code> gear ratios and boost; <code>src/competition.ts</code> scoring and replay verification. Rendering: <code>PRECOMPUTATION.md</code> — 97 MiB of baked sun-depth maps, ground AO bake, 256² cube reflection probe refreshed per region, <code>renderScale()</code> stepping 100% → 85% → 70% → 60%, chase camera 6.95 m back at 76° horizontal FOV, terrain-occlusion culling (543 → 498 draw calls), ~2.3M triangles/frame at 1080p on an M1.</td>
-        <td>All of the driving model, plus the render discipline: adaptive resolution with the same thresholds, baked-style lighting (fixed sun per time preset, following shadow camera), velocity-trailing chase camera with speed FOV, and an FPS/draws/tris readout.</td>
-      </tr>
-      <tr>
-        <td>LibreCorsa (AGPL-3.0)</td>
-        <td>Concepts only (no code copied): 500 Hz physics in a Web Worker, thermal three-band Pacejka tyre, circuits as glTF served from R2 (18–55 MB each, meshopt + KTX2, worker decode 18–82 ms → 3–14 ms on the main thread), <code>adaptive-quality.ts</code> CPU/GPU rungs, Low/Medium/High/Ultra presets with WebGPU upscaling on Ultra.</td>
-        <td>Three-band tyre temperatures feeding grip (HUD shows them), optional 500 Hz sub-step mode, quality presets that change shadow size, view distance and LOD range, and chunked scenery streaming in the spirit of its instanced scenery system.</td>
-      </tr>
-      <tr>
-        <td>Gamelarp Gridline (closed)</td>
-        <td>Public pages only: design system (Abyss <code>#070B16</code>, Sapphire <code>#2C6BEF</code>, gem gold, dark-only) and garage (Kairo R free, Vetra RS, 6 cars / 33 circuits, passes $4.99). The 3D client itself was not extractable by the fetcher, so no mechanics are claimed.</td>
-        <td>Garage pairing as the two cars (AWD Kairo R vs RWD Vetra RS, different paint and handling), dark sapphire/gold presentation, festival gantry branding.</td>
-      </tr>
-    </table>
-    <p>Checks: <code>node --test examples/gridline-drift/physics.test.mjs examples/gridline-drift/world.test.mjs</code> — 21 tests covering the physics and the world generator.</p>
-  </section>
-</main>
-<footer>
-  Clean-room reconstruction under the MIT-licensed Fuji Drift model values, with the Three.js r187 engine vendored under its MIT license (<code>vendor/</code>). LibreCorsa concepts only — AGPL-3.0 code not copied. Car and circuit names are homage labels; no original assets are used. Built as an REA showcase.
-</footer>
+</div>
 
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/examples/jsm/" } }
@@ -252,18 +235,9 @@ import { buildCar, buildScene3D, loadCarGLB, loadMapGLB } from './scene3d.mjs';
 import { DESTINATIONS, DRIFT_ZONES, nearbyColliders, SPEED_TRAPS } from './world.mjs';
 
 const canvas = document.getElementById('game');
-const minimap = document.getElementById('minimap');
-const mctx = minimap.getContext('2d');
 const $ = (id) => document.getElementById(id);
 const els = {
-  points: $('hud-points'), angle: $('hud-angle'), combo: $('hud-combo'), surface: $('hud-surface'),
-  speed: $('hud-speed'), gear: $('hud-gear'), rpm: $('rpmfill'), nitrobar: $('nitrobar'), nitrofill: $('nitrofill'),
-  wrongway: $('hud-wrongway'), tyre: $('hud-tyre'), lap: $('hud-lap'), lapline: $('hud-lapline'), time: $('hud-time'),
-  best: $('hud-best'), mode: $('hud-mode'), tod: $('hud-tod'),
-  chain: $('hud-chain'), chainpts: $('hud-chainpts'), chaincombo: $('hud-chaincombo'), chainfill: $('chainfill'),
-  event: $('hud-event'), damagefill: $('hud-damagefill'), level: $('hud-level'), xp: $('hud-xp'),
-  fps: $('stat-fps'), draws: $('stat-draws'), tris: $('stat-tris'), scale: $('stat-scale'), cam: $('stat-cam'),
-  finish: $('finish'), finPoints: $('fin-points'), finDist: $('fin-dist'), finTime: $('fin-time'), finVerify: $('fin-verify'),
+  speed: $('hud-speed'), gear: $('hud-gear'), rpm: $('rpmfill'), surface: $('hud-surface'),
 };
 const fmtTime = (ms) => {
   const m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000), t = Math.floor(ms % 1000 / 100);
@@ -356,31 +330,18 @@ let xp = 0;
 try { xp = Number(localStorage.getItem('gridline-drift-xp')) || 0; } catch {}
 let eventTimer = null;
 let currentPreset = null;
-let photoMode = false;
 let orbitYaw = 0.7;
 let orbitPitch = 0.32;
 let orbitRadius = 10;
 let travelIdx = 1;
 
-function addXp(amount) {
-  xp += amount;
-  try { localStorage.setItem('gridline-drift-xp', String(xp)); } catch {}
-  els.level.textContent = 'Level ' + (Math.floor(Math.sqrt(xp / 600)) + 1);
-  els.xp.textContent = xp.toLocaleString();
-}
-
-function showEvent(text, kind = 'good') {
-  els.event.textContent = text;
-  els.event.className = 'hud-event show' + (kind === 'bad' ? ' bad' : kind === 'info' ? ' info' : '');
-  if (eventTimer) clearTimeout(eventTimer);
-  eventTimer = setTimeout(() => { els.event.className = 'hud-event'; }, 2600);
-}
-
 let prevCar = { ...car };
 let wet = false;
 let substep = false;
-let freeRoam = false;
+let freeRoam = true;
 let finished = false;
+let gameState = 'menu';
+let menuAngle = 0.6;
 let camMode = 0;
 let todIndex = 0;
 const TOD_NAMES = ['midday', 'golden', 'dusk'];
@@ -554,14 +515,7 @@ function updateAudio() {
 }
 
 function updateCarButtons() {
-  $('car-kairo').setAttribute('aria-pressed', String(carId === 'kairo'));
-  $('car-vetra').setAttribute('aria-pressed', String(carId === 'vetra'));
-}
-
-function updateBest() {
-  els.best.innerHTML = best && best.carId === carId
-    ? 'Best <b>' + best.result.points.toLocaleString() + ' pts</b> · ' + fmtTime(best.result.ms)
-    : '';
+  document.querySelectorAll('[data-car]').forEach((b) => b.classList.toggle('selected', b.dataset.car === carId));
 }
 
 let renderScaleFactor = 1;
@@ -623,8 +577,7 @@ function setQuality(name) {
   govRung = 0;
   govGood = 0;
   govCool = 0;
-  for (const id of ['q-high', 'q-med', 'q-low']) $(id).setAttribute('aria-pressed', 'false');
-  $('q-' + name).setAttribute('aria-pressed', 'true');
+  document.querySelectorAll('[data-quality]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.quality === name)));
   applyGov();
 }
 
@@ -646,30 +599,7 @@ function reset(nextCarId) {
   for (let i = 0; i < PMAX; i++) { pLife[i] = 0; pPos[i * 3 + 1] = -100; }
   camYaw = car.yaw;
   camOffset = 0;
-  els.finish.classList.remove('show');
   updateCarButtons();
-  updateBest();
-}
-
-function finishLap() {
-  finished = true;
-  const result = lap.result;
-  const verified = verifyLap(lap.recording, { substep, wet, carId });
-  const match = verified && verified.points === result.points && verified.ms === result.ms;
-  els.finPoints.textContent = result.points.toLocaleString();
-  els.finDist.textContent = result.distance + ' m';
-  els.finTime.textContent = fmtTime(result.ms);
-  els.finVerify.textContent = match
-    ? 'Replay verified — re-simulation reproduced ' + verified.points.toLocaleString() + ' pts exactly.'
-    : 'Replay could not be verified.';
-  els.finish.classList.add('show');
-  addXp(result.points);
-  if (!best || result.points > best.result.points) {
-    best = { carId, result };
-    try { localStorage.setItem('gridline-drift-best', JSON.stringify(best)); } catch {}
-    updateBest();
-  }
-  $('btn-again').focus();
 }
 
 let wheelSpin = 0;
@@ -684,18 +614,10 @@ let dragY = 0;
 canvas.addEventListener('pointerdown', (e) => { dragging = true; dragX = e.clientX; dragY = e.clientY; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove', (e) => {
   if (!dragging) return;
-  if (photoMode) {
-    orbitYaw -= (e.clientX - dragX) * 0.006;
-    orbitPitch = clamp(orbitPitch + (e.clientY - dragY) * 0.004, -0.12, 1.15);
-  } else {
-    camOffset -= (e.clientX - dragX) * 0.005;
-  }
+  camOffset -= (e.clientX - dragX) * 0.005;
   dragX = e.clientX;
   dragY = e.clientY;
 });
-canvas.addEventListener('wheel', (e) => {
-  if (photoMode) orbitRadius = clamp(orbitRadius + e.deltaY * 0.012, 4, 26);
-}, { passive: true });
 canvas.addEventListener('pointerup', () => { dragging = false; });
 canvas.addEventListener('pointercancel', () => { dragging = false; });
 
@@ -712,74 +634,10 @@ function stepOnce() {
   const colliders = freeRoam ? nearbyColliders(world.data.colliders, car.x, car.z, 70) : null;
   let hit = advance(car, input, STEP, { substep, wet, freeRoam, colliders });
   const speedNow = Math.hypot(car.forward, car.sideways);
-  if (freeRoam) {
-    for (const agent of world.trafficAgents) {
-      const dx = car.x - agent.x, dz = car.z - agent.z;
-      const dist2 = dx * dx + dz * dz;
-      if (dist2 < 7.3 && tickCount - trafficHitTick > 26) {
-        trafficHitTick = tickCount;
-        const dd = Math.max(Math.sqrt(dist2), 0.05);
-        car.x += (dx / dd) * (2.85 - dd);
-        car.z += (dz / dd) * (2.85 - dd);
-        car.forward *= 0.45;
-        car.sideways *= 0.45;
-        car.yawRate += (dx >= 0 ? -0.6 : 0.6);
-        car.impact = Math.max(car.impact, speedNow * 0.55);
-        hit = true;
-        break;
-      }
-    }
-  }
+
   if (hit && car.impact > 2) damage = clamp(damage + car.impact * 1.35, 0, 100);
-  for (const ev of chain.update(car, STEP, hit)) {
-    if (ev.type === 'banked') { addXp(ev.points); showEvent('SKILL CHAIN BANKED +' + ev.points.toLocaleString()); }
-    if (ev.type === 'lost') showEvent('CHAIN LOST −' + ev.points.toLocaleString(), 'bad');
-  }
-  if (speedNow > 12) {
-    let nearMiss = false;
-    for (const agent of world.trafficAgents) {
-      const d = Math.hypot(car.x - agent.x, car.z - agent.z);
-      if (d > 2.7 && d < 4.4) { nearMiss = true; break; }
-    }
-    if (!nearMiss && colliders) {
-      for (const c of colliders) {
-        const d = Math.hypot(car.x - c.x, car.z - c.z);
-        if (d > c.r + 1.15 && d < c.r + 2.7) { nearMiss = true; break; }
-      }
-    }
-    if (nearMiss) {
-      const ev = chain.nearMiss(speedNow);
-      if (ev) showEvent('NEAR MISS +' + ev.points, 'info');
-    }
-  }
-  SPEED_TRAPS.forEach((trap, i) => {
-    const d2 = (car.x - trap.x) ** 2 + (car.z - trap.z) ** 2;
-    if (d2 < 49 && tickCount - trapLast[i] > 480) {
-      trapLast[i] = tickCount;
-      const kmh = Math.round(speedNow * 3.6);
-      if (kmh >= trap.targetKmh) {
-        addXp(250);
-        showEvent(`${trap.name.toUpperCase()} — ${kmh} KM/H (+250)`);
-      } else if (kmh >= trap.targetKmh - 25) {
-        showEvent(`${trap.name.toUpperCase()} — ${kmh} / ${trap.targetKmh} KM/H`, 'info');
-      }
-    }
-  });
-  const roadNow = nearby(car.x, car.z, car.hint);
-  const zoneIdx = DRIFT_ZONES.findIndex((z) => car.s >= z.s0 && car.s <= z.s1);
-  if (zoneIdx !== currentZone) {
-    if (currentZone >= 0 && zonePoints > 40) {
-      const pts = Math.round(zonePoints);
-      addXp(pts);
-      showEvent(`DRIFT ZONE ${DRIFT_ZONES[currentZone].name.toUpperCase()} +${pts.toLocaleString()}`);
-    }
-    zonePoints = 0;
-    currentZone = zoneIdx;
-  }
-  const zoneAngle = driftAngle(car);
-  if (zoneIdx >= 0 && zoneAngle && Math.abs(roadNow.d) < 9) {
-    zonePoints += speedNow * STEP * 5 * (1 + clamp((Math.abs(zoneAngle) - 9) / 36, 0, 1)) * (1 + clamp((speedNow - 6) / 24, 0, 1));
-  }
+
+
   if (!freeRoam) lap.advance(car, hit);
   wheelSpin -= car.forward * STEP / 0.3266;
   if (damage > 45 && tickCount % 9 === 0) {
@@ -818,17 +676,6 @@ const lookTarget = new THREE.Vector3();
 let smoothFov = 62;
 
 function updateCamera(dt, renderX, renderZ, renderYaw, carY) {
-  if (photoMode) {
-    const cp = Math.cos(orbitPitch);
-    camera.position.set(
-      renderX + Math.sin(orbitYaw) * cp * orbitRadius,
-      carY + Math.sin(orbitPitch) * orbitRadius + 1,
-      renderZ - Math.cos(orbitYaw) * cp * orbitRadius
-    );
-    camera.lookAt(renderX, carY + 0.9, renderZ);
-    if (Math.abs(camera.fov - 38) > 0.1) { camera.fov = 38; camera.updateProjectionMatrix(); }
-    return;
-  }
   const speed = Math.hypot(car.forward, car.sideways);
   const vx = Math.sin(car.yaw) * car.forward + Math.cos(car.yaw) * car.sideways;
   const vz = -Math.cos(car.yaw) * car.forward + Math.sin(car.yaw) * car.sideways;
@@ -910,102 +757,13 @@ function updateVehicle(alpha, time) {
   return { x, z, yaw, y };
 }
 
-const mini = (() => {
-  let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
-  for (const s of TRACK.samples) {
-    minX = Math.min(minX, s.x); maxX = Math.max(maxX, s.x);
-    minZ = Math.min(minZ, s.z); maxZ = Math.max(maxZ, s.z);
-  }
-  const sc = Math.min(300 / (maxX - minX), 250 / (maxZ - minZ));
-  return { minX, minZ, sc };
-})();
-function drawMinimap() {
-  const w = minimap.width, h = minimap.height;
-  mctx.clearRect(0, 0, w, h);
-  mctx.fillStyle = 'rgba(13,21,38,0.82)';
-  mctx.beginPath();
-  mctx.roundRect(2, 2, w - 4, h - 4, 18);
-  mctx.fill();
-  const px = (x) => (x - mini.minX) * mini.sc + 18;
-  const pz = (z) => (z - mini.minZ) * mini.sc + 15;
-  mctx.strokeStyle = 'rgba(91,140,255,0.38)';
-  mctx.lineWidth = 3;
-  for (const road of ROAD_NETWORK) {
-    mctx.beginPath();
-    road.points.forEach((pt, i) => { if (i === 0) mctx.moveTo(px(pt.x), pz(pt.z)); else mctx.lineTo(px(pt.x), pz(pt.z)); });
-    mctx.stroke();
-  }
-  for (let pass = 0; pass < 2; pass++) {
-    TRACK.samples.forEach((smp, i) => {
-      const nxt = TRACK.samples[(i + 1) % TRACK.samples.length];
-      mctx.strokeStyle = pass === 0 ? 'rgba(91,140,255,0.9)' : (surfaceAt(smp.s) === 'Gravel' ? 'rgba(210,170,110,0.95)' : 'rgba(91,140,255,0.0)');
-      if (pass === 1 && surfaceAt(smp.s) !== 'Gravel') return;
-      mctx.lineWidth = pass === 0 ? 5 : 5;
-      mctx.beginPath();
-      mctx.moveTo(px(smp.x), pz(smp.z));
-      mctx.lineTo(px(nxt.x), pz(nxt.z));
-      mctx.stroke();
-    });
-  }
-  mctx.fillStyle = '#e8b64c';
-  for (const trap of SPEED_TRAPS) mctx.fillRect(px(trap.x) - 3, pz(trap.z) - 3, 6, 6);
-  mctx.strokeStyle = '#e8b64c';
-  mctx.lineWidth = 1.6;
-  for (const dest of DESTINATIONS) {
-    mctx.beginPath();
-    mctx.arc(px(dest.x), pz(dest.z), 4.4, 0, Math.PI * 2);
-    mctx.stroke();
-  }
-  mctx.fillStyle = 'rgba(232,238,252,0.9)';
-  for (const agent of world.trafficAgents) {
-    mctx.beginPath();
-    mctx.arc(px(agent.x), pz(agent.z), 2.4, 0, Math.PI * 2);
-    mctx.fill();
-  }
-  mctx.fillStyle = '#e8b64c';
-  mctx.beginPath();
-  mctx.arc(px(car.x), pz(car.z), 5, 0, Math.PI * 2);
-  mctx.fill();
-  mctx.fillStyle = '#ffffff';
-  mctx.font = '700 17px Archivo, sans-serif';
-  mctx.fillText('N', w - 26, 24);
-}
 
 function updateHud() {
-  const angle = driftAngle(car);
-  els.points.textContent = Math.round(lap.points).toLocaleString();
-  els.angle.textContent = angle + '°';
-  els.combo.textContent = '×' + lap.combo.toFixed(1);
-  els.surface.textContent = (freeRoam ? car.surface : surfaceAt(car.s)) + (wet ? ' · wet' : '') + (car.nitroTicks > 0 ? ' · NITRO' : '');
   els.speed.textContent = Math.round(Math.abs(car.forward) * 3.6);
   els.gear.textContent = car.gear === 0 ? 'R' : String(car.gear);
   els.rpm.style.width = Math.round(Math.min(100, car.rpm / 8440 * 100)) + '%';
-  const nitroReady = car.cooldownTicks === 0;
-  els.nitrobar.className = 'nitrobar' + (nitroReady ? ' ready' : '');
-  els.nitrofill.style.width = nitroReady ? '100%' : Math.round(100 * (1 - car.cooldownTicks * STEP / 5)) + '%';
-  els.wrongway.style.display = !freeRoam && car.wrongWayTicks > 20 ? 'block' : 'none';
-  els.tyre.textContent = car.tyre.map((t) => Math.round(t) + '°C').join(' · ') + ' · ' + car.tyrePressure.toFixed(0) + ' psi';
-  if (freeRoam) {
-    els.lapline.innerHTML = 'Free roam — <b>' + Math.round(Math.hypot(car.x, car.z)) + ' m</b> from festival';
-  } else {
-    els.lapline.innerHTML = 'Lap <b id="hud-lap">' + Math.min(100, Math.max(0, lap.progress / TRACK.length * 100)).toFixed(1) + '%</b> · <b id="hud-time">' + fmtTime(lap.ticks * STEP * 1000) + '</b>';
-  }
-  els.mode.textContent = freeRoam ? 'Free roam' : 'Circuit';
-  els.cam.textContent = photoMode ? 'Photo mode' : camNames[camMode];
-  els.damagefill.style.width = Math.round(damage) + '%';
-  if (chain.active) {
-    els.chain.style.display = 'block';
-    els.chainpts.textContent = Math.round(chain.pending).toLocaleString();
-    els.chaincombo.textContent = chain.combo.toFixed(1);
-    els.chainfill.style.width = Math.round(clamp(chain.timer / 4, 0, 1) * 100) + '%';
-  } else {
-    els.chain.style.display = 'none';
-  }
-  if (currentZone >= 0 && zonePoints > 1) {
-    els.surface.textContent += ' · ' + DRIFT_ZONES[currentZone].name + ' ' + Math.round(zonePoints);
-  }
+  els.surface.textContent = car.surface + (wet ? ' · wet' : '');
 }
-
 let lastTs = 0;
 let acc = 0;
 let statTimer = 0;
@@ -1028,7 +786,7 @@ function frame(ts) {
   if (fpsTime >= 1) {
     currentFps = fpsFrames / fpsTime;
     fpsFrames = 0; fpsTime = 0;
-    if (!finished) {
+    {
       if (govCool > 0) govCool--;
       if (govNoticeT > 0) govNoticeT--;
       const bound = frameWorkMs > (1000 / Math.max(1, currentFps)) * 0.55 ? 'cpu' : 'gpu';
@@ -1039,7 +797,6 @@ function frame(ts) {
           govRung++;
           govCool = 3;
           applyGov();
-          if (govNoticeT <= 0) { showEvent('GRAPHICS SCALED DOWN', 'info'); govNoticeT = 25; }
         }
       } else if (currentFps > 58.5) {
         govGood++;
@@ -1053,20 +810,26 @@ function frame(ts) {
     }
   }
 
-  if (photoMode) acc = 0;
-  if (!finished && !photoMode) {
+  if (gameState === 'drive') {
     acc += dt;
     let guard = 0;
     while (acc >= STEP && guard++ < 40) {
       stepOnce();
       acc -= STEP;
-      if (!freeRoam && lap.finished) { finishLap(); break; }
     }
     if (guard >= 40) acc = 0;
+  } else {
+    acc = 0;
   }
-  const alpha = finished ? 1 : clamp(acc / STEP, 0, 1);
+  const alpha = gameState === 'drive' ? clamp(acc / STEP, 0, 1) : 1;
   const posed = updateVehicle(alpha, ts / 1000);
   updateCamera(dt, posed.x, posed.z, posed.yaw, posed.y);
+  if (gameState === 'menu') {
+    menuAngle += dt * 0.18;
+    const gy = surfaceHeightAt(car.x, car.z, car.hint);
+    camera.position.set(car.x + Math.sin(menuAngle) * 9.5, gy + 2.3, car.z + Math.cos(menuAngle) * 9.5);
+    camera.lookAt(car.x, gy + 0.9, car.z);
+  }
   updateParticles(dt);
   updateAudio();
 
@@ -1075,7 +838,6 @@ function frame(ts) {
     chunkTimer = 0.25;
     world.updateChunks(car.x, car.z, govViewNow, govLodNow);
   }
-  if (!photoMode) world.updateTraffic(dt);
   updateRain(dt);
   world.updateSkyAndClouds(car.x, car.z, dt);
 
@@ -1084,15 +846,10 @@ function frame(ts) {
 
   statTimer -= dt;
   if (statTimer <= 0) {
-    statTimer = 0.12;
+    statTimer = 0.05;
     updateHud();
-    drawMinimap();
-    const info = renderer.info.render;
-    els.fps.textContent = Math.round(currentFps) + ' fps';
-    els.draws.textContent = info.calls + ' draws';
-    els.tris.textContent = (info.triangles / 1000).toFixed(0) + 'k tris';
-    els.scale.textContent = 'scale ' + Math.round(renderScaleFactor * 100) + '% · ' + quality + (govRung ? ' · gfx ' + govRung + '/6 ' + govBound : '');
   }
+
 }
 
 window.addEventListener('keydown', (e) => {
@@ -1100,101 +857,104 @@ window.addEventListener('keydown', (e) => {
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   if (e.repeat) return;
   keys.add(k);
+  if (k === 'escape') { togglePause(); return; }
+  if (gameState !== 'drive') return;
   if (k === 'r') reset();
-  if (k === 'c') { camMode = (camMode + 1) % 4; els.cam.textContent = camNames[camMode]; }
-  if (k === 't') travelToNext();
-  if (k === 'p') setPhoto(!photoMode);
-  if (k === 'enter' && finished) reset();
+  if (k === 'c') camMode = (camMode + 1) % 4;
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur', () => keys.clear());
 
-$('car-kairo').addEventListener('click', () => reset('kairo'));
-$('car-vetra').addEventListener('click', () => reset('vetra'));
-$('btn-reset').addEventListener('click', () => reset());
-$('btn-again').addEventListener('click', () => reset());
-$('btn-mode').addEventListener('click', (e) => {
-  freeRoam = !freeRoam;
-  e.currentTarget.setAttribute('aria-pressed', String(freeRoam));
-  e.currentTarget.textContent = freeRoam ? 'Circuit mode' : 'Free roam';
-  if (!freeRoam) lap = new Lap(car.s);
+let assistsOn = true;
+let soundOn = false;
+const menuMain = $('menu-main');
+const menuPause = $('menu-pause');
+const hudEl = $('hud');
+
+function syncToggle(id, on) {
+  $(id).setAttribute('aria-pressed', String(on));
+}
+
+function selectCar(id) {
+  document.querySelectorAll('[data-car]').forEach((b) => b.classList.toggle('selected', b.dataset.car === id));
+  if (id !== carId) reset(id);
+}
+document.querySelectorAll('[data-car]').forEach((b) => b.addEventListener('click', () => selectCar(b.dataset.car)));
+
+document.querySelectorAll('[data-quality]').forEach((b) => b.addEventListener('click', () => setQuality(b.dataset.quality)));
+
+function applyTod(name) {
+  todIndex = TOD_NAMES.indexOf(name);
+  currentPreset = world.applyTimeOfDay(name);
+  if (wet) scene.fog.density = currentPreset.fogDensity * 1.8;
+  renderer.toneMappingExposure = currentPreset.exposure;
+  document.querySelectorAll('[data-tod]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tod === name)));
+}
+document.querySelectorAll('[data-tod]').forEach((b) => b.addEventListener('click', () => applyTod(b.dataset.tod)));
+
+function enterDrive() {
+  gameState = 'drive';
+  keys.clear();
+  menuMain.classList.add('hidden');
+  menuPause.classList.add('hidden');
+  hudEl.classList.remove('hidden');
+  if (!soundOn) {
+    soundOn = true;
+    syncToggle('tgl-sound', true);
+    toggleSound(true);
+  }
+  setTimeout(() => $('hint').classList.add('fade'), 7000);
+}
+
+function openPause() {
+  if (gameState !== 'drive') return;
+  gameState = 'pause';
+  keys.clear();
+  menuPause.classList.remove('hidden');
+}
+
+function closePause() {
+  if (gameState !== 'pause') return;
+  gameState = 'drive';
+  menuPause.classList.add('hidden');
+}
+
+function togglePause() {
+  if (gameState === 'drive') openPause();
+  else if (gameState === 'pause') closePause();
+}
+
+$('btn-drive').addEventListener('click', enterDrive);
+$('btn-resume').addEventListener('click', closePause);
+$('btn-menu').addEventListener('click', openPause);
+$('btn-reset-car').addEventListener('click', () => { reset(); closePause(); });
+$('btn-main-menu').addEventListener('click', () => {
+  gameState = 'menu';
+  menuPause.classList.add('hidden');
+  hudEl.classList.add('hidden');
+  menuMain.classList.remove('hidden');
+  reset();
+  keys.clear();
 });
-$('btn-camera').addEventListener('click', () => { camMode = (camMode + 1) % 4; els.cam.textContent = camNames[camMode]; });
-$('btn-tod').addEventListener('click', (e) => {
-  todIndex = (todIndex + 1) % 3;
-  const name = TOD_NAMES[todIndex];
-  const preset = world.applyTimeOfDay(name);
-  currentPreset = preset;
-  if (wet) scene.fog.density = preset.fogDensity * 1.8;
-  renderer.toneMappingExposure = preset.exposure;
-  els.tod.textContent = TOD_LABELS[name];
-  e.currentTarget.textContent = TOD_LABELS[TOD_NAMES[(todIndex + 1) % 3]];
+$('tgl-sound').addEventListener('click', () => {
+  soundOn = !soundOn;
+  syncToggle('tgl-sound', soundOn);
+  toggleSound(soundOn);
 });
-$('btn-wet').addEventListener('click', (e) => {
+$('tgl-assists').addEventListener('click', () => {
+  assistsOn = !assistsOn;
+  syncToggle('tgl-assists', assistsOn);
+});
+$('tgl-wet').addEventListener('click', () => {
   wet = !wet;
-  e.currentTarget.setAttribute('aria-pressed', String(wet));
+  syncToggle('tgl-wet', wet);
   rain.visible = wet;
   if (currentPreset) scene.fog.density = currentPreset.fogDensity * (wet ? 1.8 : 1);
 });
-$('btn-substep').addEventListener('click', (e) => {
+$('tgl-substep').addEventListener('click', () => {
   substep = !substep;
-  e.currentTarget.setAttribute('aria-pressed', String(substep));
+  syncToggle('tgl-substep', substep);
 });
-let assistsOn = true;
-$('btn-assists').addEventListener('click', (e) => {
-  assistsOn = !assistsOn;
-  e.currentTarget.setAttribute('aria-pressed', String(assistsOn));
-});
-let soundOn = false;
-$('btn-sound').addEventListener('click', (e) => {
-  soundOn = !soundOn;
-  e.currentTarget.setAttribute('aria-pressed', String(soundOn));
-  toggleSound(soundOn);
-});
-
-function travelToNext() {
-  const dest = DESTINATIONS[travelIdx % DESTINATIONS.length];
-  travelIdx++;
-  $('btn-travel').textContent = 'Travel: ' + DESTINATIONS[travelIdx % DESTINATIONS.length].name;
-  car.x = dest.x;
-  car.z = dest.z;
-  const rd = nearby(dest.x, dest.z, 0);
-  car.hint = rd.index;
-  car.s = rd.s;
-  car.yaw = dest.yaw;
-  car.forward = 0; car.sideways = 0; car.yawRate = 0;
-  car.wrongWayTicks = 0;
-  camYaw = car.yaw;
-  prevCar = { ...car };
-  chain = new SkillChain();
-  for (const agent of world.trafficAgents) {
-    if (Math.hypot(agent.x - car.x, agent.z - car.z) < 26) {
-      agent.dist += agent.dir * 50;
-      agent.x = -10000;
-      agent.z = -10000;
-    }
-  }
-  if (!freeRoam) {
-    freeRoam = true;
-    $('btn-mode').setAttribute('aria-pressed', 'true');
-    $('btn-mode').textContent = 'Circuit mode';
-  }
-  showEvent('FAST TRAVEL — ' + dest.name.toUpperCase(), 'info');
-}
-
-function setPhoto(on) {
-  photoMode = on;
-  document.body.classList.toggle('photo', on);
-  $('btn-photo').setAttribute('aria-pressed', String(on));
-  if (on) showEvent('PHOTO MODE — DRAG TO ORBIT · SCROLL TO ZOOM · P TO EXIT', 'info');
-}
-
-$('btn-travel').addEventListener('click', travelToNext);
-$('btn-photo').addEventListener('click', () => setPhoto(!photoMode));
-
-$('q-high').addEventListener('click', () => setQuality('high'));
-$('q-med').addEventListener('click', () => setQuality('med'));
-$('q-low').addEventListener('click', () => setQuality('low'));
 document.querySelectorAll('[data-touch]').forEach((btn) => {
   const name = btn.dataset.touch;
   const on = (e) => { e.preventDefault(); touch[name] = true; };
@@ -1208,13 +968,9 @@ document.querySelectorAll('[data-touch]').forEach((btn) => {
 currentPreset = world.applyTimeOfDay('golden');
 todIndex = 1;
 renderer.toneMappingExposure = 1.12;
-els.tod.textContent = 'Golden hour';
-addXp(0);
-$('btn-tod').textContent = 'Dusk';
+document.querySelectorAll('[data-tod]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tod === 'golden')));
 setQuality('high');
 reset();
-camera.position.set(car.x - Math.sin(car.yaw) * 8, surfaceHeightAt(car.x, car.z, car.hint) + 2.2, car.z + Math.cos(car.yaw) * 8);
-camera.lookAt(car.x, surfaceHeightAt(car.x, car.z, car.hint) + 1, car.z);
 resize();
 requestAnimationFrame(frame);
 </script>
