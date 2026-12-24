@@ -287,6 +287,10 @@ export function spawn(s = 0, carId = 'kairo') {
     wrongWayTicks: 0, recovered: false, impact: 0, braking: false,
 
     tyre: [85, 92, 85], wear: 0, grade: 0, surface: 'Asphalt',
+    deflF: 0, deflR: 0, ndSlipF: 0, ndSlipR: 0, tyrePressure: 30, gasTemp: 20,
+    latGSmooth: 0, latSide: 1,
+    thF: { surf: [85, 92, 85], bulk: [76, 83, 76], gas: 20 },
+    thR: { surf: [85, 92, 85], bulk: [76, 83, 76], gas: 20 },
   };
 }
 
@@ -355,6 +359,74 @@ function approach(v, target, rate, dt) {
   return v + clamp(target - v, -rate * dt, rate * dt);
 }
 
+const HEAT_K = 0.3;
+const SIGMA_F = 0.55;
+const SIGMA_R = 0.42;
+
+export const loadFactor = (share, exponent) => Math.pow(Math.max(0.15, share / 0.5), exponent - 1);
+
+function ensureTyreState(car) {
+  if (!car.thF) car.thF = { surf: [85, 92, 85], bulk: [76, 83, 76], gas: 20 };
+  if (!car.thR) car.thR = { surf: [85, 92, 85], bulk: [76, 83, 76], gas: 20 };
+  if (!car.tyre) car.tyre = [85, 92, 85];
+  if (car.deflF === undefined) car.deflF = 0;
+  if (car.deflR === undefined) car.deflR = 0;
+  if (car.ndSlipF === undefined) car.ndSlipF = 0;
+  if (car.ndSlipR === undefined) car.ndSlipR = 0;
+  if (car.latGSmooth === undefined) car.latGSmooth = 0;
+  if (car.latSide === undefined) car.latSide = 1;
+  if (car.tyrePressure === undefined) car.tyrePressure = 30;
+}
+
+function bandPerf(temp, optTemp) {
+  const below = optTemp - temp;
+  if (below > 0) {
+    const t = clamp(below / 52, 0, 1);
+    return 1 - 0.3 * t * t;
+  }
+  const t = clamp((temp - optTemp) / 42, 0, 1);
+  return 1 - 0.24 * t * t;
+}
+
+function bandShares(latG, side) {
+  const shares = [0.3, 0.4, 0.3];
+  const shift = clamp(latG, 0, 1.3) * 0.11;
+  if (side >= 0) { shares[0] -= shift; shares[2] += shift; }
+  else { shares[2] -= shift; shares[0] += shift; }
+  const sum = shares[0] + shares[1] + shares[2];
+  return shares.map((v) => Math.max(0.1, v / sum));
+}
+
+function axlePressure(th) {
+  const coldAbs = 30 + 14.7;
+  const raw = coldAbs * (th.gas + 273.15) / (20 + 273.15);
+  return coldAbs + (raw - coldAbs) * 0.88 - 14.7;
+}
+
+function axleThermalGrip(th, pressurePsi, shares) {
+  const opt = 100 + (pressurePsi - 32) * 0.12;
+  let g = 0;
+  for (let b = 0; b < 3; b++) g += shares[b] * bandPerf(0.62 * th.surf[b] + 0.38 * th.bulk[b], opt);
+  return clamp(g, 0.5, 1.08);
+}
+
+function stepAxleThermal(th, heatPower, shares, dt, amb, speedNorm, wetCool) {
+  const roadCool = 0.024 + 0.04 * speedNorm + wetCool;
+  for (let b = 0; b < 3; b++) {
+    const heatIn = heatPower * (0.3 + shares[b] * 1.6);
+    th.surf[b] += heatIn * dt;
+    const cond = (th.bulk[b] - th.surf[b]) * 0.3 * dt;
+    th.surf[b] += cond;
+    th.bulk[b] -= cond * 0.7;
+    th.surf[b] -= (th.surf[b] - amb) * roadCool * dt;
+    th.bulk[b] -= (th.bulk[b] - amb) * 0.012 * dt;
+    th.surf[b] = clamp(th.surf[b], amb - 5, 165);
+    th.bulk[b] = clamp(th.bulk[b], amb - 5, 150);
+  }
+  const bulkMean = (th.bulk[0] + th.bulk[1] + th.bulk[2]) / 3;
+  th.gas += (bulkMean - th.gas) * Math.min(1, dt * 0.25);
+}
+
 export function drive(car, input, dt = STEP, wet = false, opts = {}) {
   const spec = CARS[car.carId] ?? CARS.kairo;
   const road = nearby(car.x, car.z, car.hint);
@@ -408,24 +480,48 @@ export function drive(car, input, dt = STEP, wet = false, opts = {}) {
   const demand = thrust - brake - (engineBrake + 18 * unload) * bite - 18 * car.lock;
   car.transfer += (clamp(demand * 0.006, -0.08, 0.05) - car.transfer) * dt * 18;
 
-  const meanTemp = (car.tyre[0] + car.tyre[1] + car.tyre[2]) / 3;
-  const thermal = 1 - 0.25 * smooth(Math.abs(meanTemp - 100), 25, 70);
+  ensureTyreState(car);
   const verge = smooth(Math.abs(road.d), 7, 8);
-  let grip = GRAVITY * FRICTION[material] * spec.grip * thermal * lerp(1, 0.92, verge);
-  if (wet) grip *= 0.72;
-  const traction = grip * (1.24 - 0.24 * car.skid);
-  const frontLoad = traction * (0.49 - car.transfer);
-  const rearLoad = traction * (0.51 + car.transfer);
+  const wetFactor = wet ? lerp(0.82, 0.52, smooth(Math.abs(u), 14, 42)) : 1;
+  const baseGrip = GRAVITY * FRICTION[material] * spec.grip * lerp(1, 0.92, verge) * wetFactor;
+  const grip = baseGrip;
+  const shareF = clamp(0.49 - car.transfer, 0.18, 0.82);
+  const shareR = 1 - shareF;
+  const bandF = bandShares(car.latGSmooth, car.latSide);
+  const bandR = bandShares(car.latGSmooth, car.latSide);
+  const thermF = axleThermalGrip(car.thF, axlePressure(car.thF), bandF);
+  const thermR = axleThermalGrip(car.thR, axlePressure(car.thR), bandR);
+  const wearF = 1 - 0.08 * car.wear;
+  const tractionLat = grip * (1.24 - 0.24 * car.skid) * wearF;
+  const frontLoad = tractionLat * shareF * loadFactor(shareF, 0.84) * thermF;
+  const rearLoad = tractionLat * shareR * loadFactor(shareR, 0.84) * thermR;
+  const frontLongCap = tractionLat * shareF * loadFactor(shareF, 0.92) * thermF;
+  const rearLongCap = tractionLat * shareR * loadFactor(shareR, 0.92) * thermR;
 
-  const rearDrive = Math.min(thrust * (spec.rearShare + 0.08 * car.skid), rearLoad);
-  const frontDrive = Math.min(thrust - rearDrive, frontLoad);
-  const frontBrake = Math.min(brake * 0.62, frontLoad);
-  const rearBrake = Math.min(brake * 0.38 + 5 * car.lock, rearLoad);
+  const rearDrive = Math.min(thrust * (spec.rearShare + 0.08 * car.skid), rearLongCap);
+  const frontDrive = Math.min(thrust - rearDrive, frontLongCap);
+  const frontBrake = Math.min(brake * 0.62, frontLongCap);
+  const rearBrake = Math.min(brake * 0.38 + 5 * car.lock, rearLongCap);
   const frontX = frontDrive - frontBrake;
   const rearX = rearDrive - rearBrake;
   const stiffness = gravel ? 14 - 3 * car.skid : 16;
-  const front = tyre(frontSlip, frontLoad, frontX, stiffness, 0.24);
-  const rear = tyre(rearSlip, rearLoad, rearX, stiffness, 0.12) * (1 - 0.85 * car.lock);
+  const frontRaw = tyre(frontSlip, frontLoad, frontX, stiffness, 0.24);
+  const rearRaw = tyre(rearSlip, rearLoad, rearX, stiffness, 0.12) * (1 - 0.85 * car.lock);
+  const distF = Math.abs(u + car.yawRate * (WHEELBASE / 2)) * dt;
+  const distR = Math.abs(u - car.yawRate * (WHEELBASE / 2)) * dt;
+  car.deflF += (frontRaw - car.deflF) * (1 - Math.exp(-distF / SIGMA_F));
+  car.deflR += (rearRaw - car.deflR) * (1 - Math.exp(-distR / SIGMA_R));
+  if (Math.abs(u) < 0.4 && Math.abs(car.yawRate) < 0.05) {
+    const bleed = Math.exp(-dt * 1.2);
+    car.deflF *= bleed;
+    car.deflR *= bleed;
+  }
+  const front = car.deflF;
+  const rear = car.deflR;
+  const utilF = frontLoad > 1e-3 ? clamp(Math.abs(frontX) / frontLoad, 0, 1.6) : 0;
+  const utilR = rearLoad > 1e-3 ? clamp(Math.abs(rearX) / rearLoad, 0, 1.6) : 0;
+  car.ndSlipF = Math.min(3, Math.hypot(Math.abs(Math.tan(frontSlip)) / 0.12, utilF));
+  car.ndSlipR = Math.min(3, Math.hypot(Math.abs(Math.tan(rearSlip)) / 0.12, utilR));
   const sin = Math.sin(car.wheelAngle), cos = Math.cos(car.wheelAngle);
   const frontSide = front * cos + frontX * sin;
   const lateral = frontSide + rear;
@@ -453,13 +549,20 @@ export function drive(car, input, dt = STEP, wet = false, opts = {}) {
   car.x += (Math.sin(car.yaw) * car.forward + Math.cos(car.yaw) * car.sideways) * dt;
   car.z += (Math.sin(car.yaw) * car.sideways - Math.cos(car.yaw) * car.forward) * dt;
 
-  const heat = car.skid * 14 + Math.abs(lateral) * 0.35;
-  const amb = wet ? 22 : 28;
-  for (let i = 0; i < 3; i++) {
-    const band = i === 1 ? 1.15 : 0.85;
-    car.tyre[i] += (heat * band - (car.tyre[i] - amb) * 0.06) * dt;
-    car.tyre[i] = clamp(car.tyre[i], amb, 145);
-  }
+  const amb = wet ? 21 : 28;
+  const speedNorm = smooth(Math.abs(u), 0, 30);
+  const uF = Math.abs(u + car.yawRate * (WHEELBASE / 2));
+  const uR = Math.abs(u - car.yawRate * (WHEELBASE / 2));
+  const slipPowF = (Math.abs(front) * Math.abs(Math.tan(frontSlip)) * uF + Math.abs(frontX) * Math.abs(u) * utilF * 0.55 + Math.abs(front) * 0.4) * HEAT_K;
+  const slipPowR = (Math.abs(rear) * Math.abs(Math.tan(rearSlip)) * uR + Math.abs(rearX) * Math.abs(u) * utilR * 0.55 + Math.abs(rear) * 0.4) * HEAT_K;
+  const wetCool = wet ? 0.032 : 0;
+  stepAxleThermal(car.thF, slipPowF * (wet ? 0.8 : 1), bandF, dt, amb, speedNorm, wetCool);
+  stepAxleThermal(car.thR, slipPowR * (wet ? 0.8 : 1), bandR, dt, amb, speedNorm, wetCool);
+  for (let b = 0; b < 3; b++) car.tyre[b] = (car.thF.surf[b] + car.thR.surf[b]) / 2;
+  car.tyrePressure = (axlePressure(car.thF) + axlePressure(car.thR)) / 2;
+  car.gasTemp = (car.thF.gas + car.thR.gas) / 2;
+  car.latGSmooth = lerp(car.latGSmooth, clamp(Math.abs(lateral) / Math.max(1, baseGrip), 0, 1.4), Math.min(1, dt * 7));
+  if (Math.abs(lateral) > 0.4) car.latSide = Math.sign(lateral);
   car.wear = clamp(car.wear + car.skid * dt * 0.0004, 0, 1);
 
   let hit = false;

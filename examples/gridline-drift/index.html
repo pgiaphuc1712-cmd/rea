@@ -146,7 +146,7 @@
       <div class="warn" id="hud-wrongway">WRONG WAY</div>
       <div class="hud-event" id="hud-event"></div>
       <div class="hud-meta">
-        <div>Tyre bands <b id="hud-tyre">—</b></div>
+        <div>Tyre bands · pressure <b id="hud-tyre">—</b></div>
         <div id="hud-lapline">Lap <b id="hud-lap">0.0%</b> · <b id="hud-time">0:00.0</b></div>
         <div>Mode <b id="hud-mode">Circuit</b> · <span id="hud-tod">Midday</span></div>
         <div><b id="hud-level">Level 1</b> · XP <span id="hud-xp">0</span> · Damage <span class="dmgbar"><span id="hud-damagefill"></span></span></div>
@@ -178,6 +178,7 @@
     <button type="button" id="btn-photo" aria-pressed="false">Photo (P)</button>
     <button type="button" id="btn-tod">Golden hour</button>
     <button type="button" id="btn-wet" aria-pressed="false">Wet surface</button>
+        <button type="button" id="btn-assists" aria-pressed="true">Assists</button>
     <button type="button" id="btn-substep" aria-pressed="false">500 Hz physics</button>
     <button type="button" id="btn-sound" aria-pressed="false">Sound</button>
     <button type="button" id="q-high" aria-pressed="true">High</button>
@@ -549,6 +550,42 @@ function updateBest() {
 }
 
 let renderScaleFactor = 1;
+let govRung = 0;
+let govGood = 0;
+let govCool = 0;
+let govNoticeT = 0;
+let govBound = 'gpu';
+let frameWorkMs = 4;
+let govViewNow = QUALITY.high.view;
+let govLodNow = QUALITY.high.lod;
+const GOV_LADDERS = {
+  gpu: ['scale85', 'shadow1024', 'scale70', 'view78', 'shadowOff', 'scale60'],
+  cpu: ['view85', 'scale85', 'view68', 'shadow1024', 'scale70', 'shadowOff'],
+};
+function applyGov() {
+  const q = QUALITY[quality];
+  const active = GOV_LADDERS[govBound].slice(0, govRung);
+  let scale = 1, shadow = q.shadow, viewF = 1, shadowsOff = false;
+  for (const step of active) {
+    if (step === 'scale85') scale = Math.min(scale, 0.85);
+    else if (step === 'scale70') scale = Math.min(scale, 0.7);
+    else if (step === 'scale60') scale = Math.min(scale, 0.6);
+    else if (step === 'shadow1024') shadow = Math.min(shadow, 1024);
+    else if (step === 'shadowOff') shadowsOff = true;
+    else if (step === 'view85') viewF = Math.min(viewF, 0.85);
+    else if (step === 'view78') viewF = Math.min(viewF, 0.78);
+    else if (step === 'view68') viewF = Math.min(viewF, 0.68);
+  }
+  renderScaleFactor = scale;
+  govViewNow = q.view * viewF;
+  govLodNow = q.lod * (viewF < 1 ? Math.max(0.8, viewF) : 1);
+  world.sun.castShadow = !shadowsOff;
+  if (world.sun.shadow.mapSize.x !== shadow) {
+    world.sun.shadow.mapSize.set(shadow, shadow);
+    if (world.sun.shadow.map) { world.sun.shadow.map.dispose(); world.sun.shadow.map = null; }
+  }
+  applyPixelRatio();
+}
 function applyPixelRatio() {
   const q = QUALITY[quality];
   const base = Math.min(window.devicePixelRatio || 1, q.pr);
@@ -568,14 +605,12 @@ window.addEventListener('resize', resize);
 
 function setQuality(name) {
   quality = name;
-  const q = QUALITY[name];
-  if (world.sun.shadow.mapSize.x !== q.shadow) {
-    world.sun.shadow.mapSize.set(q.shadow, q.shadow);
-    if (world.sun.shadow.map) { world.sun.shadow.map.dispose(); world.sun.shadow.map = null; }
-  }
+  govRung = 0;
+  govGood = 0;
+  govCool = 0;
   for (const id of ['q-high', 'q-med', 'q-low']) $(id).setAttribute('aria-pressed', 'false');
   $('q-' + name).setAttribute('aria-pressed', 'true');
-  applyPixelRatio();
+  applyGov();
 }
 
 function reset(nextCarId) {
@@ -653,6 +688,11 @@ function stepOnce() {
   tickCount++;
   prevCar = { ...car };
   const input = readInput();
+  if (assistsOn && !input.handbrake) {
+    if (input.throttle > 0 && car.ndSlipR > 0.9) input.throttle *= clamp(1 - (car.ndSlipR - 0.9) * 1.1, 0.35, 1);
+    const ndTotal = (car.ndSlipF + car.ndSlipR) / 2;
+    if (input.brake > 0 && ndTotal > 1.02 && Math.abs(car.forward) * 3.6 > 25) input.brake *= clamp(1 - (ndTotal - 1.02) * 1.3, 0.45, 1);
+  }
   if (!freeRoam) lap.record(input);
   const colliders = freeRoam ? nearbyColliders(world.data.colliders, car.x, car.z, 70) : null;
   let hit = advance(car, input, STEP, { substep, wet, freeRoam, colliders });
@@ -929,7 +969,7 @@ function updateHud() {
   els.nitrobar.className = 'nitrobar' + (nitroReady ? ' ready' : '');
   els.nitrofill.style.width = nitroReady ? '100%' : Math.round(100 * (1 - car.cooldownTicks * STEP / 5)) + '%';
   els.wrongway.style.display = !freeRoam && car.wrongWayTicks > 20 ? 'block' : 'none';
-  els.tyre.textContent = car.tyre.map((t) => Math.round(t) + '°C').join(' · ');
+  els.tyre.textContent = car.tyre.map((t) => Math.round(t) + '°C').join(' · ') + ' · ' + car.tyrePressure.toFixed(0) + ' psi';
   if (freeRoam) {
     els.lapline.innerHTML = 'Free roam — <b>' + Math.round(Math.hypot(car.x, car.z)) + ' m</b> from festival';
   } else {
@@ -967,20 +1007,34 @@ function frame(ts) {
   lastTs = ts;
   if (dt > 0.25) dt = 0.25;
   if (dt <= 0) dt = 0.001;
+  const workStart = performance.now();
 
   fpsFrames++; fpsTime += dt;
   if (fpsTime >= 1) {
     currentFps = fpsFrames / fpsTime;
     fpsFrames = 0; fpsTime = 0;
     if (!finished) {
-      if (currentFps < 50 && renderScaleFactor > 0.6) {
-        renderScaleFactor = Math.max(0.6, renderScaleFactor - 0.15);
-        applyPixelRatio();
-        goodSeconds = 0;
-      } else if (currentFps > 58.5 && renderScaleFactor < 1) {
-        goodSeconds++;
-        if (goodSeconds >= 6) { renderScaleFactor = Math.min(1, renderScaleFactor + 0.15); applyPixelRatio(); goodSeconds = 0; }
-      } else goodSeconds = 0;
+      if (govCool > 0) govCool--;
+      if (govNoticeT > 0) govNoticeT--;
+      const bound = frameWorkMs > (1000 / Math.max(1, currentFps)) * 0.55 ? 'cpu' : 'gpu';
+      if (bound !== govBound && govRung === 0) govBound = bound;
+      if (currentFps < 50) {
+        govGood = 0;
+        if (govCool <= 0 && govRung < GOV_LADDERS[govBound].length) {
+          govRung++;
+          govCool = 3;
+          applyGov();
+          if (govNoticeT <= 0) { showEvent('GRAPHICS SCALED DOWN', 'info'); govNoticeT = 25; }
+        }
+      } else if (currentFps > 58.5) {
+        govGood++;
+        if (govGood >= 6 && govRung > 0 && govCool <= 0) {
+          govRung--;
+          govGood = 0;
+          govCool = 3;
+          applyGov();
+        }
+      } else govGood = 0;
     }
   }
 
@@ -1004,14 +1058,14 @@ function frame(ts) {
   chunkTimer -= dt;
   if (chunkTimer <= 0) {
     chunkTimer = 0.25;
-    const q = QUALITY[quality];
-    world.updateChunks(car.x, car.z, q.view, q.lod);
+    world.updateChunks(car.x, car.z, govViewNow, govLodNow);
   }
   if (!photoMode) world.updateTraffic(dt);
   updateRain(dt);
   world.updateSkyAndClouds(car.x, car.z, dt);
 
   renderer.render(scene, camera);
+  frameWorkMs = frameWorkMs * 0.85 + (performance.now() - workStart) * 0.15;
 
   statTimer -= dt;
   if (statTimer <= 0) {
@@ -1022,7 +1076,7 @@ function frame(ts) {
     els.fps.textContent = Math.round(currentFps) + ' fps';
     els.draws.textContent = info.calls + ' draws';
     els.tris.textContent = (info.triangles / 1000).toFixed(0) + 'k tris';
-    els.scale.textContent = 'scale ' + Math.round(renderScaleFactor * 100) + '% · ' + quality;
+    els.scale.textContent = 'scale ' + Math.round(renderScaleFactor * 100) + '% · ' + quality + (govRung ? ' · gfx ' + govRung + '/6 ' + govBound : '');
   }
 }
 
@@ -1070,6 +1124,11 @@ $('btn-wet').addEventListener('click', (e) => {
 $('btn-substep').addEventListener('click', (e) => {
   substep = !substep;
   e.currentTarget.setAttribute('aria-pressed', String(substep));
+});
+let assistsOn = true;
+$('btn-assists').addEventListener('click', (e) => {
+  assistsOn = !assistsOn;
+  e.currentTarget.setAttribute('aria-pressed', String(assistsOn));
 });
 let soundOn = false;
 $('btn-sound').addEventListener('click', (e) => {

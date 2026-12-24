@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { advance, CARS, driftAngle, Lap, spawn, STEP, surfaceAtPoint, surfaceHeightAt, terrainHeight, trackElevation, nearestRoad, ROAD_NETWORK, roadDistanceAt, SkillChain, TRACK, verifyLap, WATER_LEVEL, wrapS } from './physics.mjs';
+import { advance, CARS, clamp, driftAngle, Lap, loadFactor, spawn, STEP, surfaceAtPoint, surfaceHeightAt, terrainHeight, trackElevation, nearestRoad, ROAD_NETWORK, roadDistanceAt, SkillChain, TRACK, verifyLap, WATER_LEVEL, wrapS } from './physics.mjs';
 
 test('track is a closed loop of plausible length', () => {
   assert.ok(TRACK.length > 2000 && TRACK.length < 4000, `length ${TRACK.length}`);
@@ -199,4 +199,96 @@ test('near miss needs speed and respects its cooldown', () => {
   const first = chain.nearMiss(20);
   assert.ok(first && first.points > 0);
   assert.equal(chain.nearMiss(20), null);
+});
+
+function placeOnTrack(car, s) {
+  const smp = TRACK.samples.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a));
+  car.x = smp.x;
+  car.z = smp.z;
+  car.yaw = Math.atan2(smp.tx, -smp.tz);
+  car.hint = TRACK.samples.indexOf(smp);
+}
+
+function setTyreTemps(car, v) {
+  for (const th of [car.thF, car.thR]) {
+    th.surf = [v, v + 5, v];
+    th.bulk = th.surf.map((x) => x - 9);
+    th.gas = v - 35;
+  }
+  car.tyre = [...car.thF.surf];
+}
+
+function circleRig(tempInit) {
+  const car = spawn(0, 'kairo');
+  placeOnTrack(car, 1500);
+  car.forward = 18;
+  if (tempInit !== null) setTyreTemps(car, tempInit);
+  const radii = [];
+  for (let t = 0; t < 12 * 120; t++) {
+    const throttle = clamp((18 - car.forward) * 0.3, 0, 1);
+    advance(car, { steer: 0.55, throttle, brake: 0, handbrake: false, nitro: false }, STEP, { freeRoam: true });
+    if (t > 8 * 120 && Math.abs(car.yawRate) > 0.05) radii.push(Math.abs(car.forward) / Math.abs(car.yawRate));
+  }
+  radii.sort((a, b) => a - b);
+  return { car, radius: radii[Math.floor(radii.length / 2)] };
+}
+
+test('load-sensitive grip: total capacity falls when load transfers', () => {
+  assert.equal(loadFactor(0.5, 0.84), 1);
+  assert.ok(loadFactor(0.75, 0.84) < 1, 'heavier axle gets less grip per unit load');
+  const combined = 0.75 * loadFactor(0.75, 0.84) + 0.25 * loadFactor(0.25, 0.84);
+  assert.ok(combined < 0.995, `combined factor ${combined}`);
+});
+
+test('relaxation length: lateral force builds over rolling distance', () => {
+  const car = spawn(0, 'kairo');
+  placeOnTrack(car, 1500);
+  car.forward = 20;
+  for (let t = 0; t < 120; t++) advance(car, { steer: 0, throttle: 0.4, brake: 0, handbrake: false, nitro: false }, STEP, { freeRoam: true });
+  const base = car.deflF;
+  let early = 0, late = 0;
+  for (let t = 0; t < 72; t++) {
+    advance(car, { steer: 1, throttle: 0.4, brake: 0, handbrake: false, nitro: false }, STEP, { freeRoam: true });
+    if (t === 11) early = car.deflF;
+    if (t === 71) late = car.deflF;
+  }
+  assert.ok(Math.abs(early - base) > 1, `early ${early} base ${base}`);
+  assert.ok(Math.abs(late) > Math.abs(early) * 1.15, `late ${late} early ${early}`);
+});
+
+test('thermal model: hard cornering warms tyres and raises pressure', () => {
+  const { car } = circleRig(null);
+  assert.ok(car.tyre[1] > 98, `middle band ${car.tyre[1]}`);
+  assert.ok(car.tyrePressure > 36, `pressure ${car.tyrePressure}`);
+});
+
+test('cold tyres need a wider circle than warm tyres', () => {
+  const warm = circleRig(100);
+  const cold = circleRig(35);
+  assert.ok(cold.radius > warm.radius * 1.08, `cold ${cold.radius} warm ${warm.radius}`);
+});
+
+test('sustained slide overheats the tread surface', () => {
+  const car = spawn(0, 'kairo');
+  placeOnTrack(car, 1500);
+  setTyreTemps(car, 85);
+  const start = car.tyre[1];
+  for (let t = 0; t < 8 * 120; t++) {
+    car.forward = 16;
+    car.sideways = -6.5;
+    car.yawRate = 0.45;
+    advance(car, { steer: -0.35, throttle: 0.55, brake: 0, handbrake: false, nitro: false }, STEP, { freeRoam: true });
+  }
+  assert.ok(car.tyre[1] > start + 12, `mid band ${start} -> ${car.tyre[1]}`);
+});
+
+test('normalised slip reports launch with the rear axle busier', () => {
+  const car = spawn(0, 'kairo');
+  let peakR = 0;
+  for (let t = 0; t < 120; t++) {
+    advance(car, { steer: 0, throttle: 1, brake: 0, handbrake: false, nitro: false }, STEP);
+    peakR = Math.max(peakR, car.ndSlipR);
+    assert.ok(car.ndSlipF <= 3 && car.ndSlipR <= 3, 'nd slip bounded');
+  }
+  assert.ok(peakR > 0.35, `peak rear nd slip ${peakR}`);
 });

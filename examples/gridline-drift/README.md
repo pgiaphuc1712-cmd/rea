@@ -14,7 +14,7 @@ island (fields, village, lake shore, mountains), living traffic,
 speed traps, drift zones, fast travel, XP levels, chunked LOD
 scenery streaming, adaptive resolution, quality presets, drift
 scoring with replay verification, and a live draw-call/triangle
-budget readout.
+budget readout. A second teardown, `LIBRECORSA_TEARDOWN.md`, covers LibreCorsa's worker physics clock, tyre model and quality governor, and maps each system to what this build adopted.
 
 ## Deeper research
 
@@ -28,19 +28,20 @@ build must fit at once, a target architecture, and a phased roadmap.
 
 | File | What it is |
 | --- | --- |
-| `physics.mjs` | Fuji Drift driving model reimplemented (120 Hz step, friction-circle bicycle tyre, load transfer, powertrain/boost, nitro, wrong-way recovery), plus elevation/terrain/surfaces for free roam, a height-reconciled four-road network joining the loop with no cliffs at the junctions, LibreCorsa-inspired thermal tyre bands, drift scoring (`Lap`, `SkillChain`) and deterministic replay verification (`verifyLap`) |
+| `physics.mjs` | Fuji Drift driving model reimplemented (120 Hz step, friction-circle bicycle tyre, load transfer, powertrain/boost, nitro, wrong-way recovery), plus elevation/terrain/surfaces for free roam, a height-reconciled four-road network joining the loop with no cliffs at the junctions, LibreCorsa-inspired thermal tyres (banded surface/bulk layers plus inflation pressure), relaxation-length transient response, load-sensitive grip, drift scoring (`Lap`, `SkillChain`) and deterministic replay verification (`verifyLap`) |
 | `world.mjs` | Deterministic procedural world data: 4,200 trees, rocks, bushes, houses, festival tents and colliders, tiled into 240 m chunks; speed traps, drift zones and fast-travel destinations placed on the road network |
 | `scene3d.mjs` | Three.js scene: terrain heightfield, road ribbons for the loop and the four network roads with gravel sectors, guardrails, gantry, lake, mountain ring, sky/clouds, chunked instanced scenery with near/far LOD, instanced traffic routes, speed-trap camera props, time-of-day presets, and the two hero cars built in code |
-| `index.html` | The game: chase/bonnet/drone cameras, circuit + free-roam modes, traffic collisions and near-misses, SkillChain banking, speed traps and drift zones awarding XP/levels, impact damage with smoke, rain, fast travel, photo mode, skid marks, particles, minimap (network roads, traps, destinations, traffic), HUD with live fps/draws/tris, adaptive resolution |
+| `index.html` | The game: chase/bonnet/drone cameras, circuit + free-roam modes, traffic collisions and near-misses, SkillChain banking, speed traps and drift zones awarding XP/levels, impact damage with smoke, rain, fast travel, photo mode, skid marks, particles, minimap (network roads, traps, destinations, traffic), HUD with live fps/draws/tris, rung-ladder adaptive quality governor, slip-based pedal assists |
 | `index-2d.html` | The earlier top-down version, kept so the same physics can be compared in 2D |
 | `vendor/` | Three.js r187 (`three.module.js` + `three.core.js`) and its MIT license |
-| `physics.test.mjs`, `world.test.mjs` | 29 tests: model behaviour, scoring, replay determinism/tamper rejection, elevation/terrain, free roam, colliders, world placement rules, road-network height reconciliation, destination cliff/driveability guards |
+| `physics.test.mjs`, `world.test.mjs` | 35 tests: model behaviour, scoring, replay determinism/tamper rejection, elevation/terrain, free roam, colliders, world placement rules, road-network height reconciliation, destination cliff/driveability guards, tyre thermal/load-sensitivity/relaxation behaviour |
+| `LIBRECORSA_TEARDOWN.md` | Teardown of LibreCorsa's worker physics clock, tyre model, streaming pipeline and quality governor, mapped against what this build adopted | |
 
 ## Controls
 
 W/↑ throttle · S/↓ brake/reverse · A/D steer · Space handbrake ·
 Shift nitro · C camera · R reset · T fast travel to the next destination · P photo mode (drag to orbit, wheel to zoom) · drag mouse to look.
-Touch buttons appear on coarse pointers.
+The Assists button toggles slip-margin pedal easing based on normalised tyre slip. Touch buttons appear on coarse pointers.
 
 Modes: **Circuit** (boundary + lap scoring + replay verification)
 and **Free roam** (the whole island road network, off-road surfaces, traffic cars you can hit or near-miss, tree/house collisions, lake, speed traps, drift zones and fast travel). Quality presets High/Medium/Low change pixel
