@@ -1,0 +1,308 @@
+{
+ "Aeris-R09-Archive/Aeris/Aeris-R09-Blueprints.pdf": {
+  "path": "Aeris-R09-Blueprints.pdf",
+  "bytes": 646460,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Aeris-R09-II-Archive/Aeris/Aeris-R09-II-Blueprints.pdf": {
+  "path": "Aeris-R09-II-Blueprints.pdf",
+  "bytes": 696300,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Forma-P16-Archive/Forma/Forma-P16-Blueprints.pdf": {
+  "path": "Forma-P16-Blueprints.pdf",
+  "bytes": 731157,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/Forma-P16-II-Blueprints.pdf": {
+  "path": "Forma-P16-II-Blueprints.pdf",
+  "bytes": 1913529,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.5
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Lumen-C05-Archive/Lumen/Lumen-C05-Blueprints.pdf": {
+  "path": "Lumen-C05-Blueprints.pdf",
+  "bytes": 644012,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Lumen-C05-II-Archive/Lumen/Lumen-C05-II-Blueprints.pdf": {
+  "path": "Lumen-C05-II-Blueprints.pdf",
+  "bytes": 685632,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Noctis-G12-II-Archive/Noctis/Noctis-G12-II-Blueprints.pdf": {
+  "path": "Noctis-G12-II-Blueprints.pdf",
+  "bytes": 671740,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Noctis-G12-III-Archive/Noctis/Noctis-G12-III-Blueprints.pdf": {
+  "path": "Noctis-G12-III-Blueprints.pdf",
+  "bytes": 722842,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/Regalia-Blueprints.pdf": {
+  "path": "Regalia-Blueprints.pdf",
+  "bytes": 830442,
+  "pages": 6,
+  "producer": "None",
+  "creator": "None",
+  "page_size_pt": [
+   1405.0,
+   768.0
+  ],
+  "page_size_mm": [
+   495.7,
+   270.9
+  ],
+  "text_chars": 5,
+  "text": "\n\n\n\n\n",
+  "dimensions_mm": []
+ },
+ "Sola-S06-Archive/Sola/Sola-S06-Blueprints.pdf": {
+  "path": "Sola-S06-Blueprints.pdf",
+  "bytes": 686079,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Sola-S06-II-Archive/Sola/Sola-S06-II-Blueprints.pdf": {
+  "path": "Sola-S06-II-Blueprints.pdf",
+  "bytes": 742149,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Strata-X03-Archive/Strata/Strata-X03-Blueprints.pdf": {
+  "path": "Strata-X03-Blueprints.pdf",
+  "bytes": 785903,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Strata-X03-II-Archive/Strata/Strata-X03-II-Blueprints.pdf": {
+  "path": "Strata-X03-II-Blueprints.pdf",
+  "bytes": 883674,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/Tamarack-62-Blueprints.pdf": {
+  "path": "Tamarack-62-Blueprints.pdf",
+  "bytes": 1393517,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.5
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/Tidewater-63-Blueprints.pdf": {
+  "path": "Tidewater-63-Blueprints.pdf",
+  "bytes": 1527621,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.5
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Vane-02-II-Archive/Vane/Vane-02-II-Blueprints.pdf": {
+  "path": "Vane-02-II-Blueprints.pdf",
+  "bytes": 669654,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ },
+ "Vesper-K04-II-Archive/Vesper/Vesper-K04-II-Blueprints.pdf": {
+  "path": "Vesper-K04-II-Blueprints.pdf",
+  "bytes": 627507,
+  "pages": 2,
+  "producer": null,
+  "creator": null,
+  "page_size_pt": [
+   1683.8,
+   1190.6
+  ],
+  "page_size_mm": [
+   594.0,
+   420.0
+  ],
+  "text_chars": 1,
+  "text": "\n",
+  "dimensions_mm": []
+ }
+}

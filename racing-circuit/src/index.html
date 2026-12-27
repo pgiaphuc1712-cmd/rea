@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Villa Regalia Circuit</title>
+<style>
+  :root{
+    --ink:#eef2f7; --dim:#9fb0c4; --accent:#ff5a1f; --panel:rgba(10,14,20,.62); --line:rgba(255,255,255,.10);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#05070a;color:var(--ink);font-family:var(--sans);overflow:hidden;
+    -webkit-font-smoothing:antialiased;user-select:none;touch-action:none}
+  #view{position:fixed;inset:0;display:block}
+  .glass{background:var(--panel);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.42)}
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+  #hud.on{opacity:1}
+  #topbar{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card{padding:10px 14px}
+  #lapbox{display:flex;gap:18px;align-items:center}
+  .stat{display:flex;flex-direction:column;gap:2px}
+  .stat .k{font:600 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--dim)}
+  .stat .v{font:600 22px/1.05 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .stat .v.sm{font-size:15px}
+  .stat.good .v{color:#8ef2a8}
+  .stat.bad .v{color:#ff8a72}
+  #telem{position:absolute;left:16px;bottom:16px;width:250px;padding:12px 14px 10px}
+  #speed{display:flex;align-items:flex-end;gap:8px}
+  #kmh{font:700 58px/0.9 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  #unit{font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--dim);padding-bottom:8px}
+  #gear{position:absolute;right:14px;bottom:60px;font:700 46px/1 var(--mono);color:var(--accent);opacity:.95}
+  #rpmwrap{margin-top:8px}
+  #rpm{display:block;width:100%;height:34px}
+  #pedals{display:flex;gap:8px;margin-top:6px;font:600 9px/1 var(--mono);letter-spacing:.12em;color:var(--dim)}
+  #pbar,#bbar{height:4px;border-radius:3px;background:rgba(255,255,255,.12);flex:1;overflow:hidden}
+  #pfill{height:100%;width:0;background:#69d97a;transition:width .06s linear}
+  #bfill{height:100%;width:0;background:#ff5f45;transition:width .06s linear}
+  #mapbox{position:absolute;right:16px;bottom:16px;padding:10px;width:246px}
+  #minimap{display:block;width:100%;height:auto;border-radius:8px}
+  #board{position:absolute;right:16px;top:16px;width:232px;padding:8px;font:600 11px/1.5 var(--mono)}
+  #board .row{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:7px;color:#c8d4e2}
+  #board .row.me{background:rgba(255,90,31,.16);color:#fff}
+  #board .row .pos{color:var(--dim);width:14px;display:inline-block}
+  #board .row .gap{color:var(--dim);font-variant-numeric:tabular-nums}
+  #center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  #lights{display:flex;gap:14px;padding:18px 22px;border-radius:14px;background:rgba(6,8,12,.72);border:1px solid var(--line);
+    opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+  #lights.on{opacity:1;transform:none}
+  .lamp{width:26px;height:26px;border-radius:50%;background:#2a1113;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+  .lamp.red{background:radial-gradient(circle at 35% 30%,#ff6a5c,#c2170a 70%);box-shadow:0 0 22px rgba(255,60,40,.75),inset 0 2px 6px rgba(0,0,0,.4)}
+  .lamp.green{background:radial-gradient(circle at 35% 30%,#9dffa8,#12a72b 70%);box-shadow:0 0 22px rgba(70,255,120,.7)}
+  #toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:600 13px/1 var(--mono);letter-spacing:.12em;
+    padding:10px 16px;border-radius:999px;background:rgba(8,10,14,.72);border:1px solid var(--line);opacity:0;transition:opacity .3s}
+  #toast.on{opacity:1}
+  #help{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:500 11px/1.6 var(--mono);color:var(--dim);
+    text-align:center;padding:8px 14px;border-radius:10px;background:rgba(8,10,14,.55);border:1px solid var(--line);white-space:nowrap}
+  /* ---------- start screen ---------- */
+  #start{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:
+    radial-gradient(1100px 600px at 50% 8%,rgba(255,110,50,.14),transparent 60%),rgba(3,5,8,.55);
+    backdrop-filter:blur(1.6px) brightness(.92);transition:opacity .7s ease,visibility .7s}
+  #start.gone{opacity:0;visibility:hidden}
+  #panel{width:min(760px,92vw);padding:34px 38px 30px;text-align:left}
+  #panel h1{margin:0;font:800 46px/1.02 var(--sans);letter-spacing:-.02em}
+  #panel h1 em{font-style:normal;color:var(--accent)}
+  #panel .sub{margin-top:8px;color:var(--dim);font:500 13px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  #panel .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  #panel .grid div{font:500 11.5px/1.65 var(--mono);color:#c3d1e0}
+  #panel .grid b{display:block;color:var(--dim);font-size:9.5px;letter-spacing:.16em;margin-bottom:5px}
+  #panel .fact{color:#e9eef6}
+  #actions{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+  #go{pointer-events:auto;cursor:pointer;border:0;border-radius:11px;padding:15px 26px;font:700 13px/1 var(--sans);letter-spacing:.10em;
+    text-transform:uppercase;color:#170a04;background:linear-gradient(180deg,#ffb27a,#ff5a1f);box-shadow:0 12px 30px rgba(255,90,31,.32)}
+  #go[disabled]{opacity:.45;cursor:progress;filter:saturate(.4)}
+  #qsel{display:flex;gap:6px;pointer-events:auto}
+  #qsel button{pointer-events:auto;cursor:pointer;background:rgba(255,255,255,.06);color:#cfdae7;border:1px solid var(--line);
+    border-radius:9px;padding:11px 13px;font:600 10.5px/1 var(--mono);letter-spacing:.1em}
+  #qsel button.on{background:rgba(255,90,31,.18);border-color:rgba(255,90,31,.55);color:#ffd9c7}
+  #bar{margin-top:22px;height:3px;background:rgba(255,255,255,.09);border-radius:3px;overflow:hidden}
+  #barfill{height:100%;width:0;background:linear-gradient(90deg,#ff9a5a,#ff5a1f);transition:width .3s}
+  #load{margin-top:10px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  #trackmap{position:absolute;right:28px;bottom:26px;width:164px;opacity:.92}
+  footer{margin-top:22px;max-width:62%;color:#748499;font:500 10.5px/1.7 var(--mono)}
+  @media (max-width:820px){
+    #panel{padding:24px 22px}#panel h1{font-size:32px}#panel .grid{grid-template-columns:1fr 1fr;gap:12px}
+    #trackmap{display:none}#board,#mapbox,#help{display:none}#telem{width:200px}#kmh{font-size:44px}
+  }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="glass card" id="lapbox">
+      <div class="stat"><span class="k">LAP</span><span class="v" id="lapno">1</span></div>
+      <div class="stat"><span class="k">TIME</span><span class="v" id="laptime">0:00.000</span></div>
+      <div class="stat" id="lastwrap"><span class="k">LAST</span><span class="v sm" id="lastlap">—</span></div>
+      <div class="stat" id="bestwrap"><span class="k">BEST</span><span class="v sm" id="bestlap">—</span></div>
+      <div class="stat" id="deltawrap"><span class="k">DELTA</span><span class="v sm" id="delta">—</span></div>
+    </div>
+    <div class="glass" id="board"></div>
+  </div>
+  <div class="glass" id="telem">
+    <div id="speed"><span id="kmh">0</span><span id="unit">KM/H</span></div>
+    <div id="gear">N</div>
+    <div id="rpmwrap"><canvas id="rpm" width="440" height="68"></canvas></div>
+    <div id="pedals">
+      <span>THR</span><div id="pbar"><div id="pfill"></div></div>
+      <span>BRK</span><div id="bbar"><div id="bfill"></div></div>
+    </div>
+  </div>
+  <div class="glass" id="mapbox"><canvas id="minimap" width="452" height="300"></canvas></div>
+  <div id="center"><div id="lights"><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span></div></div>
+  <div id="toast"></div>
+  <div id="help">W/S throttle · A/D steer · Space brake · Q/E shift · C camera · R reset · P pause</div>
+</div>
+
+<div id="start">
+  <div class="glass" id="panel">
+    <h1>Villa Regalia <em>Circuit</em></h1>
+    <div class="sub">3.81 km · 17 corners · 17 m of elevation · single-seat prototype</div>
+    <div class="grid">
+      <div><b>CAR</b><span class="fact">Aeris R–09</span><br>track prototype · 618 k triangles<br>2,960 mm wheelbase</div>
+      <div><b>CIRCUIT</b><span class="fact" id="factline">—</span><br><span id="fact2">—</span></div>
+      <div><b>SESSION</b><span class="fact">3 flying laps</span><br>rolling start · 3 rivals<br>live delta to your best</div>
+    </div>
+    <div id="actions">
+      <button id="go" disabled>Loading…</button>
+      <div id="qsel">
+        <button data-q="high" class="on">HIGH</button>
+        <button data-q="med">MEDIUM</button>
+        <button data-q="low">LOW</button>
+      </div>
+    </div>
+    <div id="bar"><div id="barfill"></div></div>
+    <div id="load">decoding payload…</div>
+    <footer>Everything you see is generated in code — terrain, asphalt, kerbs, crowd, trees, sky and audio. No external files, no network.</footer>
+    <svg id="trackmap" viewBox="0 0 200 200"></svg>
+  </div>
+</div>
+
+<script id="payload" type="text/plain">__PAYLOAD__</script>
+<script>__APP__</script>
+</body>
+</html>

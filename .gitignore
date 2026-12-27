@@ -83,3 +83,7 @@ website/.i18n-*/
 .impeccable/
 PRODUCT.md
 DESIGN.md
+
+# the circuit build is a self-contained deliverable
+!racing-circuit/dist/
+!racing-circuit/dist/index.html

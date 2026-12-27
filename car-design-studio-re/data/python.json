@@ -1,0 +1,13255 @@
+{
+ "Aeris-R09-Archive/Aeris/aeris.py": {
+  "path": "aeris.py",
+  "bytes": 9499,
+  "lines": 128,
+  "imports": [
+   "os"
+  ],
+  "defs": [
+   [
+    "crown",
+    "x,u"
+   ],
+   [
+    "mtop",
+    "x,u"
+   ],
+   [
+    "coam",
+    "x"
+   ],
+   [
+    "cockpit",
+    "x,t,d=0"
+   ],
+   [
+    "center",
+    ""
+   ],
+   [
+    "bottom",
+    "x"
+   ],
+   [
+    "ftop",
+    "x,t,s"
+   ],
+   [
+    "fside",
+    "x,t,s"
+   ],
+   [
+    "pods",
+    ""
+   ],
+   [
+    "foil",
+    "n,stations,m,flip=False"
+   ],
+   [
+    "floorZ",
+    "x,t"
+   ],
+   [
+    "aero",
+    ""
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 15,
+   "line": 5,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 3,
+   "profile": 7,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 3,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 5,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 2,
+   "X(": 0
+  },
+  "collections": [
+   "01   MONOCOQUE / split spine",
+   "02   CANOPY / central seat",
+   "03   PONTOONS / quad arches",
+   "04   PASSAGES / twin tunnels",
+   "05   EMPENNAGE / fin and wing"
+  ],
+  "object_names": 20,
+  "material_refs": {
+   "carbon": 13,
+   "paint": 6,
+   "gun": 2,
+   "glass": 1,
+   "black": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.002,
+   1.012,
+   1.015,
+   1.023,
+   1.025,
+   1.028,
+   1.035,
+   1.0396,
+   1.044,
+   1.049,
+   1.052,
+   1.072,
+   1.239,
+   1.242,
+   1.266,
+   1.463,
+   1.772,
+   1.866,
+   1.895,
+   1.969,
+   2.025,
+   2.036,
+   2.051,
+   2.113,
+   2.138,
+   2.139,
+   2.193,
+   2.238,
+   2.252,
+   2.286,
+   2.301,
+   2.365,
+   2.393,
+   2.449,
+   2.471
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/detail.py": {
+  "path": "detail.py",
+  "bytes": 4927,
+  "lines": 60,
+  "imports": [
+   "mathutils"
+  ],
+  "defs": [
+   [
+    "soft",
+    "n,stations,m"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 3,
+   "line": 26,
+   "tube": 0,
+   "surface": 0,
+   "patch": 2,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 3,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 1,
+   "X(": 0
+  },
+  "collections": [
+   "06   COCKPIT / seat 01",
+   "07   SIGNATURE / optics"
+  ],
+  "object_names": 30,
+  "material_refs": {
+   "carbon": 10,
+   "black": 6,
+   "red": 5,
+   "paint": 4,
+   "gun": 4,
+   "ice": 3,
+   "glass": 2
+  },
+  "numbers": [
+   1.025,
+   1.035,
+   1.047,
+   1.164,
+   1.224,
+   1.585,
+   1.624,
+   1.696,
+   1.743,
+   1.768,
+   1.811,
+   1.879,
+   1.905,
+   1.912,
+   1.966,
+   1.984,
+   1.988,
+   2.018,
+   2.055,
+   2.091,
+   2.227,
+   2.298,
+   2.318,
+   2.322,
+   2.361,
+   2.365,
+   2.373,
+   2.375,
+   2.376,
+   2.389,
+   2.392,
+   2.413,
+   2.421,
+   2.455,
+   2.472,
+   2.478,
+   2.485,
+   2.489
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5245,
+  "lines": 45,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/export.py": {
+  "path": "export.py",
+  "bytes": 540,
+  "lines": 11,
+  "imports": [
+   "bpy as b,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/graphic.py": {
+  "path": "graphic.py",
+  "bytes": 4351,
+  "lines": 58,
+  "imports": [
+   "PIL",
+   "cairosvg,io",
+   "fontTools.pens.svgPathPen",
+   "fontTools.ttLib"
+  ],
+  "defs": [
+   [
+    "letter",
+    "c"
+   ],
+   [
+    "add",
+    "s"
+   ],
+   [
+    "start",
+    "t"
+   ],
+   [
+    "end",
+    ""
+   ],
+   [
+    "path",
+    "d,c"
+   ],
+   [
+    "rect",
+    "x,y,w,h,c,r=0"
+   ],
+   [
+    "label",
+    "x,y,w,h,t,c,sl=-10,track=25"
+   ],
+   [
+    "insignia",
+    "x,y,k,c"
+   ],
+   [
+    "plate",
+    "x,y,w"
+   ],
+   [
+    "word",
+    "x,y,w,c"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [
+   "Solar.svg"
+  ],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 672,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/pack.py": {
+  "path": "pack.py",
+  "bytes": 677,
+  "lines": 7,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild viewer.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Aeris-R09-Stud"
+  ]
+ },
+ "Aeris-R09-Archive/Aeris/paint.py": {
+  "path": "paint.py",
+  "bytes": 1128,
+  "lines": 18,
+  "imports": [],
+  "defs": [
+   [
+    "uv",
+    "n,x,y,z"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.347,
+   2.193
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/profile.py": {
+  "path": "profile.py",
+  "bytes": 6918,
+  "lines": 43,
+  "imports": [
+   "base64,re",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "red": 3,
+   "glass": 2
+  },
+  "numbers": [
+   1.039
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/render.py": {
+  "path": "render.py",
+  "bytes": 535,
+  "lines": 5,
+  "imports": [
+   "bpy as b,os",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/sections.py": {
+  "path": "sections.py",
+  "bytes": 1288,
+  "lines": 15,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/studio.py": {
+  "path": "studio.py",
+  "bytes": 2017,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/tools.py": {
+  "path": "tools.py",
+  "bytes": 3512,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/update.py": {
+  "path": "update.py",
+  "bytes": 5908,
+  "lines": 15,
+  "imports": [
+   "pathlib",
+   "re"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "paint": 4
+  },
+  "numbers": [
+   1.025,
+   1.448
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-Archive/Aeris/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4369,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 5,
+  "material_refs": {
+   "steel": 5,
+   "rub": 4,
+   "gun": 4,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/active.py": {
+  "path": "active.py",
+  "bytes": 9658,
+  "lines": 117,
+  "imports": [
+   "PIL"
+  ],
+  "defs": [
+   [
+    "node",
+    "n,p"
+   ],
+   [
+    "mount",
+    "o,r"
+   ],
+   [
+    "key",
+    "o,*attrs"
+   ],
+   [
+    "ease",
+    "a,z"
+   ],
+   [
+    "label",
+    "x,y,t,h,color='white'"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 48,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 8,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 11,
+   "child": 0,
+   "empty": 0,
+   "group": 5,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "20   ACCESS / forward canopy",
+   "21   ACTIVE / telescopic mainplane",
+   "22   PILOT / telemetry and restraint",
+   "23   VECTOR / twin rear motors",
+   "24   STEER / quick release"
+  ],
+  "object_names": 47,
+  "material_refs": {
+   "gun": 29,
+   "steel": 18,
+   "visor": 11,
+   "black": 4,
+   "red": 3,
+   "glass": 2
+  },
+  "numbers": [
+   1.001,
+   1.012,
+   1.018,
+   1.021,
+   1.075,
+   1.112,
+   1.179,
+   1.198,
+   1.201,
+   1.226,
+   1.228,
+   1.231,
+   1.266,
+   1.418,
+   1.509,
+   1.535,
+   1.775,
+   1.807,
+   1.884,
+   1.964,
+   1.975,
+   2.105,
+   2.136,
+   2.205,
+   2.222,
+   2.259,
+   2.351,
+   2.385,
+   2.442
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/aeris.py": {
+  "path": "aeris.py",
+  "bytes": 9549,
+  "lines": 128,
+  "imports": [
+   "os"
+  ],
+  "defs": [
+   [
+    "crown",
+    "x,u"
+   ],
+   [
+    "mtop",
+    "x,u"
+   ],
+   [
+    "coam",
+    "x"
+   ],
+   [
+    "cockpit",
+    "x,t,d=0"
+   ],
+   [
+    "center",
+    ""
+   ],
+   [
+    "bottom",
+    "x"
+   ],
+   [
+    "ftop",
+    "x,t,s"
+   ],
+   [
+    "fside",
+    "x,t,s"
+   ],
+   [
+    "pods",
+    ""
+   ],
+   [
+    "foil",
+    "n,stations,m,flip=False"
+   ],
+   [
+    "floorZ",
+    "x,t"
+   ],
+   [
+    "aero",
+    ""
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 16,
+   "line": 4,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 3,
+   "profile": 7,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 3,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 5,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 2,
+   "X(": 0
+  },
+  "collections": [
+   "01   MONOCOQUE / split spine",
+   "02   CANOPY / central seat",
+   "03   PONTOONS / quad arches",
+   "04   PASSAGES / twin tunnels",
+   "05   EMPENNAGE / fin and wing"
+  ],
+  "object_names": 20,
+  "material_refs": {
+   "carbon": 13,
+   "paint": 6,
+   "gun": 1,
+   "glass": 1,
+   "visor": 1,
+   "black": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.002,
+   1.012,
+   1.015,
+   1.023,
+   1.025,
+   1.028,
+   1.035,
+   1.0396,
+   1.044,
+   1.049,
+   1.052,
+   1.072,
+   1.206,
+   1.239,
+   1.242,
+   1.248,
+   1.266,
+   1.463,
+   1.772,
+   1.895,
+   1.912,
+   1.969,
+   1.989,
+   2.025,
+   2.036,
+   2.051,
+   2.113,
+   2.138,
+   2.193,
+   2.252,
+   2.286,
+   2.301,
+   2.365,
+   2.393,
+   2.449,
+   2.471
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/contact.py": {
+  "path": "contact.py",
+  "bytes": 1255,
+  "lines": 21,
+  "imports": [
+   "bpy as b,os",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   2.205
+  ],
+  "blend_inputs": [
+   "Aeris-R09-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/detail.py": {
+  "path": "detail.py",
+  "bytes": 4930,
+  "lines": 59,
+  "imports": [
+   "mathutils"
+  ],
+  "defs": [
+   [
+    "soft",
+    "n,stations,m"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 3,
+   "line": 25,
+   "tube": 0,
+   "surface": 0,
+   "patch": 2,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 3,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 1,
+   "X(": 0
+  },
+  "collections": [
+   "06   COCKPIT / seat 01",
+   "07   SIGNATURE / optics"
+  ],
+  "object_names": 29,
+  "material_refs": {
+   "carbon": 9,
+   "black": 6,
+   "red": 5,
+   "paint": 4,
+   "gun": 4,
+   "ice": 3,
+   "glass": 2
+  },
+  "numbers": [
+   1.025,
+   1.035,
+   1.047,
+   1.164,
+   1.224,
+   1.585,
+   1.743,
+   1.811,
+   1.879,
+   1.905,
+   1.966,
+   1.988,
+   2.018,
+   2.055,
+   2.091,
+   2.227,
+   2.298,
+   2.318,
+   2.322,
+   2.361,
+   2.365,
+   2.373,
+   2.375,
+   2.376,
+   2.389,
+   2.392,
+   2.413,
+   2.421,
+   2.455,
+   2.472,
+   2.478,
+   2.485,
+   2.489
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5316,
+  "lines": 45,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/export.py": {
+  "path": "export.py",
+  "bytes": 2363,
+  "lines": 34,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/graphic.py": {
+  "path": "graphic.py",
+  "bytes": 4351,
+  "lines": 58,
+  "imports": [
+   "PIL",
+   "cairosvg,io",
+   "fontTools.pens.svgPathPen",
+   "fontTools.ttLib"
+  ],
+  "defs": [
+   [
+    "letter",
+    "c"
+   ],
+   [
+    "add",
+    "s"
+   ],
+   [
+    "start",
+    "t"
+   ],
+   [
+    "end",
+    ""
+   ],
+   [
+    "path",
+    "d,c"
+   ],
+   [
+    "rect",
+    "x,y,w,h,c,r=0"
+   ],
+   [
+    "label",
+    "x,y,w,h,t,c,sl=-10,track=25"
+   ],
+   [
+    "insignia",
+    "x,y,k,c"
+   ],
+   [
+    "plate",
+    "x,y,w"
+   ],
+   [
+    "word",
+    "x,y,w,c"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [
+   "Solar.svg"
+  ],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/hardware.py": {
+  "path": "hardware.py",
+  "bytes": 1177,
+  "lines": 14,
+  "imports": [],
+  "defs": [
+   [
+    "duct",
+    "n,pts,r,m=carbon,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 1,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 1,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "carbon": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 675,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/pack.py": {
+  "path": "pack.py",
+  "bytes": 835,
+  "lines": 9,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Aeris-R0"
+  ]
+ },
+ "Aeris-R09-II-Archive/Aeris/paint.py": {
+  "path": "paint.py",
+  "bytes": 1283,
+  "lines": 22,
+  "imports": [],
+  "defs": [
+   [
+    "uv",
+    "n,x,y,z"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   2.193
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/paths.py": {
+  "path": "paths.py",
+  "bytes": 1390,
+  "lines": 28,
+  "imports": [
+   "bpy as b,os",
+   "json",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.002,
+   1.019,
+   1.023,
+   1.085,
+   1.173,
+   2.221,
+   2.326,
+   2.728
+  ],
+  "blend_inputs": [
+   "Aeris-R09-II.blend"
+  ],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/profile.py": {
+  "path": "profile.py",
+  "bytes": 6918,
+  "lines": 43,
+  "imports": [
+   "base64,re",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "red": 3,
+   "glass": 2
+  },
+  "numbers": [
+   1.039
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/render.py": {
+  "path": "render.py",
+  "bytes": 538,
+  "lines": 5,
+  "imports": [
+   "bpy as b,os",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Aeris-R09-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/studio.py": {
+  "path": "studio.py",
+  "bytes": 2020,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/tools.py": {
+  "path": "tools.py",
+  "bytes": 3512,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Aeris-R09-II-Archive/Aeris/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4369,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 5,
+  "material_refs": {
+   "steel": 5,
+   "rub": 4,
+   "gun": 4,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/fix_forma_tail_lights.py": {
+  "path": "fix_forma_tail_lights.py",
+  "bytes": 9573,
+  "lines": 223,
+  "imports": [
+   "json, struct, sys",
+   "math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "parse_glb",
+    "data"
+   ],
+   [
+    "write_glb",
+    "js, binbuf, path"
+   ],
+   [
+    "acc_data",
+    "js, binbuf, ai"
+   ],
+   [
+    "mesh_of_node",
+    "js, name"
+   ],
+   [
+    "add_accessor",
+    "js, binbuf, data_bytes, comp_type, atype, count, mn=None, mx=None"
+   ],
+   [
+    "set_primitive_geometry",
+    "js, binbuf, mesh_idx, verts, tris"
+   ],
+   [
+    "collapse_mesh",
+    "js, binbuf, mesh_idx, point=(2.30, 0.30, 0.0"
+   ],
+   [
+    "box_verts_tris",
+    "cx, cy, cz, sx, sy, sz"
+   ],
+   [
+    "main",
+    ""
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   0.004,
+   0.006,
+   0.012,
+   0.015,
+   0.02,
+   0.022,
+   0.025,
+   0.034,
+   0.278,
+   0.306,
+   0.334,
+   0.965,
+   2.425
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/make_forma_blueprints.py": {
+  "path": "make_forma_blueprints.py",
+  "bytes": 13486,
+  "lines": 268,
+  "imports": [
+   "PIL",
+   "base64, json, struct, zlib",
+   "numpy as np",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "img",
+    "path"
+   ],
+   [
+    "text",
+    "x, y, s, size, fill=INK, bold=False, mono=False, anchor='start', rotate=None"
+   ],
+   [
+    "chrome",
+    "sheet_no, title"
+   ],
+   [
+    "tag",
+    "x, y, n, t"
+   ],
+   [
+    "dim_h",
+    "x0, x1, y, label"
+   ],
+   [
+    "dim_v",
+    "x, y0, y1, label"
+   ],
+   [
+    "place",
+    "o, tile, x, y, w"
+   ],
+   [
+    "sheet1",
+    ""
+   ],
+   [
+    "sheet2",
+    ""
+   ],
+   [
+    "elevation",
+    ""
+   ],
+   [
+    "png_rgb",
+    "path"
+   ],
+   [
+    "pdf",
+    "pngs, out_path"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 4
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "chrome": 3,
+   "paint": 2
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/pack.py": {
+  "path": "pack.py",
+  "bytes": 1236,
+  "lines": 12,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../../../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Fo"
+  ]
+ },
+ "Lumen-C05-Archive/Lumen/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7750,
+  "lines": 93,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 34,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 2,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  bordeaux",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 45,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 4,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.057,
+   1.058,
+   1.061,
+   1.087
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5399,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/export.py": {
+  "path": "export.py",
+  "bytes": 2316,
+  "lines": 23,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Lumen-C05.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/finish.py": {
+  "path": "finish.py",
+  "bytes": 8939,
+  "lines": 111,
+  "imports": [],
+  "defs": [
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 24,
+   "line": 24,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 4,
+   "shift": 3,
+   "side": 0,
+   "top": 3,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "07  /  Glasshouse",
+   "08  /  Door skins \u2022 rub strips",
+   "09  /  Facia \u2022 lamp array"
+  ],
+  "object_names": 45,
+  "material_refs": {
+   "black": 12,
+   "gun": 6,
+   "paint": 4,
+   "steel": 4,
+   "carbon": 3,
+   "glass": 3,
+   "ice": 2,
+   "red": 2,
+   "rub": 1
+  },
+  "numbers": [
+   1.004,
+   1.031,
+   1.038,
+   1.058,
+   1.178,
+   1.228,
+   1.407,
+   1.569,
+   1.632,
+   1.646,
+   1.695,
+   1.765,
+   1.778,
+   1.824,
+   1.871,
+   1.934,
+   1.991,
+   2.004,
+   2.027,
+   2.077,
+   2.086,
+   2.122,
+   2.133,
+   2.146,
+   2.148,
+   2.154,
+   2.158,
+   2.168,
+   2.173,
+   2.194,
+   2.199,
+   2.204
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 672,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Lumen-C05.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/lumen.py": {
+  "path": "lumen.py",
+  "bytes": 7304,
+  "lines": 94,
+  "imports": [],
+  "defs": [
+   [
+    "warp",
+    "x,y,z"
+   ],
+   [
+    "top",
+    "x,u,d=0"
+   ],
+   [
+    "T",
+    "x,u,d=0"
+   ],
+   [
+    "edge",
+    "x"
+   ],
+   [
+    "width",
+    "x,z"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "step",
+    "n"
+   ],
+   [
+    "belt",
+    "x,u,d=0"
+   ],
+   [
+    "tracebelt",
+    "n,fn,coords,m=black,r=.0028"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 15,
+   "line": 4,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 5,
+   "arch": 0,
+   "cap": 2,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 2,
+   "top": 9,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01  /  Origami \u2022 centre shell"
+  ],
+  "object_names": 19,
+  "material_refs": {
+   "paint": 14,
+   "black": 6,
+   "glass": 2,
+   "carbon": 2,
+   "gun": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.009,
+   1.014,
+   1.029,
+   1.105,
+   1.154,
+   1.164,
+   1.177,
+   1.183,
+   1.196,
+   1.302,
+   1.325,
+   1.342,
+   1.387,
+   1.411,
+   1.492,
+   1.649,
+   1.707,
+   1.733,
+   1.777,
+   1.839,
+   1.896,
+   1.908,
+   1.921,
+   2.006,
+   2.033,
+   2.038,
+   2.101,
+   2.102,
+   2.109,
+   2.118,
+   2.121,
+   2.192
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/pack.py": {
+  "path": "pack.py",
+  "bytes": 735,
+  "lines": 7,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild viewer.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Lumen-C05-Stud"
+  ]
+ },
+ "Lumen-C05-Archive/Lumen/sections.py": {
+  "path": "sections.py",
+  "bytes": 1301,
+  "lines": 19,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.031
+  ],
+  "blend_inputs": [
+   "Lumen-C05.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/studio.py": {
+  "path": "studio.py",
+  "bytes": 2017,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/tools.py": {
+  "path": "tools.py",
+  "bytes": 3518,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "ice": 2,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-Archive/Lumen/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4320,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 8,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 4,
+  "material_refs": {
+   "rub": 4,
+   "steel": 4,
+   "gun": 3,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7173,
+  "lines": 88,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 12,
+   "line": 32,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 2,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  bordeaux",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 41,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 3,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.057,
+   1.058,
+   1.061,
+   1.087
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/contact.py": {
+  "path": "contact.py",
+  "bytes": 1193,
+  "lines": 21,
+  "imports": [
+   "bpy as b,os",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Lumen-C05-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/detail.py": {
+  "path": "detail.py",
+  "bytes": 1177,
+  "lines": 14,
+  "imports": [],
+  "defs": [
+   [
+    "duct",
+    "n,pts,r,m=carbon,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 1,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 1,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "carbon": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5411,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/export.py": {
+  "path": "export.py",
+  "bytes": 2919,
+  "lines": 29,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 2
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Lumen-C05-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/finish.py": {
+  "path": "finish.py",
+  "bytes": 8510,
+  "lines": 106,
+  "imports": [],
+  "defs": [
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 21,
+   "line": 23,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 4,
+   "shift": 3,
+   "side": 0,
+   "top": 3,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "07  /  Glasshouse",
+   "08  /  Door skins \u2022 rub strips",
+   "09  /  Facia \u2022 lamp array"
+  ],
+  "object_names": 41,
+  "material_refs": {
+   "black": 8,
+   "gun": 7,
+   "steel": 5,
+   "paint": 4,
+   "carbon": 3,
+   "glass": 3,
+   "ice": 2,
+   "red": 2,
+   "rub": 1
+  },
+  "numbers": [
+   1.031,
+   1.058,
+   1.178,
+   1.407,
+   1.569,
+   1.646,
+   1.695,
+   1.765,
+   1.887,
+   1.897,
+   1.934,
+   2.004,
+   2.027,
+   2.077,
+   2.086,
+   2.122,
+   2.133,
+   2.146,
+   2.148,
+   2.154,
+   2.158,
+   2.168,
+   2.173,
+   2.194,
+   2.199,
+   2.204
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 675,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Lumen-C05-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/lumen.py": {
+  "path": "lumen.py",
+  "bytes": 8408,
+  "lines": 104,
+  "imports": [],
+  "defs": [
+   [
+    "warp",
+    "x,y,z"
+   ],
+   [
+    "top",
+    "x,u,d=0"
+   ],
+   [
+    "T",
+    "x,u,d=0"
+   ],
+   [
+    "edge",
+    "x"
+   ],
+   [
+    "width",
+    "x,z"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "step",
+    "n"
+   ],
+   [
+    "belt",
+    "x,u,d=0"
+   ],
+   [
+    "tracebelt",
+    "n,fn,coords,m=black,r=.0028"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 17,
+   "line": 5,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 5,
+   "arch": 0,
+   "cap": 2,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 2,
+   "top": 10,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01  /  Origami \u2022 centre shell"
+  ],
+  "object_names": 20,
+  "material_refs": {
+   "paint": 17,
+   "black": 5,
+   "glass": 2,
+   "carbon": 2,
+   "gun": 2,
+   "rub": 1
+  },
+  "numbers": [
+   1.009,
+   1.014,
+   1.029,
+   1.105,
+   1.154,
+   1.164,
+   1.177,
+   1.183,
+   1.196,
+   1.302,
+   1.325,
+   1.342,
+   1.387,
+   1.411,
+   1.492,
+   1.649,
+   1.707,
+   1.733,
+   1.777,
+   1.839,
+   1.896,
+   1.908,
+   1.921,
+   2.006,
+   2.033,
+   2.038,
+   2.101,
+   2.102,
+   2.109,
+   2.118,
+   2.121,
+   2.192
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/mechanics.py": {
+  "path": "mechanics.py",
+  "bytes": 6924,
+  "lines": 83,
+  "imports": [
+   "json",
+   "mathutils"
+  ],
+  "defs": [
+   [
+    "empty",
+    "n,p"
+   ],
+   [
+    "link",
+    "o,parent"
+   ],
+   [
+    "key",
+    "o,k,pairs"
+   ],
+   [
+    "signof",
+    "o"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 13,
+   "line": 21,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 9,
+   "child": 0,
+   "empty": 4,
+   "group": 3,
+   "shift": 0,
+   "side": 0,
+   "top": 3,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "23 / Coachwork \u2022 doors",
+   "24 / Touring \u2022 tailgate",
+   "25 / Clamshell \u2022 induction"
+  ],
+  "object_names": 35,
+  "material_refs": {
+   "black": 6,
+   "paint": 6,
+   "gun": 5,
+   "steel": 3,
+   "red": 1,
+   "carbon": 1
+  },
+  "numbers": [
+   1.013,
+   1.016,
+   1.023,
+   1.041,
+   1.053,
+   1.069,
+   1.077,
+   1.084,
+   1.098,
+   1.121,
+   1.146,
+   1.166,
+   1.169,
+   1.292,
+   1.296,
+   1.401,
+   1.481,
+   1.521,
+   1.531,
+   1.535,
+   1.539,
+   1.555,
+   1.672,
+   1.692,
+   1.702,
+   1.745,
+   1.777,
+   1.846,
+   1.888,
+   1.916,
+   1.957,
+   1.962
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/pack.py": {
+  "path": "pack.py",
+  "bytes": 893,
+  "lines": 9,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Lumen-C0"
+  ]
+ },
+ "Lumen-C05-II-Archive/Lumen/paths.py": {
+  "path": "paths.py",
+  "bytes": 1137,
+  "lines": 25,
+  "imports": [],
+  "defs": [
+   [
+    "block",
+    "pts"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.031,
+   1.197,
+   1.204,
+   1.207,
+   1.267,
+   1.398,
+   1.535,
+   1.671,
+   1.697,
+   1.759,
+   1.875,
+   1.952,
+   2.135,
+   2.137,
+   2.368,
+   2.395
+  ],
+  "blend_inputs": [],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/power.py": {
+  "path": "power.py",
+  "bytes": 4934,
+  "lines": 58,
+  "imports": [],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 3,
+   "line": 16,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 4,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 2,
+   "grille": 0,
+   "cut": 0,
+   "case": 8,
+   "child": 0,
+   "empty": 3,
+   "group": 2,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "26 / Power \u2022 inline six",
+   "27 / Thermal \u2022 air paths"
+  ],
+  "object_names": 19,
+  "material_refs": {
+   "gun": 8,
+   "steel": 3,
+   "rotor": 1,
+   "red": 1,
+   "ice": 1
+  },
+  "numbers": [
+   1.031,
+   1.036,
+   1.039,
+   1.048,
+   1.054,
+   1.107,
+   1.197,
+   1.198,
+   1.267,
+   1.293,
+   1.297,
+   1.298,
+   1.302,
+   1.313,
+   1.337,
+   1.398,
+   1.432,
+   1.433,
+   1.534,
+   1.535,
+   1.541,
+   1.544,
+   1.546,
+   1.565,
+   1.603,
+   1.605,
+   1.659,
+   1.677,
+   1.683,
+   1.697,
+   1.759,
+   1.788,
+   1.821,
+   1.876,
+   1.888,
+   1.891
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/sections.py": {
+  "path": "sections.py",
+  "bytes": 1123,
+  "lines": 13,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Lumen-C05-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/studio.py": {
+  "path": "studio.py",
+  "bytes": 2020,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/tools.py": {
+  "path": "tools.py",
+  "bytes": 3518,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "ice": 2,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Lumen-C05-II-Archive/Lumen/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4320,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 8,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 4,
+  "material_refs": {
+   "rub": 4,
+   "steel": 4,
+   "gun": 3,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 8122,
+  "lines": 96,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 16,
+   "line": 35,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 3,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  saddle leather",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 48,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 4,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.056,
+   1.057,
+   1.058,
+   1.061,
+   1.087,
+   1.187,
+   1.206,
+   1.425,
+   1.427,
+   1.887
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/canopy.py": {
+  "path": "canopy.py",
+  "bytes": 2104,
+  "lines": 35,
+  "imports": [],
+  "defs": [
+   [
+    "end",
+    "x"
+   ],
+   [
+    "steps",
+    "n"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 3,
+   "line": 4,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 1,
+   "side": 0,
+   "top": 1,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 6,
+  "material_refs": {
+   "paint": 3,
+   "glass": 2
+  },
+  "numbers": [
+   1.427
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5404,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/export.py": {
+  "path": "export.py",
+  "bytes": 855,
+  "lines": 11,
+  "imports": [
+   "bpy as b,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Noctis-G12-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/gt.py": {
+  "path": "gt.py",
+  "bytes": 5942,
+  "lines": 74,
+  "imports": [],
+  "defs": [
+   [
+    "top",
+    "x,t"
+   ],
+   [
+    "side",
+    "x,z"
+   ],
+   [
+    "sy",
+    "p"
+   ],
+   [
+    "T",
+    "x,t,d=0"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "loopcut",
+    "n,fn,xx,low,high,m,flip,th=.004,sub=2,N=9"
+   ],
+   [
+    "warp",
+    "x,y,z"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 13,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 5,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 11,
+   "side": 4,
+   "top": 5,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01   COACHWORK  /  Berlinetta"
+  ],
+  "object_names": 14,
+  "material_refs": {
+   "paint": 4,
+   "black": 4,
+   "carbon": 3,
+   "gun": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.011,
+   1.012,
+   1.013,
+   1.022,
+   1.028,
+   1.031,
+   1.042,
+   1.846,
+   2.282
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 676,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Noctis-G12-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/pack.py": {
+  "path": "pack.py",
+  "bytes": 743,
+  "lines": 7,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild viewer.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Noctis-G12-II-"
+  ]
+ },
+ "Noctis-G12-II-Archive/Noctis/sections.py": {
+  "path": "sections.py",
+  "bytes": 1271,
+  "lines": 17,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.035,
+   1.072
+  ],
+  "blend_inputs": [
+   "Noctis-G12-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/studio.py": {
+  "path": "studio.py",
+  "bytes": 2021,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/tools.py": {
+  "path": "tools.py",
+  "bytes": 3523,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/trim.py": {
+  "path": "trim.py",
+  "bytes": 6345,
+  "lines": 81,
+  "imports": [],
+  "defs": [
+   [
+    "body",
+    "x,t,d=.008"
+   ],
+   [
+    "flank",
+    "x,z,d=.004"
+   ],
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 7,
+   "line": 15,
+   "tube": 0,
+   "surface": 0,
+   "patch": 5,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 12,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "03   BRIGHTWORK  /  signature",
+   "04   NOSE  /  woven grille"
+  ],
+  "object_names": 25,
+  "material_refs": {
+   "black": 11,
+   "gun": 6,
+   "glass": 4,
+   "ice": 4,
+   "carbon": 3,
+   "steel": 2,
+   "red": 2,
+   "paint": 1
+  },
+  "numbers": [
+   1.002,
+   1.003,
+   1.013,
+   1.015,
+   1.062,
+   1.105,
+   1.569,
+   1.818,
+   1.836,
+   1.865,
+   1.877,
+   1.891,
+   1.935,
+   2.007,
+   2.015,
+   2.028,
+   2.063,
+   2.082,
+   2.105,
+   2.193,
+   2.201,
+   2.203,
+   2.217,
+   2.238,
+   2.239,
+   2.255,
+   2.264,
+   2.268,
+   2.277,
+   2.283,
+   2.287,
+   2.288,
+   2.302,
+   2.321,
+   2.335
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-II-Archive/Noctis/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4371,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 5,
+  "material_refs": {
+   "steel": 6,
+   "rub": 4,
+   "gun": 3,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7540,
+  "lines": 91,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 33,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 3,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  saddle leather",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 44,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 3,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.056,
+   1.057,
+   1.058,
+   1.061,
+   1.087,
+   1.187,
+   1.206,
+   1.425,
+   1.427,
+   1.887
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/canopy.py": {
+  "path": "canopy.py",
+  "bytes": 2751,
+  "lines": 41,
+  "imports": [],
+  "defs": [
+   [
+    "end",
+    "x"
+   ],
+   [
+    "steps",
+    "n"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 7,
+   "line": 4,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 1,
+   "side": 0,
+   "top": 4,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 9,
+  "material_refs": {
+   "paint": 7,
+   "glass": 3
+  },
+  "numbers": [
+   1.427,
+   1.476,
+   2.149,
+   2.158
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/coach.py": {
+  "path": "coach.py",
+  "bytes": 5017,
+  "lines": 53,
+  "imports": [],
+  "defs": [
+   [
+    "empty",
+    "n,p"
+   ],
+   [
+    "link",
+    "o,r"
+   ],
+   [
+    "keys",
+    "o,k,rows"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 9,
+   "line": 19,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 3,
+   "child": 0,
+   "empty": 3,
+   "group": 2,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "20 / Atelier \u2022 long bonnet",
+   "21 / Atelier \u2022 coach doors"
+  ],
+  "object_names": 28,
+  "material_refs": {
+   "gun": 6,
+   "steel": 5,
+   "black": 3,
+   "titanium": 2,
+   "paint": 2,
+   "red": 1,
+   "glass": 1
+  },
+  "numbers": [
+   1.214,
+   1.954,
+   1.986,
+   2.079
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/contact.py": {
+  "path": "contact.py",
+  "bytes": 1200,
+  "lines": 21,
+  "imports": [
+   "bpy as b,os",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Noctis-G12-III.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/detail.py": {
+  "path": "detail.py",
+  "bytes": 1177,
+  "lines": 14,
+  "imports": [],
+  "defs": [
+   [
+    "duct",
+    "n,pts,r,m=carbon,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 1,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 1,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "carbon": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5489,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/export.py": {
+  "path": "export.py",
+  "bytes": 2854,
+  "lines": 34,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Noctis-G12-III.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/gt.py": {
+  "path": "gt.py",
+  "bytes": 6537,
+  "lines": 80,
+  "imports": [],
+  "defs": [
+   [
+    "top",
+    "x,t"
+   ],
+   [
+    "side",
+    "x,z"
+   ],
+   [
+    "sy",
+    "p"
+   ],
+   [
+    "T",
+    "x,t,d=0"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "loopcut",
+    "n,fn,xx,low,high,m,flip,th=.004,sub=2,N=9"
+   ],
+   [
+    "warp",
+    "x,y,z"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 16,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 5,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 11,
+   "side": 4,
+   "top": 5,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01   COACHWORK  /  Berlinetta"
+  ],
+  "object_names": 17,
+  "material_refs": {
+   "paint": 7,
+   "black": 4,
+   "carbon": 3,
+   "gun": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.011,
+   1.012,
+   1.013,
+   1.022,
+   1.028,
+   1.031,
+   1.042,
+   1.071,
+   1.088,
+   1.846,
+   2.282
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 677,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Noctis-G12-III.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/pack.py": {
+  "path": "pack.py",
+  "bytes": 897,
+  "lines": 9,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Noctis-G"
+  ]
+ },
+ "Noctis-G12-III-Archive/Noctis/paths.py": {
+  "path": "paths.py",
+  "bytes": 1024,
+  "lines": 25,
+  "imports": [],
+  "defs": [
+   [
+    "block",
+    "pts"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.035,
+   1.072,
+   1.151,
+   1.832,
+   1.868,
+   1.935,
+   1.972,
+   2.002,
+   2.194,
+   2.481,
+   2.536,
+   2.563
+  ],
+  "blend_inputs": [],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/studio.py": {
+  "path": "studio.py",
+  "bytes": 2022,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/tools.py": {
+  "path": "tools.py",
+  "bytes": 3523,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/trim.py": {
+  "path": "trim.py",
+  "bytes": 6027,
+  "lines": 78,
+  "imports": [],
+  "defs": [
+   [
+    "body",
+    "x,t,d=.008"
+   ],
+   [
+    "flank",
+    "x,z,d=.004"
+   ],
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 6,
+   "line": 16,
+   "tube": 0,
+   "surface": 0,
+   "patch": 5,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 9,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "03   BRIGHTWORK  /  signature",
+   "04   NOSE  /  woven grille"
+  ],
+  "object_names": 25,
+  "material_refs": {
+   "black": 7,
+   "gun": 7,
+   "glass": 4,
+   "ice": 4,
+   "carbon": 3,
+   "steel": 2,
+   "red": 2,
+   "paint": 1
+  },
+  "numbers": [
+   1.002,
+   1.003,
+   1.013,
+   1.015,
+   1.062,
+   1.105,
+   1.569,
+   1.818,
+   1.836,
+   1.865,
+   1.877,
+   1.891,
+   1.935,
+   2.007,
+   2.015,
+   2.028,
+   2.063,
+   2.082,
+   2.105,
+   2.155,
+   2.193,
+   2.201,
+   2.203,
+   2.217,
+   2.238,
+   2.239,
+   2.255,
+   2.264,
+   2.268,
+   2.277,
+   2.283,
+   2.287,
+   2.288,
+   2.302,
+   2.321,
+   2.335
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/v12.py": {
+  "path": "v12.py",
+  "bytes": 9960,
+  "lines": 114,
+  "imports": [],
+  "defs": [
+   [
+    "bind",
+    "parent,old"
+   ],
+   [
+    "spin",
+    "n,prof,m,axis=2,offset=(0,0,0"
+   ],
+   [
+    "journal",
+    "n,x,y,z,l,r,m"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 22,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 14,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 3,
+   "grille": 0,
+   "cut": 0,
+   "case": 15,
+   "child": 0,
+   "empty": 3,
+   "group": 4,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "31 / V12 \u2022 forged crank",
+   "34 / Induction \u2022 twelve bells",
+   "35 / Torque tube and running gear"
+  ],
+  "object_names": 25,
+  "material_refs": {
+   "gun": 18,
+   "titanium": 11,
+   "black": 2,
+   "steel": 1,
+   "carbon": 1
+  },
+  "numbers": [
+   1.023,
+   1.028,
+   1.031,
+   1.034,
+   1.098,
+   1.218,
+   1.245,
+   1.316,
+   1.324,
+   1.369,
+   1.414,
+   1.605,
+   1.608,
+   1.652,
+   1.675,
+   1.777,
+   1.778,
+   1.782,
+   1.796,
+   1.799,
+   1.806,
+   1.824,
+   1.828,
+   1.873,
+   1.891,
+   1.923,
+   1.934,
+   1.964,
+   1.968,
+   1.993,
+   2.002,
+   2.016,
+   2.061,
+   2.141
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Noctis-G12-III-Archive/Noctis/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4371,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 5,
+  "material_refs": {
+   "steel": 6,
+   "rub": 4,
+   "gun": 3,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/build.py": {
+  "path": "build.py",
+  "bytes": 44882,
+  "lines": 415,
+  "imports": [
+   "PIL",
+   "curves",
+   "gltf",
+   "io, sys, time",
+   "numpy as np",
+   "os",
+   "shapely.geometry",
+   "shapes",
+   "surface as S, panels as P"
+  ],
+  "defs": [
+   [
+    "mat",
+    "name, c, metal=0., rough=.5, coat=None, emit=None, power=1., alpha=None, two=False, tex=None, etex=None, coatr=.04"
+   ],
+   [
+    "contour_maps",
+    "w=4096, h=584"
+   ],
+   [
+    "screen_map",
+    ""
+   ],
+   [
+    "side_uv",
+    "v"
+   ],
+   [
+    "add",
+    "name, material, m, group='body', both=True"
+   ],
+   [
+    "patch",
+    "sel, off=0., depth=0., within=None"
+   ],
+   [
+    "on",
+    "fn, uv, step=.012"
+   ],
+   [
+    "hatch",
+    "poly, pitch, ang, fn, off, w, t, clip=.004, step=.02"
+   ],
+   [
+    "between",
+    "a, b, f"
+   ],
+   [
+    "inbar",
+    "z_, x0, x1"
+   ],
+   [
+    "split_bar",
+    "name, m_, z_, x0, x1, w, t, off"
+   ],
+   [
+    "mshell",
+    "p"
+   ],
+   [
+    "tyre",
+    ""
+   ],
+   [
+    "loft",
+    "sec"
+   ],
+   [
+    "blades",
+    "count=20"
+   ],
+   [
+    "caliper",
+    "p"
+   ],
+   [
+    "wellliner",
+    "cx"
+   ],
+   [
+    "xform",
+    "m, R, t"
+   ],
+   [
+    "rotX",
+    "a"
+   ],
+   [
+    "rotZ",
+    "a"
+   ],
+   [
+    "bank",
+    "p, top=False"
+   ],
+   [
+    "seat",
+    "p, wide=0., part='all'"
+   ],
+   [
+    "shell_",
+    "p"
+   ],
+   [
+    "_tube",
+    "a, b, r, n=10"
+   ],
+   [
+    "_link_parts",
+    "kind, L"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 16,
+   "grid": 0,
+   "line": 6,
+   "tube": 6,
+   "surface": 0,
+   "patch": 4,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 2,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 11,
+  "material_refs": {
+   "black": 3,
+   "glass": 3,
+   "steel": 1
+  },
+  "numbers": [
+   1.005,
+   1.02,
+   1.022,
+   1.05,
+   1.055,
+   1.068,
+   1.079,
+   1.08,
+   1.085,
+   1.115,
+   1.205,
+   1.3,
+   1.352,
+   1.755,
+   1.985,
+   2.401,
+   2.485,
+   2.505,
+   5.3
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/curves.py": {
+  "path": "curves.py",
+  "bytes": 6206,
+  "lines": 101,
+  "imports": [
+   "numpy as np",
+   "scipy.interpolate",
+   "shapely.geometry"
+  ],
+  "defs": [
+   [
+    "interp",
+    "xs, ys"
+   ],
+   [
+    "spline",
+    "pts, closed=False, n=12"
+   ],
+   [
+    "path",
+    "*segs"
+   ],
+   [
+    "rounded",
+    "poly, r, grow=0."
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.012,
+   1.014,
+   1.095,
+   1.127,
+   1.463,
+   1.531,
+   2.114,
+   2.582,
+   2.62,
+   2.655,
+   2.718,
+   5.3
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/gltf.py": {
+  "path": "gltf.py",
+  "bytes": 4102,
+  "lines": 55,
+  "imports": [
+   "json, struct",
+   "numpy as np"
+  ],
+  "defs": [
+   [
+    "yup",
+    "a"
+   ]
+  ],
+  "classes": [
+   "GLB"
+  ],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/make_assets.py": {
+  "path": "make_assets.py",
+  "bytes": 3087,
+  "lines": 65,
+  "imports": [
+   "PIL",
+   "pathlib",
+   "sys"
+  ],
+  "defs": [
+   [
+    "thumb",
+    "name, w"
+   ],
+   [
+    "row",
+    "label, img, x, y"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/pack.py": {
+  "path": "pack.py",
+  "bytes": 883,
+  "lines": 9,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Regalia-"
+  ]
+ },
+ "Regalia-L08-Archive/Regalia-Studio/panels.py": {
+  "path": "panels.py",
+  "bytes": 22999,
+  "lines": 257,
+  "imports": [
+   "curves",
+   "numpy as np, shapely",
+   "shapely.geometry",
+   "surface as S3"
+  ],
+  "defs": [
+   [
+    "clean",
+    "q"
+   ],
+   [
+    "f_lid",
+    "p"
+   ],
+   [
+    "f_boot",
+    "p"
+   ],
+   [
+    "f_well",
+    "p"
+   ],
+   [
+    "stadium",
+    "x0, x1, y0, y1"
+   ],
+   [
+    "edges_of",
+    "t"
+   ],
+   [
+    "split",
+    "v, t, mark, pos"
+   ],
+   [
+    "flip",
+    "v, t, passes=2"
+   ],
+   [
+    "refine",
+    "v, t, curves, hmin=.0045, angle=9.5"
+   ],
+   [
+    "cut",
+    "v, t, c, off, frozen"
+   ],
+   [
+    "body",
+    "h=.022, names=None"
+   ],
+   [
+    "classify",
+    "p"
+   ],
+   [
+    "side_of",
+    "line, p, sgn"
+   ],
+   [
+    "sub",
+    "v, t, n=None"
+   ],
+   [
+    "boundary",
+    "t"
+   ],
+   [
+    "skirt",
+    "v, n, t, depth, skip_sym=True, within=None"
+   ],
+   [
+    "merge",
+    "*ms"
+   ]
+  ],
+  "classes": [
+   "Region",
+   "Line",
+   "Func"
+  ],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 2,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 17,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 4,
+   "glass": 2
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/paths.py": {
+  "path": "paths.py",
+  "bytes": 6339,
+  "lines": 126,
+  "imports": [
+   "json, struct, sys",
+   "numpy as np",
+   "os",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "acc",
+    "i"
+   ],
+   [
+    "quat_m",
+    "q"
+   ],
+   [
+    "local",
+    "i"
+   ],
+   [
+    "world",
+    "i"
+   ],
+   [
+    "mt_hit",
+    "a, b, T"
+   ],
+   [
+    "blocked",
+    "pts"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.055
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/shapes.py": {
+  "path": "shapes.py",
+  "bytes": 6256,
+  "lines": 70,
+  "imports": [
+   "fast_simplification as fs",
+   "numpy as np",
+   "skimage.measure"
+  ],
+  "defs": [
+   [
+    "smax",
+    "a, b, k"
+   ],
+   [
+    "smin",
+    "a, b, k"
+   ],
+   [
+    "rbox",
+    "p, c, h, r"
+   ],
+   [
+    "capsule",
+    "p, a, b, r0, r1=None"
+   ],
+   [
+    "tilt",
+    "p, c, deg"
+   ],
+   [
+    "iso",
+    "f, lo, hi, h=.012, it=3, keep=1."
+   ],
+   [
+    "flat",
+    "quads"
+   ],
+   [
+    "box",
+    "c, h"
+   ],
+   [
+    "lathe",
+    "prof, n=96, smooth_deg=35"
+   ],
+   [
+    "orient",
+    "m"
+   ],
+   [
+    "join",
+    "*ms"
+   ],
+   [
+    "rail",
+    "P, N, w, t=.002, off=0., side=None, cap=True, bev=0."
+   ],
+   [
+    "tube",
+    "P, r, n=10"
+   ],
+   [
+    "slab",
+    "poly, o, u, v, n, h, inset=0."
+   ],
+   [
+    "move",
+    "m, d=(0, 0, 0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 1,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Regalia-L08-Archive/Regalia-Studio/surface.py": {
+  "path": "surface.py",
+  "bytes": 8629,
+  "lines": 162,
+  "imports": [
+   "curves",
+   "numpy as np",
+   "scipy.interpolate",
+   "scipy.ndimage",
+   "skimage.measure"
+  ],
+  "defs": [
+   [
+    "smooth",
+    "f, sig"
+   ],
+   [
+    "ss",
+    "a, b, x"
+   ],
+   [
+    "side_field",
+    ""
+   ],
+   [
+    "low_field",
+    ""
+   ],
+   [
+    "canopy_field",
+    ""
+   ],
+   [
+    "end_fields",
+    ""
+   ],
+   [
+    "crease_tail",
+    "z"
+   ],
+   [
+    "scale",
+    "a, u, v"
+   ],
+   [
+    "smax",
+    "a, b, k"
+   ],
+   [
+    "smin",
+    "a, b, k"
+   ],
+   [
+    "parts",
+    "x, y, z"
+   ],
+   [
+    "F",
+    "x, y, z"
+   ],
+   [
+    "grad",
+    "p, e=.0012"
+   ],
+   [
+    "normal",
+    "p"
+   ],
+   [
+    "project",
+    "p, it=4, lim=.03, keep_y0=True"
+   ],
+   [
+    "cast",
+    "o, d, t0, t1, n=240"
+   ],
+   [
+    "base_mesh",
+    "h=.018"
+   ]
+  ],
+  "classes": [
+   "Field"
+  ],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 1,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 1,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.0,
+   1.001,
+   1.003,
+   1.004,
+   1.005,
+   1.006,
+   1.008,
+   1.009,
+   1.012,
+   1.013,
+   1.014,
+   1.015,
+   1.018,
+   1.045,
+   1.423
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7836,
+  "lines": 93,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 34,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 2,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  saddle leather",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 45,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 4,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.057,
+   1.058,
+   1.061,
+   1.087
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/detail.py": {
+  "path": "detail.py",
+  "bytes": 7365,
+  "lines": 88,
+  "imports": [],
+  "defs": [
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 16,
+   "line": 29,
+   "tube": 0,
+   "surface": 0,
+   "patch": 2,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 5,
+   "side": 0,
+   "top": 0,
+   "trace": 2,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "07  /  Cuir and cockpit rails",
+   "08  /  Fins and transom"
+  ],
+  "object_names": 46,
+  "material_refs": {
+   "black": 9,
+   "gun": 7,
+   "carbon": 5,
+   "glass": 4,
+   "red": 3,
+   "paint": 2,
+   "steel": 2,
+   "ice": 2
+  },
+  "numbers": [
+   1.002,
+   1.023,
+   1.051,
+   1.094,
+   1.168,
+   1.404,
+   1.417,
+   1.569,
+   1.704,
+   1.714,
+   1.732,
+   1.752,
+   1.804,
+   1.819,
+   1.823,
+   1.834,
+   1.837,
+   1.884,
+   1.913,
+   1.967,
+   1.987,
+   2.003,
+   2.024,
+   2.041,
+   2.108,
+   2.111,
+   2.116,
+   2.122,
+   2.132,
+   2.142,
+   2.145,
+   2.155,
+   2.157
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5423,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/export.py": {
+  "path": "export.py",
+  "bytes": 929,
+  "lines": 11,
+  "imports": [
+   "bpy as b,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Sola-S06.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 671,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Sola-S06.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/pack.py": {
+  "path": "pack.py",
+  "bytes": 733,
+  "lines": 7,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild viewer.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Sola-S06-Studi"
+  ]
+ },
+ "Sola-S06-Archive/Sola/sections.py": {
+  "path": "sections.py",
+  "bytes": 1237,
+  "lines": 16,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.029
+  ],
+  "blend_inputs": [
+   "Sola-S06.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/sola.py": {
+  "path": "sola.py",
+  "bytes": 6128,
+  "lines": 77,
+  "imports": [],
+  "defs": [
+   [
+    "warp",
+    "x,y,z"
+   ],
+   [
+    "top",
+    "x,y"
+   ],
+   [
+    "roof",
+    "x,y,d=0"
+   ],
+   [
+    "T",
+    "x,y,d=0"
+   ],
+   [
+    "edge",
+    "x"
+   ],
+   [
+    "width",
+    "x,z"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "step",
+    "n"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 15,
+   "line": 4,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 3,
+   "side": 2,
+   "top": 7,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01  /  Barchetta shell"
+  ],
+  "object_names": 19,
+  "material_refs": {
+   "paint": 7,
+   "black": 4,
+   "carbon": 2,
+   "glass": 1,
+   "gun": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.181,
+   1.212,
+   1.247,
+   1.252,
+   1.315,
+   1.345,
+   1.519,
+   1.611,
+   1.665,
+   1.735,
+   1.765,
+   1.974,
+   2.022,
+   2.055,
+   2.089,
+   2.094,
+   2.145
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/studio.py": {
+  "path": "studio.py",
+  "bytes": 2016,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/tools.py": {
+  "path": "tools.py",
+  "bytes": 3523,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-Archive/Sola/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4373,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 5,
+  "material_refs": {
+   "rub": 4,
+   "steel": 4,
+   "gun": 3,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7836,
+  "lines": 93,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 34,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 2,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  saddle leather",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 45,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 4,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.057,
+   1.058,
+   1.061,
+   1.087
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/contact.py": {
+  "path": "contact.py",
+  "bytes": 1199,
+  "lines": 21,
+  "imports": [
+   "bpy as b,os",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.989
+  ],
+  "blend_inputs": [
+   "Sola-S06-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/detail.py": {
+  "path": "detail.py",
+  "bytes": 6979,
+  "lines": 83,
+  "imports": [],
+  "defs": [
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 15,
+   "line": 26,
+   "tube": 0,
+   "surface": 0,
+   "patch": 2,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 5,
+   "side": 0,
+   "top": 0,
+   "trace": 2,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "07  /  Cuir and cockpit rails",
+   "08  /  Fins and transom"
+  ],
+  "object_names": 42,
+  "material_refs": {
+   "black": 7,
+   "gun": 5,
+   "carbon": 5,
+   "glass": 4,
+   "red": 3,
+   "paint": 2,
+   "steel": 2,
+   "ice": 2
+  },
+  "numbers": [
+   1.002,
+   1.023,
+   1.051,
+   1.094,
+   1.168,
+   1.417,
+   1.569,
+   1.611,
+   1.612,
+   1.714,
+   1.732,
+   1.752,
+   1.804,
+   1.819,
+   1.837,
+   1.884,
+   1.913,
+   1.967,
+   1.987,
+   1.993,
+   2.003,
+   2.004,
+   2.024,
+   2.041,
+   2.108,
+   2.111,
+   2.116,
+   2.122,
+   2.132,
+   2.142,
+   2.145,
+   2.155,
+   2.157
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5524,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/export.py": {
+  "path": "export.py",
+  "bytes": 2827,
+  "lines": 36,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Sola-S06-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/hardware.py": {
+  "path": "hardware.py",
+  "bytes": 1177,
+  "lines": 14,
+  "imports": [],
+  "defs": [
+   [
+    "duct",
+    "n,pts,r,m=carbon,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 1,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 1,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "carbon": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 674,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Sola-S06-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/marina.py": {
+  "path": "marina.py",
+  "bytes": 11435,
+  "lines": 137,
+  "imports": [],
+  "defs": [
+   [
+    "node",
+    "n,p"
+   ],
+   [
+    "mount",
+    "o,r"
+   ],
+   [
+    "key",
+    "o,*attrs"
+   ],
+   [
+    "ease",
+    "a,z"
+   ],
+   [
+    "lip",
+    "y"
+   ],
+   [
+    "pane",
+    "y,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 4,
+   "line": 62,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 4,
+   "grille": 0,
+   "cut": 0,
+   "case": 14,
+   "child": 0,
+   "empty": 0,
+   "group": 6,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "20 / COFANO \u2022 twin nacelles",
+   "21 / BREZZA \u2022 retractable screen",
+   "22 / SEI \u2022 opposed six",
+   "23 / DINAMICA \u2022 suspension",
+   "24 / VOLANTE \u2022 driver controls",
+   "25 / TELAIO \u2022 cradle and steering"
+  ],
+  "object_names": 64,
+  "material_refs": {
+   "gun": 33,
+   "steel": 19,
+   "black": 2,
+   "glass": 1
+  },
+  "numbers": [
+   1.022,
+   1.026,
+   1.027,
+   1.028,
+   1.034,
+   1.042,
+   1.052,
+   1.073,
+   1.081,
+   1.091,
+   1.106,
+   1.131,
+   1.154,
+   1.157,
+   1.172,
+   1.182,
+   1.194,
+   1.246,
+   1.249,
+   1.267,
+   1.294,
+   1.297,
+   1.298,
+   1.315,
+   1.316,
+   1.317,
+   1.426,
+   1.428,
+   1.432,
+   1.524,
+   1.552,
+   1.583,
+   1.614,
+   1.633,
+   1.644,
+   1.682,
+   1.702,
+   1.704,
+   1.732,
+   1.798,
+   1.804,
+   1.807,
+   1.823,
+   1.825,
+   1.838,
+   1.846,
+   1.851,
+   1.898,
+   1.903,
+   1.921,
+   1.934,
+   1.956,
+   1.958,
+   1.961,
+   1.989,
+   1.998,
+   2.014,
+   2.016,
+   2.018
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/pack.py": {
+  "path": "pack.py",
+  "bytes": 993,
+  "lines": 10,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Sola-S06"
+  ]
+ },
+ "Sola-S06-II-Archive/Sola/paths.py": {
+  "path": "paths.py",
+  "bytes": 1501,
+  "lines": 36,
+  "imports": [
+   "bpy as b,os",
+   "json",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.075,
+   1.104,
+   1.141,
+   1.205,
+   1.211,
+   1.351,
+   1.362,
+   1.491,
+   1.675,
+   1.726,
+   1.773,
+   1.779,
+   2.032,
+   2.313,
+   2.389,
+   2.414
+  ],
+  "blend_inputs": [
+   "Sola-S06-II.blend"
+  ],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/sola.py": {
+  "path": "sola.py",
+  "bytes": 7937,
+  "lines": 101,
+  "imports": [],
+  "defs": [
+   [
+    "warp",
+    "x,y,z"
+   ],
+   [
+    "top",
+    "x,y"
+   ],
+   [
+    "roof",
+    "x,y,d=0"
+   ],
+   [
+    "T",
+    "x,y,d=0"
+   ],
+   [
+    "edge",
+    "x"
+   ],
+   [
+    "width",
+    "x,z"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "step",
+    "n"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 17,
+   "line": 7,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 3,
+   "side": 2,
+   "top": 7,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01  /  Barchetta shell"
+  ],
+  "object_names": 25,
+  "material_refs": {
+   "paint": 8,
+   "gun": 3,
+   "carbon": 3,
+   "black": 3,
+   "glass": 1,
+   "rub": 1
+  },
+  "numbers": [
+   1.181,
+   1.212,
+   1.247,
+   1.252,
+   1.315,
+   1.344,
+   1.345,
+   1.519,
+   1.609,
+   1.611,
+   1.665,
+   1.668,
+   1.687,
+   1.735,
+   1.765,
+   1.787,
+   1.974,
+   1.993,
+   2.004,
+   2.022,
+   2.055,
+   2.089,
+   2.094,
+   2.145
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/studio.py": {
+  "path": "studio.py",
+  "bytes": 2019,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/tools.py": {
+  "path": "tools.py",
+  "bytes": 3523,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Sola-S06-II-Archive/Sola/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 4373,
+  "lines": 55,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 3,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 6,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 5,
+  "material_refs": {
+   "rub": 4,
+   "steel": 4,
+   "gun": 3,
+   "rotor": 2,
+   "carbon": 2,
+   "black": 1
+  },
+  "numbers": [
+   1.035
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7744,
+  "lines": 93,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 34,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 2,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  nomex",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 45,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 4,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.057,
+   1.058,
+   1.061,
+   1.087
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5442,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.053
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/export.py": {
+  "path": "export.py",
+  "bytes": 2677,
+  "lines": 30,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/finish.py": {
+  "path": "finish.py",
+  "bytes": 10610,
+  "lines": 142,
+  "imports": [],
+  "defs": [
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ],
+   [
+    "nav",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 15,
+   "line": 51,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 3,
+   "shift": 0,
+   "side": 0,
+   "top": 2,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "07 / Navigator \u2022 safety cell",
+   "08  /  Skid plates \u2022 lighting",
+   "09  /  Rally kit"
+  ],
+  "object_names": 62,
+  "material_refs": {
+   "gun": 16,
+   "black": 12,
+   "steel": 7,
+   "glass": 4,
+   "carbon": 2,
+   "ice": 2,
+   "paint": 1,
+   "rub": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.013,
+   1.021,
+   1.023,
+   1.033,
+   1.034,
+   1.041,
+   1.042,
+   1.045,
+   1.062,
+   1.063,
+   1.071,
+   1.082,
+   1.084,
+   1.086,
+   1.091,
+   1.093,
+   1.094,
+   1.097,
+   1.098,
+   1.099,
+   1.104,
+   1.116,
+   1.124,
+   1.126,
+   1.127,
+   1.141,
+   1.146,
+   1.147,
+   1.151,
+   1.153,
+   1.154,
+   1.167,
+   1.179,
+   1.199,
+   1.223,
+   1.224,
+   1.236,
+   1.239,
+   1.242,
+   1.246,
+   1.263,
+   1.264,
+   1.271,
+   1.277,
+   1.286,
+   1.318,
+   1.324,
+   1.326,
+   1.356,
+   1.407,
+   1.409,
+   1.462,
+   1.463,
+   1.492,
+   1.569,
+   1.608,
+   1.638,
+   1.659,
+   1.663,
+   1.671,
+   1.692,
+   1.706,
+   1.707,
+   1.723,
+   1.739,
+   1.746,
+   1.758,
+   1.768,
+   1.782,
+   1.805,
+   1.812,
+   1.838,
+   1.846,
+   1.952,
+   1.963,
+   1.975,
+   1.986,
+   2.026,
+   2.033,
+   2.037,
+   2.061,
+   2.072,
+   2.101,
+   2.102,
+   2.105,
+   2.112,
+   2.114,
+   2.128,
+   2.157,
+   2.187,
+   2.194,
+   2.204,
+   2.209,
+   2.212,
+   2.236,
+   2.247,
+   2.261,
+   2.263,
+   2.266,
+   2.268,
+   2.282,
+   2.287,
+   2.289,
+   2.303,
+   2.316,
+   3.028
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 673,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/pack.py": {
+  "path": "pack.py",
+  "bytes": 737,
+  "lines": 7,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild viewer.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Strata-X03-Stu"
+  ]
+ },
+ "Strata-X03-Archive/Strata/paint.py": {
+  "path": "paint.py",
+  "bytes": 3498,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "cairosvg,io",
+   "fontTools.pens.svgPathPen",
+   "fontTools.ttLib"
+  ],
+  "defs": [
+   [
+    "rect",
+    "x,y,w,h,c,r=0"
+   ],
+   [
+    "path",
+    "d,c"
+   ],
+   [
+    "start",
+    "t"
+   ],
+   [
+    "end",
+    ""
+   ],
+   [
+    "text",
+    "x,y,w,h,t,c,k=-10,track=15"
+   ],
+   [
+    "logo",
+    "x,y,k,c"
+   ],
+   [
+    "plate",
+    "x,y,k"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [
+   "Raid.svg"
+  ],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/rig.py": {
+  "path": "rig.py",
+  "bytes": 1968,
+  "lines": 33,
+  "imports": [],
+  "defs": [
+   [
+    "empty",
+    "n"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 9,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 3,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "18   /   Variable height mechanism"
+  ],
+  "object_names": 9,
+  "material_refs": {
+   "gun": 4,
+   "steel": 3
+  },
+  "numbers": [
+   1.011
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/sections.py": {
+  "path": "sections.py",
+  "bytes": 1337,
+  "lines": 19,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/strata.py": {
+  "path": "strata.py",
+  "bytes": 5687,
+  "lines": 73,
+  "imports": [],
+  "defs": [
+   [
+    "warp",
+    "x,y,z"
+   ],
+   [
+    "top",
+    "x,u,d=0"
+   ],
+   [
+    "T",
+    "x,u,d=0"
+   ],
+   [
+    "edge",
+    "x"
+   ],
+   [
+    "width",
+    "x,z"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "step",
+    "n"
+   ],
+   [
+    "belt",
+    "x,u,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 11,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 5,
+   "arch": 0,
+   "cap": 3,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 6,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01   Sand runner \u2022 body"
+  ],
+  "object_names": 12,
+  "material_refs": {
+   "paint": 9,
+   "glass": 2,
+   "black": 2,
+   "carbon": 2,
+   "rub": 1
+  },
+  "numbers": [
+   1.012,
+   1.015,
+   1.049,
+   1.056,
+   1.063,
+   1.071,
+   1.074,
+   1.083,
+   1.092,
+   1.094,
+   1.097,
+   1.105,
+   1.106,
+   1.116,
+   1.119,
+   1.123,
+   1.135,
+   1.157,
+   1.169,
+   1.194,
+   1.198,
+   1.207,
+   1.247,
+   1.248,
+   1.264,
+   1.296,
+   1.318,
+   1.393,
+   1.417,
+   1.419,
+   1.423,
+   1.437,
+   1.499,
+   1.656,
+   1.678,
+   1.693,
+   1.711,
+   1.739,
+   1.747,
+   1.751,
+   1.762,
+   1.794,
+   1.891,
+   1.942,
+   1.987,
+   2.063,
+   2.066,
+   2.127,
+   2.132,
+   2.138,
+   2.139,
+   2.226
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/studio.py": {
+  "path": "studio.py",
+  "bytes": 2017,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/tools.py": {
+  "path": "tools.py",
+  "bytes": 3519,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-Archive/Strata/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 5562,
+  "lines": 72,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 3,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 8,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "15  /  Carried spare"
+  ],
+  "object_names": 7,
+  "material_refs": {
+   "rub": 6,
+   "gun": 4,
+   "steel": 4,
+   "rotor": 2,
+   "black": 2,
+   "carbon": 2
+  },
+  "numbers": [
+   1.035,
+   1.199,
+   1.739
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/cabin.py": {
+  "path": "cabin.py",
+  "bytes": 7744,
+  "lines": 93,
+  "imports": [],
+  "defs": [
+   [
+    "dash",
+    "y,x,z"
+   ],
+   [
+    "gauge",
+    "x,y,z,r,i"
+   ],
+   [
+    "wh",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 34,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 2,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "05   SELLA  /  nomex",
+   "06   COCKPIT  /  analog instruments"
+  ],
+  "object_names": 45,
+  "material_refs": {
+   "black": 7,
+   "steel": 5,
+   "gun": 4,
+   "glass": 2,
+   "paint": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.057,
+   1.058,
+   1.061,
+   1.087
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/clear.py": {
+  "path": "clear.py",
+  "bytes": 1003,
+  "lines": 15,
+  "imports": [
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5451,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [
+   1.053
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/export.py": {
+  "path": "export.py",
+  "bytes": 3104,
+  "lines": 34,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "glass": 1
+  },
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/finish.py": {
+  "path": "finish.py",
+  "bytes": 10215,
+  "lines": 136,
+  "imports": [],
+  "defs": [
+   [
+    "ball",
+    "n,p,r,m,sl=0"
+   ],
+   [
+    "nav",
+    "y,z,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 14,
+   "line": 49,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 3,
+   "shift": 0,
+   "side": 0,
+   "top": 2,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "07 / Navigator \u2022 safety cell",
+   "08  /  Skid plates \u2022 lighting",
+   "09  /  Rally kit"
+  ],
+  "object_names": 59,
+  "material_refs": {
+   "gun": 15,
+   "black": 11,
+   "steel": 7,
+   "glass": 4,
+   "carbon": 2,
+   "ice": 2,
+   "paint": 1,
+   "rub": 1,
+   "red": 1
+  },
+  "numbers": [
+   1.013,
+   1.021,
+   1.033,
+   1.034,
+   1.041,
+   1.042,
+   1.045,
+   1.062,
+   1.063,
+   1.071,
+   1.082,
+   1.084,
+   1.086,
+   1.091,
+   1.093,
+   1.094,
+   1.097,
+   1.099,
+   1.104,
+   1.116,
+   1.124,
+   1.126,
+   1.127,
+   1.141,
+   1.146,
+   1.147,
+   1.151,
+   1.153,
+   1.154,
+   1.167,
+   1.179,
+   1.199,
+   1.223,
+   1.224,
+   1.236,
+   1.239,
+   1.242,
+   1.246,
+   1.263,
+   1.264,
+   1.271,
+   1.286,
+   1.318,
+   1.324,
+   1.326,
+   1.356,
+   1.407,
+   1.409,
+   1.462,
+   1.463,
+   1.492,
+   1.569,
+   1.608,
+   1.638,
+   1.659,
+   1.663,
+   1.671,
+   1.706,
+   1.707,
+   1.723,
+   1.739,
+   1.768,
+   1.782,
+   1.805,
+   1.812,
+   1.952,
+   1.963,
+   1.975,
+   1.986,
+   2.026,
+   2.033,
+   2.037,
+   2.061,
+   2.072,
+   2.101,
+   2.102,
+   2.105,
+   2.112,
+   2.114,
+   2.128,
+   2.157,
+   2.187,
+   2.194,
+   2.204,
+   2.209,
+   2.212,
+   2.236,
+   2.247,
+   2.261,
+   2.263,
+   2.266,
+   2.268,
+   2.282,
+   2.287,
+   2.289,
+   2.303,
+   2.316,
+   3.028
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 676,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/mechanical.py": {
+  "path": "mechanical.py",
+  "bytes": 10005,
+  "lines": 110,
+  "imports": [
+   "json",
+   "mathutils"
+  ],
+  "defs": [
+   [
+    "path",
+    "k,pts"
+   ],
+   [
+    "duct",
+    "n,pts,r,m=carbon,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 5,
+   "line": 33,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 8,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 6,
+   "grille": 0,
+   "cut": 0,
+   "case": 13,
+   "child": 0,
+   "empty": 0,
+   "group": 5,
+   "shift": 1,
+   "side": 0,
+   "top": 6,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "20 / Air \u2022 overhead cassette",
+   "21 / Air \u2022 induction",
+   "22 / Cooling \u2022 twin extractors",
+   "23 / Powertrain \u2022 dry sump V6",
+   "24 / Air \u2022 grit separator"
+  ],
+  "object_names": 36,
+  "material_refs": {
+   "gun": 16,
+   "carbon": 9,
+   "steel": 7,
+   "rub": 2,
+   "rotor": 1
+  },
+  "numbers": [
+   1.002,
+   1.006,
+   1.011,
+   1.012,
+   1.014,
+   1.015,
+   1.022,
+   1.025,
+   1.041,
+   1.051,
+   1.061,
+   1.065,
+   1.098,
+   1.108,
+   1.109,
+   1.113,
+   1.121,
+   1.123,
+   1.127,
+   1.138,
+   1.139,
+   1.151,
+   1.157,
+   1.185,
+   1.189,
+   1.194,
+   1.206,
+   1.217,
+   1.222,
+   1.224,
+   1.231,
+   1.237,
+   1.247,
+   1.261,
+   1.268,
+   1.286,
+   1.298,
+   1.304,
+   1.313,
+   1.315,
+   1.316,
+   1.319,
+   1.321,
+   1.323,
+   1.354,
+   1.356,
+   1.357,
+   1.398,
+   1.419,
+   1.443,
+   1.464,
+   1.474,
+   1.477,
+   1.494,
+   1.496,
+   1.497,
+   1.516,
+   1.524,
+   1.526,
+   1.529,
+   1.534,
+   1.559,
+   1.566,
+   1.579,
+   1.597,
+   1.603,
+   1.622,
+   1.625,
+   1.627,
+   1.664,
+   1.665,
+   1.667,
+   1.682,
+   1.696,
+   1.706,
+   1.717,
+   1.727,
+   1.736,
+   1.742,
+   1.752,
+   1.754,
+   1.757,
+   1.759,
+   1.764,
+   1.773,
+   1.783,
+   1.791,
+   1.799,
+   1.806,
+   1.808,
+   1.821,
+   1.824,
+   1.834,
+   1.836,
+   1.837,
+   1.839,
+   1.842,
+   1.853,
+   1.854,
+   1.862,
+   1.864,
+   1.866,
+   1.869,
+   1.871,
+   1.885,
+   1.898,
+   1.913,
+   1.917,
+   1.922,
+   1.926,
+   1.953,
+   1.963,
+   1.966,
+   1.975,
+   1.979,
+   1.982,
+   1.983,
+   1.984,
+   1.991,
+   2.016,
+   2.017,
+   2.133,
+   2.186,
+   2.215
+  ],
+  "blend_inputs": [],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/pack.py": {
+  "path": "pack.py",
+  "bytes": 895,
+  "lines": 9,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Strata-X"
+  ]
+ },
+ "Strata-X03-II-Archive/Strata/paint.py": {
+  "path": "paint.py",
+  "bytes": 3498,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "cairosvg,io",
+   "fontTools.pens.svgPathPen",
+   "fontTools.ttLib"
+  ],
+  "defs": [
+   [
+    "rect",
+    "x,y,w,h,c,r=0"
+   ],
+   [
+    "path",
+    "d,c"
+   ],
+   [
+    "start",
+    "t"
+   ],
+   [
+    "end",
+    ""
+   ],
+   [
+    "text",
+    "x,y,w,h,t,c,k=-10,track=15"
+   ],
+   [
+    "logo",
+    "x,y,k,c"
+   ],
+   [
+    "plate",
+    "x,y,k"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [
+   "Raid.svg"
+  ],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/panels.py": {
+  "path": "panels.py",
+  "bytes": 1707,
+  "lines": 23,
+  "imports": [],
+  "defs": [
+   [
+    "panel",
+    "n,material,fn,us,vs,holes,th=.008"
+   ],
+   [
+    "cowl",
+    "u,t"
+   ],
+   [
+    "ceiling",
+    "x,t"
+   ],
+   [
+    "screen",
+    "u,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 1,
+   "side": 0,
+   "top": 3,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 3,
+  "material_refs": {
+   "paint": 3
+  },
+  "numbers": [
+   1.011,
+   1.023,
+   1.778,
+   1.932
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/rig.py": {
+  "path": "rig.py",
+  "bytes": 2130,
+  "lines": 36,
+  "imports": [],
+  "defs": [
+   [
+    "empty",
+    "n"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 9,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 3,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "18   /   Variable height mechanism"
+  ],
+  "object_names": 9,
+  "material_refs": {
+   "gun": 4,
+   "steel": 3
+  },
+  "numbers": [
+   1.011
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/sections.py": {
+  "path": "sections.py",
+  "bytes": 1349,
+  "lines": 19,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/strata.py": {
+  "path": "strata.py",
+  "bytes": 5809,
+  "lines": 75,
+  "imports": [],
+  "defs": [
+   [
+    "warp",
+    "x,y,z"
+   ],
+   [
+    "top",
+    "x,u,d=0"
+   ],
+   [
+    "T",
+    "x,u,d=0"
+   ],
+   [
+    "edge",
+    "x"
+   ],
+   [
+    "width",
+    "x,z"
+   ],
+   [
+    "S",
+    "x,z,d=0"
+   ],
+   [
+    "step",
+    "n"
+   ],
+   [
+    "belt",
+    "x,u,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 11,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 5,
+   "arch": 0,
+   "cap": 3,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 6,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "01   Sand runner \u2022 body"
+  ],
+  "object_names": 12,
+  "material_refs": {
+   "paint": 9,
+   "glass": 2,
+   "black": 2,
+   "carbon": 2,
+   "rub": 1
+  },
+  "numbers": [
+   1.012,
+   1.015,
+   1.049,
+   1.056,
+   1.063,
+   1.071,
+   1.074,
+   1.083,
+   1.092,
+   1.094,
+   1.097,
+   1.105,
+   1.106,
+   1.116,
+   1.119,
+   1.123,
+   1.135,
+   1.157,
+   1.169,
+   1.194,
+   1.198,
+   1.207,
+   1.247,
+   1.248,
+   1.264,
+   1.296,
+   1.318,
+   1.393,
+   1.417,
+   1.419,
+   1.423,
+   1.437,
+   1.499,
+   1.656,
+   1.678,
+   1.693,
+   1.711,
+   1.739,
+   1.747,
+   1.751,
+   1.762,
+   1.794,
+   1.891,
+   1.942,
+   1.987,
+   2.063,
+   2.066,
+   2.127,
+   2.132,
+   2.138,
+   2.139,
+   2.226
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/studio.py": {
+  "path": "studio.py",
+  "bytes": 2020,
+  "lines": 20,
+  "imports": [],
+  "defs": [
+   [
+    "aim",
+    "o,v"
+   ],
+   [
+    "view",
+    "v"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "90   STUDIO  /  excluded from GLB"
+  ],
+  "object_names": 1,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/test.py": {
+  "path": "test.py",
+  "bytes": 716,
+  "lines": 17,
+  "imports": [
+   "bpy as b,os,json",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Strata-X03-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/tools.py": {
+  "path": "tools.py",
+  "bytes": 3519,
+  "lines": 50,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 2,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 1,
+   "ring": 0,
+   "profile": 3,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "black": 3,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "carbon": 1,
+   "glass": 1,
+   "steel": 1,
+   "gun": 1,
+   "ice": 1,
+   "red": 1
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Strata-X03-II-Archive/Strata/wheels.py": {
+  "path": "wheels.py",
+  "bytes": 5562,
+  "lines": 72,
+  "imports": [],
+  "defs": [
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 3,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 8,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 2,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "15  /  Carried spare"
+  ],
+  "object_names": 7,
+  "material_refs": {
+   "rub": 6,
+   "gun": 4,
+   "steel": 4,
+   "rotor": 2,
+   "black": 2,
+   "carbon": 2
+  },
+  "numbers": [
+   1.035,
+   1.199,
+   1.739
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/make_blueprint.py": {
+  "path": "make_blueprint.py",
+  "bytes": 17605,
+  "lines": 271,
+  "imports": [
+   "base64, json, math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "b64",
+    "p"
+   ],
+   [
+    "dim_h",
+    "x1, x2, y, y_ext_top, label, col=ORG, size=24, bg=BG"
+   ],
+   [
+    "dim_v",
+    "x, y1, y2, x_ext_left, label, col=ORG, size=24, bg=BG"
+   ],
+   [
+    "tag",
+    "x, y, num, label"
+   ],
+   [
+    "chrome",
+    "cfg, sheet_title, sheet_no"
+   ],
+   [
+    "build",
+    "cfg"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "chrome": 3
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/make_blueprint_pdfs.py": {
+  "path": "make_blueprint_pdfs.py",
+  "bytes": 4371,
+  "lines": 111,
+  "imports": [
+   "pathlib",
+   "struct, zlib"
+  ],
+  "defs": [
+   [
+    "png_rgb",
+    "path"
+   ],
+   [
+    "build_pdf",
+    "png_paths, out_path"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/make_layout.py": {
+  "path": "make_layout.py",
+  "bytes": 13336,
+  "lines": 180,
+  "imports": [
+   "json, re, sys",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "corners_tw",
+    ""
+   ],
+   [
+    "corners_ta",
+    ""
+   ],
+   [
+    "rep",
+    "s, a, b, n=1, must=True"
+   ],
+   [
+    "build",
+    "key, out"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "paint": 1
+  },
+  "numbers": [
+   1.395,
+   1.397
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/make_paths.py": {
+  "path": "make_paths.py",
+  "bytes": 3101,
+  "lines": 55,
+  "imports": [
+   "json",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "T_tw",
+    "p"
+   ],
+   [
+    "T_ta",
+    "p"
+   ],
+   [
+    "tw_routes",
+    ""
+   ],
+   [
+    "ta_routes",
+    ""
+   ],
+   [
+    "emit",
+    "routes, tf, out"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/pack.py": {
+  "path": "pack.py",
+  "bytes": 981,
+  "lines": 14,
+  "imports": [
+   "gzip,base64,subprocess,sys",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "[str(ESBUILD),'bundle-entry.js','--bundle','--minify','--outfile=/tmp/av.js'],cwd=VD,check=True)"
+  ]
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/make_blueprint.py": {
+  "path": "make_blueprint.py",
+  "bytes": 17605,
+  "lines": 271,
+  "imports": [
+   "base64, json, math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "b64",
+    "p"
+   ],
+   [
+    "dim_h",
+    "x1, x2, y, y_ext_top, label, col=ORG, size=24, bg=BG"
+   ],
+   [
+    "dim_v",
+    "x, y1, y2, x_ext_left, label, col=ORG, size=24, bg=BG"
+   ],
+   [
+    "tag",
+    "x, y, num, label"
+   ],
+   [
+    "chrome",
+    "cfg, sheet_title, sheet_no"
+   ],
+   [
+    "build",
+    "cfg"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "chrome": 3
+  },
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/make_blueprint_pdfs.py": {
+  "path": "make_blueprint_pdfs.py",
+  "bytes": 4371,
+  "lines": 111,
+  "imports": [
+   "pathlib",
+   "struct, zlib"
+  ],
+  "defs": [
+   [
+    "png_rgb",
+    "path"
+   ],
+   [
+    "build_pdf",
+    "png_paths, out_path"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/make_layout.py": {
+  "path": "make_layout.py",
+  "bytes": 13336,
+  "lines": 180,
+  "imports": [
+   "json, re, sys",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "corners_tw",
+    ""
+   ],
+   [
+    "corners_ta",
+    ""
+   ],
+   [
+    "rep",
+    "s, a, b, n=1, must=True"
+   ],
+   [
+    "build",
+    "key, out"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {
+   "paint": 1
+  },
+  "numbers": [
+   1.395,
+   1.397
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/make_paths.py": {
+  "path": "make_paths.py",
+  "bytes": 3101,
+  "lines": 55,
+  "imports": [
+   "json",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "T_tw",
+    "p"
+   ],
+   [
+    "T_ta",
+    "p"
+   ],
+   [
+    "tw_routes",
+    ""
+   ],
+   [
+    "ta_routes",
+    ""
+   ],
+   [
+    "emit",
+    "routes, tf, out"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/pack.py": {
+  "path": "pack.py",
+  "bytes": 983,
+  "lines": 14,
+  "imports": [
+   "gzip,base64,subprocess,sys",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "[str(ESBUILD),'bundle-entry.js','--bundle','--minify','--outfile=/tmp/av.js'],cwd=VD,check=True)"
+  ]
+ },
+ "Vane-02-II-Archive/Vane/cell.py": {
+  "path": "cell.py",
+  "bytes": 5613,
+  "lines": 77,
+  "imports": [],
+  "defs": [
+   [
+    "seat",
+    "u,v,d=0"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 2,
+   "line": 15,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 4,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 17,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "24 / CELL \u2022 driver and cage"
+  ],
+  "object_names": 17,
+  "material_refs": {
+   "gun": 12,
+   "black": 11,
+   "red": 10,
+   "steel": 8,
+   "led": 3
+  },
+  "numbers": [
+   1.043,
+   1.062,
+   1.084,
+   1.106,
+   1.108,
+   1.116,
+   1.118,
+   1.123,
+   1.219,
+   1.596,
+   1.856
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/contact.py": {
+  "path": "contact.py",
+  "bytes": 1248,
+  "lines": 25,
+  "imports": [
+   "bpy as b,os",
+   "mathutils",
+   "mathutils.bvhtree"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Vane-02-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/couplings.py": {
+  "path": "couplings.py",
+  "bytes": 1007,
+  "lines": 16,
+  "imports": [
+   "json"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 1,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 1,
+  "material_refs": {
+   "black": 1
+  },
+  "numbers": [
+   1.959,
+   2.017
+  ],
+  "blend_inputs": [],
+  "writes": [
+   "ports.json"
+  ],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5539,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/export.py": {
+  "path": "export.py",
+  "bytes": 2093,
+  "lines": 28,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "motion",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Vane-02-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/hardware.py": {
+  "path": "hardware.py",
+  "bytes": 1175,
+  "lines": 14,
+  "imports": [],
+  "defs": [
+   [
+    "duct",
+    "n,pts,r,m=None,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 1,
+   "grid": 1,
+   "line": 1,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 1,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 1,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/motion.py": {
+  "path": "motion.py",
+  "bytes": 539,
+  "lines": 11,
+  "imports": [
+   "math"
+  ],
+  "defs": [
+   [
+    "pose",
+    "frame"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.295
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/pack.py": {
+  "path": "pack.py",
+  "bytes": 991,
+  "lines": 10,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Vane-02-"
+  ]
+ },
+ "Vane-02-II-Archive/Vane/paths.py": {
+  "path": "paths.py",
+  "bytes": 1333,
+  "lines": 24,
+  "imports": [
+   "bpy as b,numpy as np,os",
+   "json",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Vane-02-II.blend"
+  ],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/pit.py": {
+  "path": "pit.py",
+  "bytes": 6469,
+  "lines": 84,
+  "imports": [],
+  "defs": [
+   [
+    "node",
+    "n,p=(0,0,0"
+   ],
+   [
+    "lathe",
+    "n,center,prof,m,axis=2,res=32,s=1"
+   ],
+   [
+    "cyl",
+    "n,a,d,r,m"
+   ],
+   [
+    "bolt",
+    "n,p,v,r,m"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 1,
+   "line": 11,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 3,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 1,
+   "grille": 0,
+   "cut": 0,
+   "case": 2,
+   "child": 0,
+   "empty": 0,
+   "group": 3,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "20 / PIT \u2022 master rig",
+   "21 / SERVICE \u2022 four central locks",
+   "22 / FRAME \u2022 air jacks and chassis"
+  ],
+  "object_names": 10,
+  "material_refs": {
+   "gun": 13,
+   "steel": 11,
+   "red": 6,
+   "black": 3,
+   "titanium": 1,
+   "led": 1,
+   "rotor": 1
+  },
+  "numbers": [
+   1.145,
+   1.356,
+   1.526,
+   1.696,
+   1.928
+  ],
+  "blend_inputs": [
+   "Vane-02-KAIRO.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/power.py": {
+  "path": "power.py",
+  "bytes": 2862,
+  "lines": 38,
+  "imports": [],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 3,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 4,
+   "grille": 0,
+   "cut": 0,
+   "case": 13,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [
+   "23 / K4 \u2022 transverse turbo four"
+  ],
+  "object_names": 3,
+  "material_refs": {
+   "steel": 11,
+   "gun": 9,
+   "black": 8,
+   "red": 3
+  },
+  "numbers": [
+   1.019,
+   1.121,
+   1.155,
+   1.196,
+   1.197,
+   1.232,
+   1.233,
+   1.236,
+   1.251,
+   1.252,
+   1.253,
+   1.286,
+   1.294,
+   1.346,
+   1.367,
+   1.393,
+   1.397,
+   1.399,
+   1.406,
+   1.411,
+   1.504,
+   1.525,
+   1.534,
+   1.552,
+   1.604,
+   1.612,
+   1.627,
+   1.634,
+   1.687,
+   1.706,
+   1.853,
+   1.904,
+   1.911,
+   1.917
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/sequence.py": {
+  "path": "sequence.py",
+  "bytes": 569,
+  "lines": 10,
+  "imports": [],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vane-02-II-Archive/Vane/tools.py": {
+  "path": "tools.py",
+  "bytes": 2487,
+  "lines": 43,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=None,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=None,r=.0028,cycle=False"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 1,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 1,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 1,
+   "shift": 1,
+   "side": 0,
+   "top": 0,
+   "trace": 1,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/air.py": {
+  "path": "air.py",
+  "bytes": 7287,
+  "lines": 107,
+  "imports": [],
+  "defs": [
+   [
+    "perforated",
+    "name,arr,holes,flip"
+   ],
+   [
+    "sample",
+    "M,u,v"
+   ],
+   [
+    "loopxy",
+    "fun"
+   ],
+   [
+    "border",
+    "key"
+   ],
+   [
+    "section",
+    "x,y1,y2,z1,z2"
+   ],
+   [
+    "duct",
+    "tag,loops,flip,th=.003"
+   ],
+   [
+    "lip",
+    "key,r,m=carbon"
+   ],
+   [
+    "grille",
+    "tag,M,offset,cols,rows"
+   ],
+   [
+    "ramp",
+    "x,u,s"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 2,
+   "grid": 13,
+   "line": 2,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 5,
+   "grille": 2,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 4,
+   "shift": 0,
+   "side": 0,
+   "top": 5,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 1
+  },
+  "collections": [
+   "08   AIR / Venturi floor"
+  ],
+  "object_names": 16,
+  "material_refs": {
+   "carbon": 9,
+   "gun": 6,
+   "paint": 1,
+   "rotor": 1
+  },
+  "numbers": [
+   1.035,
+   1.041,
+   1.044,
+   1.618,
+   2.042,
+   2.066,
+   2.074,
+   2.085,
+   2.109,
+   2.166,
+   2.211,
+   2.233,
+   2.246
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/clear.py": {
+  "path": "clear.py",
+  "bytes": 971,
+  "lines": 15,
+  "imports": [
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/drawings.py": {
+  "path": "drawings.py",
+  "bytes": 5410,
+  "lines": 44,
+  "imports": [
+   "PIL",
+   "numpy as np,ctypes as ct,cv2,os",
+   "pymupdf as pdf"
+  ],
+  "defs": [
+   [
+    "text",
+    "x,y,t,k=21,c=W,b=False,align='ls'"
+   ],
+   [
+    "ln",
+    "x,y,X,Y,c=M,w=1"
+   ],
+   [
+    "sheet",
+    "i,title"
+   ],
+   [
+    "project",
+    "x,y,view,layer='full'"
+   ],
+   [
+    "dim",
+    "x,X,y,Y,t"
+   ],
+   [
+    "tag",
+    "x,y,n,t"
+   ],
+   [
+    "save",
+    "i"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 3,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/export.py": {
+  "path": "export.py",
+  "bytes": 2109,
+  "lines": 28,
+  "imports": [
+   "bpy as b,os",
+   "json,struct,math",
+   "pathlib"
+  ],
+  "defs": [
+   [
+    "track",
+    "v,t"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Vesper-K04-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/inspectmodel.py": {
+  "path": "inspectmodel.py",
+  "bytes": 676,
+  "lines": 10,
+  "imports": [
+   "bpy as b,numpy as np,os"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Vesper-K04-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/k04.py": {
+  "path": "k04.py",
+  "bytes": 17433,
+  "lines": 244,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "arch",
+    "x"
+   ],
+   [
+    "X",
+    "x,u"
+   ],
+   [
+    "cap",
+    "x,u"
+   ],
+   [
+    "top",
+    "x,u,s=1"
+   ],
+   [
+    "side",
+    "x,z,s=1"
+   ],
+   [
+    "body",
+    ""
+   ],
+   [
+    "face",
+    "d,u,z"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ],
+   [
+    "main",
+    ""
+   ],
+   [
+    "fascia",
+    ""
+   ],
+   [
+    "wheels",
+    ""
+   ],
+   [
+    "grain",
+    "m,name,c,scale"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 5,
+   "grid": 15,
+   "line": 8,
+   "tube": 0,
+   "surface": 0,
+   "patch": 5,
+   "ring": 6,
+   "profile": 8,
+   "arch": 3,
+   "cap": 2,
+   "duct": 0,
+   "grille": 0,
+   "cut": 4,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 6,
+   "shift": 10,
+   "side": 9,
+   "top": 12,
+   "trace": 14,
+   "wp": 0,
+   "C(": 0,
+   "X(": 6
+  },
+  "collections": [
+   "01   SURFACES  /  main shell",
+   "02   GLASS  /  panorama",
+   "03   AERO  /  sill blades & arches",
+   "04   OPTICS  /  lamps & intakes"
+  ],
+  "object_names": 25,
+  "material_refs": {
+   "black": 9,
+   "gun": 9,
+   "steel": 8,
+   "carbon": 7,
+   "glass": 7,
+   "rub": 6,
+   "paint": 5,
+   "rotor": 4,
+   "ice": 3,
+   "red": 2,
+   "titanium": 1
+  },
+  "numbers": [
+   1.014,
+   1.01515,
+   1.035,
+   1.037,
+   1.051,
+   1.059,
+   1.062,
+   1.073,
+   1.113,
+   1.432,
+   1.448,
+   1.545,
+   1.847,
+   1.855,
+   2.018,
+   2.048,
+   2.115,
+   2.168,
+   2.174,
+   2.187,
+   2.204,
+   2.214,
+   2.219,
+   2.302,
+   2.305,
+   2.313,
+   2.317,
+   2.335,
+   2.344,
+   2.349,
+   2.363,
+   2.364,
+   2.377,
+   2.391,
+   2.395,
+   2.397
+  ],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/model.py": {
+  "path": "model.py",
+  "bytes": 16736,
+  "lines": 220,
+  "imports": [
+   "bpy as b,os,sys,math,bmesh",
+   "json",
+   "math",
+   "mathutils",
+   "numpy as np",
+   "scipy.interpolate"
+  ],
+  "defs": [
+   [
+    "group",
+    "n"
+   ],
+   [
+    "mat",
+    "n,c,m=0,r=.32,e=0,coat=0"
+   ],
+   [
+    "mesh",
+    "n,v,f,m,sub=0,th=0,flip=False,closed=False"
+   ],
+   [
+    "grid",
+    "n,rows,m,sub=1,th=0,flip=False,loop=False,around=False"
+   ],
+   [
+    "profile",
+    "*p"
+   ],
+   [
+    "arch",
+    "x"
+   ],
+   [
+    "X",
+    "x,u"
+   ],
+   [
+    "cap",
+    "x,u"
+   ],
+   [
+    "top",
+    "x,u,s=1"
+   ],
+   [
+    "side",
+    "x,z,s=1"
+   ],
+   [
+    "shift",
+    "p,i,v"
+   ],
+   [
+    "line",
+    "n,pts,m=black,r=.0025,cycle=False"
+   ],
+   [
+    "trace",
+    "n,fn,ps,m=black,r=.0028,cycle=False"
+   ],
+   [
+    "patch",
+    "n,fn,ps,m,rev=False,th=.001,steps=23,num=8,sub=1"
+   ],
+   [
+    "duct",
+    "n,pts,r,m=carbon,wall=.004,count=20"
+   ],
+   [
+    "ring",
+    "n,p,normal,r,m,w=.005"
+   ],
+   [
+    "case",
+    "n,p,dim,m,c=.024"
+   ],
+   [
+    "empty",
+    "n,p"
+   ],
+   [
+    "cut",
+    "o,fn"
+   ],
+   [
+    "inside",
+    "p"
+   ],
+   [
+    "grille",
+    "p"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 3,
+   "grid": 5,
+   "line": 34,
+   "tube": 9,
+   "surface": 7,
+   "patch": 1,
+   "ring": 10,
+   "profile": 7,
+   "arch": 1,
+   "cap": 2,
+   "duct": 5,
+   "grille": 2,
+   "cut": 6,
+   "case": 9,
+   "child": 5,
+   "empty": 3,
+   "group": 5,
+   "shift": 3,
+   "side": 1,
+   "top": 8,
+   "trace": 3,
+   "wp": 5,
+   "C(": 11,
+   "X(": 3
+  },
+  "collections": [
+   "20 / K04 \u2022 rear clamshell",
+   "21 / Power \u2022 hot V8",
+   "22 / Aero \u2022 independent lift and pitch",
+   "23 / Bay \u2022 ancillaries"
+  ],
+  "object_names": 41,
+  "material_refs": {
+   "gun": 14,
+   "carbon": 11,
+   "steel": 11,
+   "black": 8,
+   "rotor": 2,
+   "paint": 1,
+   "rub": 1,
+   "glass": 1,
+   "ice": 1,
+   "red": 1,
+   "lime": 1
+  },
+  "numbers": [
+   1.011,
+   1.014,
+   1.01515,
+   1.016,
+   1.018,
+   1.019,
+   1.034,
+   1.043,
+   1.067,
+   1.068,
+   1.075,
+   1.098,
+   1.109,
+   1.123,
+   1.126,
+   1.141,
+   1.165,
+   1.183,
+   1.186,
+   1.196,
+   1.197,
+   1.201,
+   1.3115,
+   1.329,
+   1.369,
+   1.375,
+   1.376,
+   1.379,
+   1.381,
+   1.431,
+   1.432,
+   1.448,
+   1.565,
+   1.567,
+   1.575,
+   1.5908,
+   1.591,
+   1.621,
+   1.623,
+   1.665,
+   1.671,
+   1.673,
+   1.674,
+   1.681,
+   1.689,
+   1.695,
+   1.724,
+   1.727,
+   1.752,
+   1.758,
+   1.784,
+   1.824,
+   1.831,
+   1.834,
+   1.868,
+   1.877,
+   1.914,
+   1.955,
+   1.958,
+   1.964,
+   1.966,
+   1.985,
+   1.995,
+   2.057,
+   2.074,
+   2.077,
+   2.108,
+   2.115,
+   2.189,
+   2.216,
+   2.223,
+   2.242,
+   2.282,
+   2.309,
+   2.311,
+   2.345,
+   2.356,
+   2.387
+  ],
+  "blend_inputs": [
+   "Vesper-RIFT.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/pack.py": {
+  "path": "pack.py",
+  "bytes": 895,
+  "lines": 9,
+  "imports": [
+   "gzip,base64,subprocess",
+   "pathlib"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [],
+  "writes": [],
+  "subprocess": [
+   "'../node_modules/.bin/esbuild bundle-entry.js --bundle --minify --outfile=/tmp/av.js',shell=True,check=True);P('Vesper-K"
+  ]
+ },
+ "Vesper-K04-II-Archive/Vesper/probes.py": {
+  "path": "probes.py",
+  "bytes": 1750,
+  "lines": 31,
+  "imports": [
+   "bpy as b,os,numpy as np,json",
+   "mathutils"
+  ],
+  "defs": [
+   [
+    "hit",
+    "route"
+   ]
+  ],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 0,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [
+   1.117,
+   1.623,
+   1.673,
+   1.834,
+   2.375
+  ],
+  "blend_inputs": [
+   "Vesper-K04-II.blend"
+  ],
+  "writes": [
+   "paths.json"
+  ],
+  "subprocess": []
+ },
+ "Vesper-K04-II-Archive/Vesper/sections.py": {
+  "path": "sections.py",
+  "bytes": 1063,
+  "lines": 13,
+  "imports": [
+   "bpy as b,os,numpy as np",
+   "mathutils"
+  ],
+  "defs": [],
+  "classes": [],
+  "calls": {
+   "mesh": 0,
+   "grid": 0,
+   "line": 0,
+   "tube": 0,
+   "surface": 0,
+   "patch": 0,
+   "ring": 0,
+   "profile": 0,
+   "arch": 0,
+   "cap": 0,
+   "duct": 0,
+   "grille": 0,
+   "cut": 0,
+   "case": 0,
+   "child": 0,
+   "empty": 2,
+   "group": 0,
+   "shift": 0,
+   "side": 0,
+   "top": 0,
+   "trace": 0,
+   "wp": 0,
+   "C(": 0,
+   "X(": 0
+  },
+  "collections": [],
+  "object_names": 0,
+  "material_refs": {},
+  "numbers": [],
+  "blend_inputs": [
+   "Vesper-K04-II.blend"
+  ],
+  "writes": [],
+  "subprocess": []
+ }
+}

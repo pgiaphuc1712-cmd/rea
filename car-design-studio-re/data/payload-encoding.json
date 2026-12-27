@@ -1,0 +1,104 @@
+{
+ "Aeris-R09-Archive": {
+  "payload_bytes": 14223200,
+  "interleave_lanes": 1,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "a4a16a18dc1f4af3f3c2a0523878525bb3f47923111084c1fd5b472648388a26"
+ },
+ "Aeris-R09-II-Archive": {
+  "payload_bytes": 15908616,
+  "interleave_lanes": 1,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "32f90e5d326709415b8fe3a5dd5afa1a7e57eea9a9fabe3a97e6931e27d8613d"
+ },
+ "Forma-P16-Archive": {
+  "payload_bytes": 17815444,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "b82bc2dd2d1f20bf4060d6af958663b771c814f8ea887ac0b9e50c18bd5872bb"
+ },
+ "Forma-P16-II-Archive": {
+  "payload_bytes": 17386768,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "727e6bbab37c73b887114bf99a78052e30896fb960e8f81573c3b8987069b925"
+ },
+ "Lumen-C05-Archive": {
+  "payload_bytes": 17811588,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "aa634ad022dd69f4bccd7ee24ce421e14bd5e3293bd3b98c37ba92f6d3adbde8"
+ },
+ "Lumen-C05-II-Archive": {
+  "payload_bytes": 17168816,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "79c070fc9fa2f7f22c9a578f747b9e1db97ec4b15aa732ca4828884474e93613"
+ },
+ "Noctis-G12-II-Archive": {
+  "payload_bytes": 19207256,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "2a8c9a83f455134b3cdfe2560b1ff914d566e1db09c9fd1ba711765e496cf33e"
+ },
+ "Noctis-G12-III-Archive": {
+  "payload_bytes": 27860028,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "77d7f20e96d2e62fed15964bc29b7c52d10416313d31512e5c91f5fc0b37dc80"
+ },
+ "Regalia-L08-Archive": {
+  "payload_bytes": 18778804,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "af9205a1e7dc144cc477037402ded571a8db6c1968529b888b2260e81ee4e083"
+ },
+ "Sola-S06-Archive": {
+  "payload_bytes": 16990708,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "7c190b860d1aff26eb2d9a50bfa896b8431d450447d3ffcb145386b14b4e0b93"
+ },
+ "Sola-S06-II-Archive": {
+  "payload_bytes": 20933608,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "19d651ac3e37cb91d90190869add328b9585aff795bfca517e685391b30ca99b"
+ },
+ "Strata-X03-Archive": {
+  "payload_bytes": 19126308,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "915c2b36ead9267352d57158130d5d544a2531a421cdaa94bdc40a50277b7f21"
+ },
+ "Strata-X03-II-Archive": {
+  "payload_bytes": 20847612,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "0064bffd005a72173457161cf0a06ab46fed749feeee7aded7d3a25e908b5f56"
+ },
+ "Tamarack-62-Archive": {
+  "payload_bytes": 23803620,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "a66cf198f4a5e03d2a2eab32ceef05c35d0e12d80f233f4309f3030b989ae320"
+ },
+ "Tidewater-63-Archive": {
+  "payload_bytes": 7014228,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "050773f40ce24dd0c9ef9fce3a6e6ad1ffbd2870d489041b96ee2644b331a831"
+ },
+ "Vane-02-II-Archive": {
+  "payload_bytes": 18392100,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "1b0e14878f3fd8349a33f5e29aac12278f9875a0b192bceeed053cebd47aec39"
+ },
+ "Vesper-K04-II-Archive": {
+  "payload_bytes": 18870428,
+  "interleave_lanes": 4,
+  "matches_shipped_glb": true,
+  "shipped_sha256": "14372d1ad6c53dba3fb4e991124032a26bcb22ffc8c5f13f5fe1139c133ee621"
+ }
+}

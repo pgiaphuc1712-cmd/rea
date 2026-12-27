@@ -1,0 +1,98 @@
+{
+ "Aeris-R09-Archive": {
+  "ok": 37,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 37
+ },
+ "Aeris-R09-II-Archive": {
+  "ok": 46,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 46
+ },
+ "Forma-P16-II-Archive": {
+  "ok": 33,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 33
+ },
+ "Lumen-C05-Archive": {
+  "ok": 32,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 32
+ },
+ "Lumen-C05-II-Archive": {
+  "ok": 38,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 38
+ },
+ "Noctis-G12-II-Archive": {
+  "ok": 35,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 35
+ },
+ "Noctis-G12-III-Archive": {
+  "ok": 39,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 39
+ },
+ "Regalia-L08-Archive": {
+  "ok": 27,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 27
+ },
+ "Sola-S06-Archive": {
+  "ok": 32,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 32
+ },
+ "Sola-S06-II-Archive": {
+  "ok": 39,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 39
+ },
+ "Strata-X03-Archive": {
+  "ok": 37,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 37
+ },
+ "Strata-X03-II-Archive": {
+  "ok": 42,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 42
+ },
+ "Tamarack-62-Archive": {
+  "ok": 29,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 29
+ },
+ "Tidewater-63-Archive": {
+  "ok": 29,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 29
+ },
+ "Vane-02-II-Archive": {
+  "ok": 44,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 44
+ },
+ "Vesper-K04-II-Archive": {
+  "ok": 37,
+  "mismatch": 0,
+  "missing": 0,
+  "entries": 37
+ }
+}

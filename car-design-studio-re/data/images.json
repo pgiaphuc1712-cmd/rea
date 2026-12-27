@@ -1,0 +1,1572 @@
+{
+ "Aeris-R09-Archive/Aeris/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Aeris-R09-Archive/Aeris/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Aeris-R09-Archive/Aeris/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Aeris-R09-Archive/Aeris/Cockpit.jpg": {
+  "path": "Cockpit.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Aeris-R09-Archive/Aeris/Solar.png": {
+  "path": "Solar.png",
+  "format": "PNG",
+  "size": [
+   4096,
+   3151
+  ],
+  "mode": "P",
+  "megapixels": 12.91
+ },
+ "Aeris-R09-Archive/Aeris/Specs.png": {
+  "path": "Specs.png",
+  "format": "PNG",
+  "size": [
+   490,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.34
+ },
+ "Aeris-R09-Archive/Aeris/Studio.jpg": {
+  "path": "Studio.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Aeris-R09-II-Archive/Aeris/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Aeris-R09-II-Archive/Aeris/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Aeris-R09-II-Archive/Aeris/Airbrake.jpg": {
+  "path": "Airbrake.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Aeris-R09-II-Archive/Aeris/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Aeris-R09-II-Archive/Aeris/Canopy.jpg": {
+  "path": "Canopy.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Aeris-R09-II-Archive/Aeris/Cockpit.jpg": {
+  "path": "Cockpit.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Aeris-R09-II-Archive/Aeris/Pilot.jpg": {
+  "path": "Pilot.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Aeris-R09-II-Archive/Aeris/Solar.png": {
+  "path": "Solar.png",
+  "format": "PNG",
+  "size": [
+   4096,
+   3151
+  ],
+  "mode": "P",
+  "megapixels": 12.91
+ },
+ "Aeris-R09-II-Archive/Aeris/Specs.png": {
+  "path": "Specs.png",
+  "format": "PNG",
+  "size": [
+   490,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.34
+ },
+ "Aeris-R09-II-Archive/Aeris/Yoke.png": {
+  "path": "Yoke.png",
+  "format": "PNG",
+  "size": [
+   640,
+   320
+  ],
+  "mode": "RGB",
+  "megapixels": 0.2
+ },
+ "Forma-P16-Archive/Forma/Airflow-16.jpg": {
+  "path": "Airflow-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Corsa-16.jpg": {
+  "path": "Corsa-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Dark-16.jpg": {
+  "path": "Dark-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Dusk-16.jpg": {
+  "path": "Dusk-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Factory-study.jpg": {
+  "path": "Factory-study.jpg",
+  "format": "JPEG",
+  "size": [
+   1984,
+   1280
+  ],
+  "mode": "RGB",
+  "megapixels": 2.54
+ },
+ "Forma-P16-Archive/Forma/Glass-16.jpg": {
+  "path": "Glass-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Glass-Night-16.jpg": {
+  "path": "Glass-Night-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Headlamp-16.jpg": {
+  "path": "Headlamp-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Lens-16.jpg": {
+  "path": "Lens-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Original-Day.jpg": {
+  "path": "Original-Day.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Original-Motor.jpg": {
+  "path": "Original-Motor.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Original-Service.jpg": {
+  "path": "Original-Service.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Scoop-16.jpg": {
+  "path": "Scoop-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Specs-mobile.jpg": {
+  "path": "Specs-mobile.jpg",
+  "format": "JPEG",
+  "size": [
+   390,
+   844
+  ],
+  "mode": "RGB",
+  "megapixels": 0.33
+ },
+ "Forma-P16-Archive/Forma/Steer-16.jpg": {
+  "path": "Steer-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-Archive/Forma/Tail-16.jpg": {
+  "path": "Tail-16.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1255
+  ],
+  "mode": "RGB",
+  "megapixels": 2.41
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/Circuit.jpg": {
+  "path": "Circuit.jpg",
+  "format": "JPEG",
+  "size": [
+   1312,
+   816
+  ],
+  "mode": "RGB",
+  "megapixels": 1.07
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/Day.jpg": {
+  "path": "Day.jpg",
+  "format": "JPEG",
+  "size": [
+   1312,
+   816
+  ],
+  "mode": "RGB",
+  "megapixels": 1.07
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   966,
+   233
+  ],
+  "mode": "RGBA",
+  "megapixels": 0.23
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/front_dark.png": {
+  "path": "front_dark.png",
+  "format": "PNG",
+  "size": [
+   1100,
+   618
+  ],
+  "mode": "RGB",
+  "megapixels": 0.68
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/plan_dark.png": {
+  "path": "plan_dark.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   792
+  ],
+  "mode": "RGB",
+  "megapixels": 1.5
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/plan_ghost.png": {
+  "path": "plan_ghost.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   792
+  ],
+  "mode": "RGB",
+  "megapixels": 1.5
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/plan_service.png": {
+  "path": "plan_service.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   792
+  ],
+  "mode": "RGB",
+  "megapixels": 1.5
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/rear_dark.png": {
+  "path": "rear_dark.png",
+  "format": "PNG",
+  "size": [
+   1100,
+   618
+  ],
+  "mode": "RGB",
+  "megapixels": 0.68
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/side_dark.png": {
+  "path": "side_dark.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   445
+  ],
+  "mode": "RGB",
+  "megapixels": 0.85
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/side_ghost.png": {
+  "path": "side_ghost.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   445
+  ],
+  "mode": "RGB",
+  "megapixels": 0.85
+ },
+ "Forma-P16-II-Archive/Forma-P16-II-Studio/blueprint/side_service.png": {
+  "path": "side_service.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   445
+  ],
+  "mode": "RGB",
+  "megapixels": 0.85
+ },
+ "Lumen-C05-Archive/Lumen/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Lumen-C05-Archive/Lumen/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Lumen-C05-Archive/Lumen/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Lumen-C05-Archive/Lumen/Cabin.jpg": {
+  "path": "Cabin.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Lumen-C05-Archive/Lumen/Closed.jpg": {
+  "path": "Closed.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Lumen-C05-Archive/Lumen/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Lumen-C05-Archive/Lumen/Rear.jpg": {
+  "path": "Rear.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Lumen-C05-II-Archive/Lumen/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Lumen-C05-II-Archive/Lumen/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Lumen-C05-II-Archive/Lumen/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1216,
+   760
+  ],
+  "mode": "RGB",
+  "megapixels": 0.92
+ },
+ "Lumen-C05-II-Archive/Lumen/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Lumen-C05-II-Archive/Lumen/Engine.jpg": {
+  "path": "Engine.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Lumen-C05-II-Archive/Lumen/Touring.jpg": {
+  "path": "Touring.jpg",
+  "format": "JPEG",
+  "size": [
+   1192,
+   745
+  ],
+  "mode": "RGB",
+  "megapixels": 0.89
+ },
+ "Noctis-G12-II-Archive/Noctis/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Noctis-G12-II-Archive/Noctis/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Noctis-G12-II-Archive/Noctis/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Noctis-G12-II-Archive/Noctis/Cabin.jpg": {
+  "path": "Cabin.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Noctis-G12-II-Archive/Noctis/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Noctis-G12-II-Archive/Noctis/Original.jpg": {
+  "path": "Original.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Noctis-G12-II-Archive/Noctis/Rear.jpg": {
+  "path": "Rear.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Noctis-G12-III-Archive/Noctis/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Noctis-G12-III-Archive/Noctis/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Noctis-G12-III-Archive/Noctis/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Noctis-G12-III-Archive/Noctis/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Noctis-G12-III-Archive/Noctis/Engine-Bay.jpg": {
+  "path": "Engine-Bay.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Noctis-G12-III-Archive/Noctis/V12.jpg": {
+  "path": "V12.jpg",
+  "format": "JPEG",
+  "size": [
+   1440,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.3
+ },
+ "Regalia-L08-Archive/Regalia-Studio/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2400,
+   3705
+  ],
+  "mode": "RGB",
+  "megapixels": 8.89
+ },
+ "Regalia-L08-Archive/Regalia-Studio/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   1405,
+   768
+  ],
+  "mode": "RGB",
+  "megapixels": 1.08
+ },
+ "Regalia-L08-Archive/Regalia-Studio/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1800,
+   1150
+  ],
+  "mode": "RGB",
+  "megapixels": 2.07
+ },
+ "Regalia-L08-Archive/Regalia-Studio/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1800,
+   900
+  ],
+  "mode": "RGB",
+  "megapixels": 1.62
+ },
+ "Regalia-L08-Archive/Regalia-Studio/Engine-Bay-Studio.jpg": {
+  "path": "Engine-Bay-Studio.jpg",
+  "format": "JPEG",
+  "size": [
+   777,
+   450
+  ],
+  "mode": "RGB",
+  "megapixels": 0.35
+ },
+ "Regalia-L08-Archive/Regalia-Studio/Engine-Bay.jpg": {
+  "path": "Engine-Bay.jpg",
+  "format": "JPEG",
+  "size": [
+   1300,
+   760
+  ],
+  "mode": "RGB",
+  "megapixels": 0.99
+ },
+ "Regalia-L08-Archive/Regalia-Studio/V12.jpg": {
+  "path": "V12.jpg",
+  "format": "JPEG",
+  "size": [
+   720,
+   468
+  ],
+  "mode": "RGB",
+  "megapixels": 0.34
+ },
+ "Sola-S06-Archive/Sola/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Sola-S06-Archive/Sola/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Sola-S06-Archive/Sola/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Sola-S06-Archive/Sola/Cabin.jpg": {
+  "path": "Cabin.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Sola-S06-Archive/Sola/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Sola-S06-Archive/Sola/Rear.jpg": {
+  "path": "Rear.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Sola-S06-Archive/Sola/Studio.jpg": {
+  "path": "Studio.jpg",
+  "format": "JPEG",
+  "size": [
+   1120,
+   700
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Sola-S06-II-Archive/Sola/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Sola-S06-II-Archive/Sola/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Sola-S06-II-Archive/Sola/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Sola-S06-II-Archive/Sola/Brezza.jpg": {
+  "path": "Brezza.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Sola-S06-II-Archive/Sola/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Sola-S06-II-Archive/Sola/Marina.jpg": {
+  "path": "Marina.jpg",
+  "format": "JPEG",
+  "size": [
+   1312,
+   816
+  ],
+  "mode": "RGB",
+  "megapixels": 1.07
+ },
+ "Sola-S06-II-Archive/Sola/Riviera.jpg": {
+  "path": "Riviera.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Sola-S06-II-Archive/Sola/Sei.jpg": {
+  "path": "Sei.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Strata-X03-Archive/Strata/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Strata-X03-Archive/Strata/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Strata-X03-Archive/Strata/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1512,
+   945
+  ],
+  "mode": "RGB",
+  "megapixels": 1.43
+ },
+ "Strata-X03-Archive/Strata/Cabin.jpg": {
+  "path": "Cabin.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Strata-X03-Archive/Strata/Dune.jpg": {
+  "path": "Dune.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Strata-X03-Archive/Strata/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1664,
+   770
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.28
+ },
+ "Strata-X03-Archive/Strata/Raid.png": {
+  "path": "Raid.png",
+  "format": "PNG",
+  "size": [
+   3584,
+   3428
+  ],
+  "mode": "P",
+  "megapixels": 12.29
+ },
+ "Strata-X03-Archive/Strata/Rear.jpg": {
+  "path": "Rear.jpg",
+  "format": "JPEG",
+  "size": [
+   1456,
+   910
+  ],
+  "mode": "RGB",
+  "megapixels": 1.32
+ },
+ "Strata-X03-Archive/Strata/Transit.jpg": {
+  "path": "Transit.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Strata-X03-II-Archive/Strata/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Strata-X03-II-Archive/Strata/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Strata-X03-II-Archive/Strata/Airflow.jpg": {
+  "path": "Airflow.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   910
+  ],
+  "mode": "RGB",
+  "megapixels": 1.75
+ },
+ "Strata-X03-II-Archive/Strata/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1504,
+   940
+  ],
+  "mode": "RGB",
+  "megapixels": 1.41
+ },
+ "Strata-X03-II-Archive/Strata/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1664,
+   770
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.28
+ },
+ "Strata-X03-II-Archive/Strata/Engine.jpg": {
+  "path": "Engine.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Strata-X03-II-Archive/Strata/Raid.png": {
+  "path": "Raid.png",
+  "format": "PNG",
+  "size": [
+   3584,
+   3428
+  ],
+  "mode": "P",
+  "megapixels": 12.29
+ },
+ "Strata-X03-II-Archive/Strata/Vents.jpg": {
+  "path": "Vents.jpg",
+  "format": "JPEG",
+  "size": [
+   1350,
+   940
+  ],
+  "mode": "RGB",
+  "megapixels": 1.27
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/poster.png": {
+  "path": "poster.png",
+  "format": "PNG",
+  "size": [
+   1400,
+   760
+  ],
+  "mode": "RGB",
+  "megapixels": 1.06
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/side.png": {
+  "path": "side.png",
+  "format": "PNG",
+  "size": [
+   1400,
+   760
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.06
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/top.png": {
+  "path": "top.png",
+  "format": "PNG",
+  "size": [
+   1400,
+   760
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.06
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/front_dark.png": {
+  "path": "front_dark.png",
+  "format": "PNG",
+  "size": [
+   1100,
+   672
+  ],
+  "mode": "RGB",
+  "megapixels": 0.74
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/plan_dark.png": {
+  "path": "plan_dark.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   815
+  ],
+  "mode": "RGB",
+  "megapixels": 1.55
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/plan_ghost.png": {
+  "path": "plan_ghost.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   815
+  ],
+  "mode": "RGB",
+  "megapixels": 1.55
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/rear_dark.png": {
+  "path": "rear_dark.png",
+  "format": "PNG",
+  "size": [
+   1100,
+   672
+  ],
+  "mode": "RGB",
+  "megapixels": 0.74
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/side_dark.png": {
+  "path": "side_dark.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   498
+  ],
+  "mode": "RGB",
+  "megapixels": 0.95
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/side_ghost.png": {
+  "path": "side_ghost.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   498
+  ],
+  "mode": "RGB",
+  "megapixels": 0.95
+ },
+ "Tamarack-62-Archive/Tamarack-62-Studio/blueprint/side_light.png": {
+  "path": "side_light.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   498
+  ],
+  "mode": "RGB",
+  "megapixels": 0.95
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/poster.png": {
+  "path": "poster.png",
+  "format": "PNG",
+  "size": [
+   1400,
+   760
+  ],
+  "mode": "RGB",
+  "megapixels": 1.06
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/side.png": {
+  "path": "side.png",
+  "format": "PNG",
+  "size": [
+   1400,
+   760
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.06
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/top.png": {
+  "path": "top.png",
+  "format": "PNG",
+  "size": [
+   1400,
+   760
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.06
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/front_dark.png": {
+  "path": "front_dark.png",
+  "format": "PNG",
+  "size": [
+   1100,
+   713
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/plan_dark.png": {
+  "path": "plan_dark.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   823
+  ],
+  "mode": "RGB",
+  "megapixels": 1.56
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/plan_ghost.png": {
+  "path": "plan_ghost.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   823
+  ],
+  "mode": "RGB",
+  "megapixels": 1.56
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/rear_dark.png": {
+  "path": "rear_dark.png",
+  "format": "PNG",
+  "size": [
+   1100,
+   713
+  ],
+  "mode": "RGB",
+  "megapixels": 0.78
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/side_dark.png": {
+  "path": "side_dark.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   533
+  ],
+  "mode": "RGB",
+  "megapixels": 1.01
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/side_ghost.png": {
+  "path": "side_ghost.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   533
+  ],
+  "mode": "RGB",
+  "megapixels": 1.01
+ },
+ "Tidewater-63-Archive/Tidewater-63-Studio/blueprint/side_light.png": {
+  "path": "side_light.png",
+  "format": "PNG",
+  "size": [
+   1900,
+   533
+  ],
+  "mode": "RGB",
+  "megapixels": 1.01
+ },
+ "Vane-02-II-Archive/Vane/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Vane-02-II-Archive/Vane/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Vane-02-II-Archive/Vane/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Vane-02-II-Archive/Vane/Body-off.jpg": {
+  "path": "Body-off.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Vane-02-II-Archive/Vane/Chassis.jpg": {
+  "path": "Chassis.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Vane-02-II-Archive/Vane/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1920,
+   594
+  ],
+  "mode": "RGBA",
+  "megapixels": 1.14
+ },
+ "Vane-02-II-Archive/Vane/Garage.jpg": {
+  "path": "Garage.jpg",
+  "format": "JPEG",
+  "size": [
+   1312,
+   816
+  ],
+  "mode": "RGB",
+  "megapixels": 1.07
+ },
+ "Vane-02-II-Archive/Vane/Hub.jpg": {
+  "path": "Hub.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Vane-02-II-Archive/Vane/KAIRO-Garage.jpg": {
+  "path": "KAIRO-Garage.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Vane-02-II-Archive/Vane/KAIRO.jpg": {
+  "path": "KAIRO.jpg",
+  "format": "JPEG",
+  "size": [
+   1152,
+   704
+  ],
+  "mode": "RGB",
+  "megapixels": 0.81
+ },
+ "Vane-02-II-Archive/Vane/KAIRO.png": {
+  "path": "KAIRO.png",
+  "format": "PNG",
+  "size": [
+   4096,
+   3768
+  ],
+  "mode": "P",
+  "megapixels": 15.43
+ },
+ "Vesper-K04-II-Archive/Vesper/01.png": {
+  "path": "01.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Vesper-K04-II-Archive/Vesper/02.png": {
+  "path": "02.png",
+  "format": "PNG",
+  "size": [
+   2970,
+   2100
+  ],
+  "mode": "RGB",
+  "megapixels": 6.24
+ },
+ "Vesper-K04-II-Archive/Vesper/Airbrake.jpg": {
+  "path": "Airbrake.jpg",
+  "format": "JPEG",
+  "size": [
+   1600,
+   1000
+  ],
+  "mode": "RGB",
+  "megapixels": 1.6
+ },
+ "Vesper-K04-II-Archive/Vesper/Beauty.jpg": {
+  "path": "Beauty.jpg",
+  "format": "JPEG",
+  "size": [
+   1632,
+   1020
+  ],
+  "mode": "RGB",
+  "megapixels": 1.66
+ },
+ "Vesper-K04-II-Archive/Vesper/Clamshell.jpg": {
+  "path": "Clamshell.jpg",
+  "format": "JPEG",
+  "size": [
+   1568,
+   980
+  ],
+  "mode": "RGB",
+  "megapixels": 1.54
+ },
+ "Vesper-K04-II-Archive/Vesper/Elevation.png": {
+  "path": "Elevation.png",
+  "format": "PNG",
+  "size": [
+   1664,
+   537
+  ],
+  "mode": "RGBA",
+  "megapixels": 0.89
+ },
+ "Vesper-K04-II-Archive/Vesper/Engine.jpg": {
+  "path": "Engine.jpg",
+  "format": "JPEG",
+  "size": [
+   1920,
+   1200
+  ],
+  "mode": "RGB",
+  "megapixels": 2.3
+ },
+ "Vesper-K04-II-Archive/Vesper/RIFT.jpg": {
+  "path": "RIFT.jpg",
+  "format": "JPEG",
+  "size": [
+   1152,
+   704
+  ],
+  "mode": "RGB",
+  "megapixels": 0.81
+ },
+ "Vesper-K04-II-Archive/Vesper/RIFT.png": {
+  "path": "RIFT.png",
+  "format": "PNG",
+  "size": [
+   4096,
+   3768
+  ],
+  "mode": "P",
+  "megapixels": 15.43
+ }
+}
