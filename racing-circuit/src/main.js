@@ -157,35 +157,33 @@ async function boot() {
     }
   });
 
-  /* ---- cockpit overlay: dash, wheel and halo, only shown in cockpit view */
+  /* ---- cockpit overlay: a camera-space dash, wheel and halo, shown in cockpit view */
   {
-    const dark = new THREE.MeshStandardMaterial({ color: 0x14181d, roughness: 0.82, metalness: 0.15 });
-    const trim = new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.55, metalness: 0.45 });
-    const rim = new THREE.MeshStandardMaterial({ color: 0x0c0f12, roughness: 0.7 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x15191e, roughness: 0.85, metalness: 0.12 });
+    const trim = new THREE.MeshStandardMaterial({ color: 0x2b323a, roughness: 0.5, metalness: 0.5 });
+    const rim = new THREE.MeshStandardMaterial({ color: 0x0d1013, roughness: 0.7 });
     const overlay = new THREE.Group();
-    const put = (geo, mat, x, y, z, rx = 0) => {
+    const put = (geo, mat, x, y, z, rx = 0, rz = 0) => {
       const o = new THREE.Mesh(geo, mat);
       o.position.set(x, y, z);
-      o.rotation.x = rx;
+      o.rotation.set(rx, 0, rz);
       overlay.add(o);
       return o;
     };
-    put(new THREE.BoxGeometry(1.26, 0.08, 0.42), dark, 0, 0.88, 0.60);   // dash top
-    put(new THREE.BoxGeometry(1.28, 0.24, 0.07), dark, 0, 0.77, 0.78);   // dash face
-    put(new THREE.BoxGeometry(0.40, 0.11, 0.18), trim, 0, 0.95, 0.48);   // binnacle
-    put(new THREE.BoxGeometry(0.20, 0.05, 0.02), new THREE.MeshStandardMaterial({ color: 0x38e5dd, emissive: 0x149e98, emissiveIntensity: 0.9, roughness: 0.4 }), 0, 0.95, 0.39);
-    const wheel = put(new THREE.TorusGeometry(0.155, 0.021, 6, 20), rim, 0, 0.83, 0.44, -1.17);
-    put(new THREE.BoxGeometry(0.30, 0.03, 0.03), trim, 0, 0.83, 0.44, -1.17);
-    put(new THREE.BoxGeometry(0.03, 0.03, 0.30), trim, 0, 0.83, 0.44, -1.17);
-    put(new THREE.TorusGeometry(0.40, 0.024, 5, 12, Math.PI * 0.86), trim, 0, 1.26, -0.02, Math.PI / 2 - 0.32); // halo hoop
-    put(new THREE.BoxGeometry(0.045, 0.40, 0.045), trim, 0, 1.20, 0.34, 0.34);  // halo pillar
-    put(new THREE.BoxGeometry(0.05, 0.44, 0.05), trim, -0.58, 1.04, 0.30, 0.2); // A pillars
-    put(new THREE.BoxGeometry(0.05, 0.44, 0.05), trim, 0.58, 1.04, 0.30, 0.2);
+    put(new THREE.BoxGeometry(2.6, 0.10, 0.62), dark, 0, -0.66, -1.15);            // cowl top
+    put(new THREE.BoxGeometry(2.7, 0.60, 0.09), dark, 0, -0.93, -1.30);            // dash face
+    put(new THREE.BoxGeometry(0.52, 0.15, 0.22), trim, 0, -0.62, -1.26);           // binnacle
+    put(new THREE.BoxGeometry(0.26, 0.06, 0.02), new THREE.MeshStandardMaterial({ color: 0x38e5dd, emissive: 0x149e98, emissiveIntensity: 1.1, roughness: 0.35 }), 0, -0.61, -1.15);
+    put(new THREE.TorusGeometry(0.26, 0.028, 7, 22), rim, 0, -0.88, -1.06, 1.20);  // wheel
+    put(new THREE.BoxGeometry(0.50, 0.034, 0.034), trim, 0, -0.88, -1.06, 1.20);
+    put(new THREE.BoxGeometry(0.034, 0.034, 0.50), trim, 0, -0.88, -1.06, 1.20);
+    put(new THREE.TorusGeometry(0.78, 0.030, 5, 24), trim, 0, 0.58, -1.25, -1.46); // halo ring
+    put(new THREE.BoxGeometry(0.05, 0.72, 0.05), trim, 0, 0.24, -1.38, 0.26);      // halo pillar
     overlay.visible = false;
-    overlay.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
-    playerObj.add(overlay);
+    overlay.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false; } });
+    scene.add(camera);
+    camera.add(overlay);
     cockpitOverlay = overlay;
-    void wheel;
   }
 
   race = new Race(track, racers, { laps: 3 });

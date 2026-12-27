@@ -101,8 +101,8 @@ release, five red lamps that light one per second, then all green and the AI let
 - **Sky**: Preetham-style scattering (`Sky` shader) with three hand-tuned presets. Sun direction drives the
   directional light, the shadow camera follows the player, and the hemisphere light picks up the sky's
   ground colour, so shadows read as warm in the golden preset and cool at dusk.
-- **Post**: MSAA render target → bloom (threshold 0.55, strength 1.45, radius 0.16 — tuned to keep the low
-  sun from blooming the whole frame) → tone mapping → vignette + grain + slight chromatic fringe.
+- **Post**: MSAA render target → bloom (strength 0.16, radius 0.55, threshold 1.45, so only genuine
+  highlights bleed) → tone mapping → vignette + grain + slight chromatic fringe.
 - **Track**: one ribbon mesh for asphalt (vertex-coloured texture with a generated `CanvasTexture` including
   wear band, seams and oil line), separate kerb ribbons, low concrete walls with a metal rail, three
   catch-fence runs, sponsor boards on posts, marshal posts, tyre stacks, a start gantry with working lamps
@@ -112,6 +112,8 @@ release, five red lamps that light one per second, then all green and the AI let
 - **Trees**: instanced, three species, placed by density masks that avoid the track corridor.
 - **Car**: the aeris-R09 GLB (14.2 MB) with 275 unique materials re-tuned for `MeshPhysicalMaterial`
   (papaya satin paint, ceramic teal accents, solar-tint glass at 0.46 opacity), plus blob shadows.
+- **Cockpit view**: the model is an exterior shell, so the cockpit camera carries its own dash, wheel and
+  halo in camera space — it reads as a cockpit without faking an interior the car does not have.
 
 Quality presets: `q=low` disables post and reflections, `q=med` (default) keeps bloom + planar reflection at
 half res, `q=high` raises shadow resolution and MSAA.
