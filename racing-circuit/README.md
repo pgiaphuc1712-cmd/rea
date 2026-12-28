@@ -52,7 +52,9 @@ Press **Enter** (or click *Start engine*) to leave the grid.
 | `N` | cycle lighting preset (golden / afternoon / dusk) |
 | `Enter` | start from the intro flyover |
 
-Gamepad and touch are not wired up; this is a keyboard build.
+A standard gamepad also works: left stick steers (12 % deadzone, exponential response), the analog
+triggers are throttle and brake, `A`/`R2`-style face buttons cycle the camera, `X` resets and `Start`
+pauses. Touch is still not wired up.
 
 ![grid](shots/02-grid.jpg)
 
@@ -130,6 +132,15 @@ release, five red lamps that light one per second, then all green and the AI let
   (papaya satin paint, ceramic teal accents, solar-tint glass at 0.46 opacity), plus blob shadows.
 - **Cockpit view**: the model is an exterior shell, so the cockpit camera carries its own dash, wheel and
   halo in camera space — it reads as a cockpit without faking an interior the car does not have.
+- **Camera feel**: every rig eases with `1 - exp(-rate * dt)` rather than a per-frame `lerp(0.1)`, so the
+  follow trails the car by the same distance at 30, 60 and 144 fps (11.07 m vs 11.43 m at 30/144 fps in the
+  headless check). Chase and cockpit aim between the nose and the tangent of the road ~30 m ahead, clamped
+  to ±37°, so corners open up early without the view whipping round on a spin. A trauma channel
+  (`rig.addTrauma`) fires on wall hits and gear changes and decays to zero in 1.5 s of real time, and a
+  continuous vibration channel rides the kerbs, verge and grass; both compose as an additive camera-space
+  offset on top of the pose, so the follow itself stays clean.
+- **Display interpolation**: physics runs at a fixed 120 Hz; the rendered car is interpolated between the
+  last two steps, so frames that land between steps do not judder.
 
 Quality presets: `q=low` disables post and reflections, `q=med` (default) keeps bloom + planar reflection at
 half res, `q=high` raises shadow resolution and MSAA.

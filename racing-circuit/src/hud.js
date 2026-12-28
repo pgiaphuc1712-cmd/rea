@@ -14,6 +14,10 @@ export const fmtGap = (ms) => {
   return `${s >= 0 ? '+' : '−'}${Math.abs(s).toFixed(3)}`;
 };
 
+// only touch the DOM when a value actually changes (event-driven HUD, see game-ui-ux)
+const txt = (el, v) => { const s = String(v); if (el.__t !== s) { el.__t = s; el.textContent = s; } };
+const width = (el, v) => { const s = String(v); if (el.__w !== s) { el.__w = s; el.style.width = s; } };
+
 export class HUD {
   constructor(track) {
     this.track = track;
@@ -155,22 +159,22 @@ export class HUD {
   /* ------------------------------------------------------------- panels */
   setRace(race) {
     const el = this.el;
-    el.lapno.textContent = `${Math.min(race.laps, race.player.lap)}/${race.laps}`;
-    el.laptime.textContent = fmt(race.player.lapTime);
-    el.lastlap.textContent = fmt(race.player.lastLap);
-    el.bestlap.textContent = fmt(race.player.bestLap);
+    txt(el.lapno, `${Math.min(race.laps, race.player.lap)}/${race.laps}`);
+    txt(el.laptime, fmt(race.player.lapTime));
+    txt(el.lastlap, fmt(race.player.lastLap));
+    txt(el.bestlap, fmt(race.player.bestLap));
     const d = race.player.delta;
     if (d == null) {
-      el.delta.textContent = '—';
+      txt(el.delta, '—');
       el.deltawrap.className = 'stat';
     } else {
-      el.delta.textContent = fmtGap(d);
+      txt(el.delta, fmtGap(d));
       el.deltawrap.className = 'stat ' + (d <= 0 ? 'good' : 'bad');
     }
-    el.kmh.textContent = Math.round(race.player.veh.speed * 3.6);
-    el.gear.textContent = race.player.veh.gear;
-    el.pfill.style.width = `${Math.round((race.input.throttle || 0) * 100)}%`;
-    el.bfill.style.width = `${Math.round((race.input.brake || 0) * 100)}%`;
+    txt(el.kmh, Math.round(race.player.veh.speed * 3.6));
+    txt(el.gear, race.player.veh.gear);
+    width(el.pfill, `${Math.round((race.input.throttle || 0) * 100)}%`);
+    width(el.bfill, `${Math.round((race.input.brake || 0) * 100)}%`);
 
     if (race.now - this.lastBoard > 0.22) {
       this.lastBoard = race.now;
@@ -182,12 +186,12 @@ export class HUD {
     }
   }
 
-  update(race) {
+  update(race, dt = 1 / 60) {
     this.setRace(race);
     this.drawTach(race.player.veh);
     this.drawMinimap(race.cars, race.player);
     if (this.toastTimer > 0) {
-      this.toastTimer -= 1 / 60;
+      this.toastTimer -= dt;
       if (this.toastTimer <= 0) this.el.toast.classList.remove('on');
     }
   }

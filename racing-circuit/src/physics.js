@@ -34,6 +34,8 @@ export class Vehicle {
     this.limitRpm = 9200;
 
     this.pos = new THREE.Vector3();
+    this.prevPos = new THREE.Vector3();   // last fixed step, for display interpolation
+    this.prevH = 0;
     this.h = 0;              // heading (radians, x-z plane)
     this.yawRate = 0;
     this.vel = new THREE.Vector2();
@@ -60,6 +62,8 @@ export class Vehicle {
   placeAt(s, lateral = 0) {
     const f = this.track.frameAt(s);
     this.pos.copy(this.track.posAt(s, lateral, 0.02));
+    this.prevPos.copy(this.pos);
+    this.prevH = f.h;
     this.h = f.h;
     this.vel.set(0, 0);
     this.u = 0; this.v = 0; this.yawRate = 0;
@@ -81,6 +85,8 @@ export class Vehicle {
   }
 
   update(dt, input) {
+    this.prevPos.copy(this.pos);
+    this.prevH = this.h;
     const thr = THREE.MathUtils.clamp(input.throttle || 0, 0, 1);
     const brk = THREE.MathUtils.clamp(input.brake || 0, 0, 1);
 

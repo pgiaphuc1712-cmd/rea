@@ -257,6 +257,7 @@ addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   keys.add(k);
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+  if (e.repeat) return;                      // one-shot actions must not fire on key repeat
   if (k === 'c') { const m = rig.next(); hud.toast(`CAMERA · ${m.toUpperCase()}`, 1.2); }
   if (k === 'p') { paused = !paused; hud.toast(paused ? 'PAUSED' : 'RESUME', 1.2); }
   if (k === 'm') { audio.setMuted(!audio.muted); hud.toast(audio.muted ? 'MUTED' : 'SOUND ON', 1.2); }
@@ -268,18 +269,59 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => keys.clear());
 
+/* gamepad: analog triggers and stick, deadzone + response curve (see input-systems) */
+const DEAD = 0.12;
+const curve = (v, exp = 1.7) => {
+  const a = Math.abs(v);
+  if (a <= DEAD) return 0;
+  const n = (a - DEAD) / (1 - DEAD);
+  return Math.sign(v) * Math.pow(n, exp);
+};
+const padButtons = [];
+function pollPad() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const gp = pads && pads[0] && pads[0].connected ? pads[0] : null;
+  if (!gp) { padButtons.length = 0; return null; }
+  return gp;
+}
+
 function readInput(dt) {
+  const gp = pollPad();
   const up = keys.has('w') || keys.has('arrowup');
   const dn = keys.has('s') || keys.has('arrowdown');
   const brakeKey = keys.has(' ');
   const left = keys.has('a') || keys.has('arrowleft');
   const right = keys.has('d') || keys.has('arrowright');
-  const targetT = up ? 1 : 0;
-  const targetB = brakeKey ? 1 : dn ? 0.55 : 0;
-  const targetS = (left ? -1 : 0) + (right ? 1 : 0);
-  input.throttle += (targetT - input.throttle) * Math.min(1, dt * 9);
-  input.brake += (targetB - input.brake) * Math.min(1, dt * 12);
-  input.steer += (targetS - input.steer) * Math.min(1, dt * 11);
+
+  // pad: A = camera, X = reset, B = brake, RT/LT analog, left stick steering
+  let padActive = false, targetT = up ? 1 : 0, targetB = brakeKey ? 1 : dn ? 0.55 : 0;
+  let targetS = (left ? -1 : 0) + (right ? 1 : 0);
+  let rawT = null, rawB = null;
+  if (gp) {
+    const btn = (i) => (gp.buttons[i] ? (gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0)) : 0);
+    const trigger = Math.max(btn(7), btn(5) > 0.5 ? 1 : 0);
+    const brake = Math.max(btn(6), btn(4) > 0.5 ? 1 : 0);
+    const steer = curve(gp.axes[0] || 0);
+    rawT = trigger > 0.03 ? trigger : 0;
+    rawB = brake > 0.03 ? brake : 0;
+    padActive = rawT > 0 || rawB > 0 || steer !== 0;
+    if (padActive) { targetS = steer; targetT = rawT; targetB = rawB; }
+    const edge = (i) => (btn(i) > 0.5 ? 1 : 0);
+    const now = [edge(0), edge(2), edge(9)];
+    if (padButtons.length && now[0] && !padButtons[0]) { const m = rig.next(); hud.toast(`CAMERA · ${m.toUpperCase()}`, 1.2); }
+    if (padButtons.length && now[1] && !padButtons[1] && race && race.state === 'racing') resetCar();
+    if (padButtons.length && now[2] && !padButtons[2]) { paused = !paused; hud.toast(paused ? 'PAUSED' : 'RESUME', 1.2); }
+    padButtons[0] = now[0]; padButtons[1] = now[1]; padButtons[2] = now[2];
+  }
+  // analog sources go straight through, digital keys keep the filter for a progressive pedal
+  if (padActive) {
+    input.throttle += (targetT - input.throttle) * Math.min(1, dt * 30);
+    input.brake += (targetB - input.brake) * Math.min(1, dt * 30);
+  } else {
+    input.throttle += (targetT - input.throttle) * Math.min(1, dt * 9);
+    input.brake += (targetB - input.brake) * Math.min(1, dt * 12);
+  }
+  input.steer += (targetS - input.steer) * Math.min(1, dt * (padActive ? 18 : 11));
   return input;
 }
 
@@ -345,6 +387,8 @@ addEventListener('resize', () => {
 /* -------------------------------------------------------------------- loop */
 let last = performance.now();
 let acc = 0;
+let lastGear = 1;
+let hitLatch = false;
 const STEP = 1 / 120;
 
 let frameCount = 0;
@@ -370,9 +414,20 @@ function frame() {
     }
   }
 
-  syncCars();
+  syncCars(paused || warp > 0 ? 1 : Math.min(1, acc / STEP));
   spawnEffects(warp > 0 ? 0.12 : dt);
   const speedNorm = Math.min(1, player.veh.speed / 78);
+
+  // ---- feel: continuous vibration for this frame, plus impulse triggers (see game-feel)
+  const pv = player.veh;
+  let vibe = 0.02 + speedNorm * 0.05;
+  if (pv.surface === 'kerb') vibe = 0.40 + speedNorm * 0.35;
+  else if (pv.surface === 'verge' || pv.surface === 'runoff') vibe = 0.55 * (0.4 + speedNorm);
+  else if (pv.surface === 'grass' || pv.surface === 'gravel') vibe = 0.85 * (0.5 + speedNorm);
+  if (pv.gear !== lastGear) { lastGear = pv.gear; rig.addTrauma(0.05); }
+  if (pv.wallHit > 1.2 && !hitLatch) { hitLatch = true; rig.addTrauma(Math.min(0.7, 0.12 + pv.wallHit * 0.06)); }
+  if (pv.wallHit < 0.4) hitLatch = false;
+  rig.setVibe(vibe);
   rig.update(playerObj, player.veh, warp > 0 ? 0.08 : dt, speedNorm);
   if (cockpitOverlay) cockpitOverlay.visible = rig.mode === 'cockpit';
   followSun(player.veh.pos);
@@ -393,7 +448,7 @@ function frame() {
       }
     });
   }
-  hud.update(race);
+  hud.update(race, dt);
   if (race.message && race.message !== lastMsg) {
     lastMsg = race.message;
     hud.toast(race.message, 2.0);
@@ -423,13 +478,21 @@ function stepPhysics(dt) {
   if (player.veh.wallHit > 1.2) audio.impact(player.veh.wallHit / 8);
 }
 
-function syncCars() {
+const _lerpH = (a, b, t) => {
+  let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+  return a + d * t;
+};
+
+function syncCars(alpha = 1) {
   for (const c of race.cars) {
     const obj = c === player ? playerObj : c.obj;
     const wheels = c === player ? model.wheels : c.wheels;
     if (!obj) continue;
-    obj.position.copy(c.veh.pos);
-    obj.rotation.y = Math.PI / 2 - c.veh.h;    // glTF forward is +Z
+    // display interpolation between the last two fixed steps (see physics-tuning)
+    const v = c.veh;
+    obj.position.lerpVectors(v.prevPos, v.pos, alpha);
+    const h = _lerpH(v.prevH, v.h, alpha);
+    obj.rotation.y = Math.PI / 2 - h;          // glTF forward is +Z
     const steer = c.veh.steer;
     for (const w of wheels) {
       w.pivot.rotation.order = 'YXZ';

@@ -11,7 +11,16 @@ export class CameraRig {
     this.pos = new THREE.Vector3();
     this.look = new THREE.Vector3();
     this.prevPos = new THREE.Vector3();
-    this.shake = 0;
+    this.shake = 0;          // additive shake offset length, metres (diagnostics)
+    this.trauma = 0;         // decaying impulse channel, 0..1 (game-feel: shake = trauma^2)
+    this.vibe = 0;           // continuous channel from kerbs, grass, engine, 0..1
+    this.shakeT = 0;
+    this._n = new THREE.Vector3();
+    this._right = new THREE.Vector3();
+    this._up = new THREE.Vector3();
+    this.cockLook = new THREE.Vector3();
+    this.chaseLook = new THREE.Vector3();
+    this.hasLook = false;
     this.tvIndex = -1;
     this.tvTimer = 0;
     this.fov = camera.fov;
@@ -42,6 +51,16 @@ export class CameraRig {
     this.tvIndex = -1;
   }
 
+  /** fire a shake impulse; v ~0.05 (gear change) .. 0.6 (heavy wall hit) */
+  addTrauma(v) {
+    this.trauma = Math.min(1, this.trauma + v);
+  }
+
+  /** continuous vibration for this frame: kerbs ~0.5, grass ~0.8, engine idle ~0.03 */
+  setVibe(v) {
+    this.vibe = Math.max(0, Math.min(1, v));
+  }
+
   next() {
     const i = MODES.indexOf(this.mode);
     this.setMode(MODES[(i + 1) % MODES.length]);
@@ -63,7 +82,9 @@ export class CameraRig {
       );
       const k = 1 - Math.pow(0.0016, dt);
       this.pos.lerp(want, k);
-      const lookAhead = new THREE.Vector3(p.x + fx * 9, p.y + 1.15, p.z + fz * 9);
+      // aim between where the car points and where the road goes, so corners read early
+      const lead = this._lead(veh, p, 13, 0.45);
+      const lookAhead = this._n.set(p.x + lead.x * 13, p.y + 1.15, p.z + lead.z * 13);
       this.look.lerp(lookAhead, 1 - Math.pow(0.0008, dt));
       cam.position.copy(this.pos);
       cam.lookAt(this.look);
@@ -73,9 +94,13 @@ export class CameraRig {
       const want = new THREE.Vector3(p.x + fx * -0.15, p.y + up, p.z + fz * -0.15);
       this.pos.lerp(want, 1 - Math.pow(0.0001, dt));
       cam.position.copy(this.pos);
-      const look = new THREE.Vector3(p.x + fx * 22, p.y + up * 0.92 + 0.25, p.z + fz * 22);
-      cam.lookAt(look);
-      cam.rotateZ(-veh.yawRate * 0.018);
+      // look down the road rather than down the nose: 62 % track tangent, 38 % heading
+      const lead = this._lead(veh, p, 30, 0.62);
+      const wantLook = this._n.set(p.x + lead.x * 26, p.y + 1.72, p.z + lead.z * 26);
+      if (!this.hasLook || this.mode !== this.lastMode) this.cockLook.copy(wantLook);
+      else this.cockLook.lerp(wantLook, 1 - Math.exp(-8 * dt));
+      cam.lookAt(this.cockLook);
+      cam.rotateZ(-veh.yawRate * 0.022);
       this.setFov(72 + speedNorm * 6, dt);
     } else if (this.mode === 'tv') {
       this.tvTimer += dt;
@@ -123,10 +148,54 @@ export class CameraRig {
       this.setFov(52, dt);
     }
 
+    this.lastMode = this.mode;
+    this.hasLook = true;
+    this._applyShake(dt);
+
     // keep the camera above the ground
     const ground = this.track.posAt(this.track.nearest(cam.position.x, cam.position.z).s, 0, 0).y;
     if (cam.position.y < ground + 0.4 && this.mode !== 'cockpit') cam.position.y = ground + 0.4;
     cam.updateProjectionMatrix();
+  }
+
+  /** unit direction that blends the car's heading with the tangent of the road ahead,
+   *  clamped to `maxDev` radians off the nose so a spin never whips the view sideways */
+  _lead(veh, p, ahead, mix, maxDev = 0.65) {
+    const L = this.track.L;
+    const sAhead = (veh.trackS + ahead) % L;
+    const lat = Math.max(-5, Math.min(5, (veh.lateral || 0) * 0.5));
+    const tp = this.track.posAt(sAhead, lat, 0);
+    let tx = tp.x - p.x, tz = tp.z - p.z;
+    const tl = Math.hypot(tx, tz) || 1;
+    tx /= tl; tz /= tl;
+    const h = veh.h;
+    let bx = Math.cos(h) * (1 - mix) + tx * mix;
+    let bz = Math.sin(h) * (1 - mix) + tz * mix;
+    const bl = Math.hypot(bx, bz) || 1;
+    const ang = Math.atan2(bz / bl, bx / bl);
+    let dev = ang - h;
+    dev = Math.atan2(Math.sin(dev), Math.cos(dev));
+    const clamped = h + THREE.MathUtils.clamp(dev, -maxDev, maxDev);
+    return { x: Math.cos(clamped), z: Math.sin(clamped) };
+  }
+
+  /** trauma^2 shake plus continuous vibration, applied in camera space after the pose */
+  _applyShake(dt) {
+    const t = this.trauma, vib = this.vibe;
+    if (t <= 0.001 && vib <= 0.001) { this.trauma = 0; this.shake = 0; return; }
+    this.shakeT += dt;
+    const time = this.shakeT;
+    const n = (x) => Math.sin(x) * 0.55 + Math.sin(x * 2.37 + 1.7) * 0.3 + Math.sin(x * 5.11 + 4.2) * 0.15;
+    const s = t * t;
+    const amp = s * 0.40 + vib * 0.045;
+    const cam = this.cam;
+    this._right.set(1, 0, 0).applyQuaternion(cam.quaternion);
+    this._up.set(0, 1, 0).applyQuaternion(cam.quaternion);
+    cam.position.addScaledVector(this._right, n(time * 25.0) * amp * 0.55);
+    cam.position.addScaledVector(this._up, n(time * 25.0 + 37.1) * amp * 0.75);
+    cam.rotateZ(n(time * 19.0 + 91.3) * 0.022 * (s + vib * 0.35));
+    this.shake = amp;
+    this.trauma = Math.max(0, t - dt / 1.5);   // fully decays in 1.5 s from a full hit
   }
 
   setFov(target, dt) {
