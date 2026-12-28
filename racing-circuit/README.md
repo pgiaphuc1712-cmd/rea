@@ -9,6 +9,22 @@ self-contained HTML file**.
 
 ---
 
+## Onboard film
+
+[`video/vesper-onboard-5laps.mp4`](video/vesper-onboard-5laps.mp4) — 38 s, 1280×720, 24 fps, H.264 + AAC.
+
+A five-lap time attack from the cockpit of the Vesper (driver **R. VESPER**) during a solo run at golden
+hour: 2.5 s title card, 32 s of onboard driving (one 6 s segment per lap, cut from a continuous autodrive
+stint), 4 s end card with the best lap — **1:39.758** — and every lap time.
+
+The picture is a real capture of the app, not a mock-up: frames come out of `gl.readPixels` at 12 fps,
+are motion-interpolated to 24 fps, then get the broadcast HUD (lap/time/last/best, speed, gear, pedal
+bars, minimap), a vignette and film grain burned in on the way out. The sound is synthesised from the
+same telemetry — an 18-harmonic engine note driven by rpm and throttle, gear-change dips and clacks,
+tyre scrub from lateral load, kerb rumble, wind and road noise.
+
+---
+
 ## Quick start
 
 ```bash
@@ -161,7 +177,8 @@ racing-circuit/
 │   ├── main.js        wiring, input, composer, quality presets, debug API
 │   └── index.html     start screen, overlay, HUD markup, fonts
 ├── dist/index.html    build output (self-contained, ~12 MB)
-└── shots/             captured frames
+├── shots/             captured frames
+└── video/             rendered onboard films
 ```
 
 ### URL parameters

@@ -27,6 +27,7 @@ const QUALITY = {
 let qName = (params.get('q') || 'high').toLowerCase();
 if (!QUALITY[qName]) qName = 'high';
 let Q = QUALITY[qName];
+if (params.get('post') === '1') Q = { ...Q, post: true };   // force the film chain on any preset
 const preset = params.get('t') || 'golden';
 const autostart = params.get('autostart') === '1';
 const still = params.get('still') === '1';
@@ -35,10 +36,16 @@ const freeCam = params.get('free') === '1';
 const noRender = params.get('norender') === '1';
 const warp = Number(params.get('warp') || 0);
 const autodrive = params.get('autodrive') === '1';
+const raceLaps = Math.min(99, Math.max(1, parseInt(params.get('laps') || '3', 10) || 3));
+const driverName = params.get('driver');
 
 /* ------------------------------------------------------------------ render */
 const canvas = document.getElementById('view');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: !Q.post, powerPreference: 'high-performance', stencil: false });
+const vidMode = params.get('vid') === '1';   // frame-capture mode: cheap readback, no MSAA
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: !Q.post && !vidMode, powerPreference: 'high-performance', stencil: false,
+  preserveDrawingBuffer: vidMode,
+});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, Q.pr));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
@@ -186,7 +193,8 @@ async function boot() {
     cockpitOverlay = overlay;
   }
 
-  race = new Race(track, racers, { laps: 3 });
+  if (driverName) player.name = driverName;
+  race = new Race(track, racers, { laps: raceLaps });
   rig.wide = !autostart;
   rig.setMode('cine');
   rig.snapCine(player.veh);
@@ -523,8 +531,10 @@ window.__app = {
   pause: (on) => { paused = on; },
   go: () => { if (race) race.release(); },
   sync: () => { syncCars(); },
+  draw: () => { render(); },
   get race() { return race; }, get player() { return player; }, get rig() { return rig; },
   get scene() { return scene; }, track, camera, renderer, startRace, THREE,
-  get world() { return world; }, get terrain() { return terrain; },
+  get world() { return world; }, get terrain() { return terrain; }, get composer() { return composer; },
+  get hud() { return hud; }, get audio() { return audio; },
   setCam: (m) => rig.setMode(m),
 };
