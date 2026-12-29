@@ -24,11 +24,11 @@ same telemetry — an 18-harmonic engine note driven by rpm and throttle, gear-c
 tyre scrub from lateral load, kerb rumble, wind and road noise.
 
 
-[`video/vesper-time-attack-lap1.mp4`](video/vesper-time-attack-lap1.mp4) — 1:47, 1280×720, 24 fps, H.264 + AAC.
+[`video/vesper-time-attack-2laps.mp4`](video/vesper-time-attack-2laps.mp4) — 3:32, 1280×720, 24 fps, H.264 + AAC.
 
 The Vesper K-04 II from the [Car Design Studio](../car-design-studio-re/projects/Vesper-K04-II-Archive.md)
-livery and geometry, driven from the grid and through one complete flying lap of Villa Regalia
-(**1:39.758**), captured from the cockpit. Same pipeline as the five-lap reel: raw `gl.readPixels`
+livery and geometry, driven from the grid and through two complete flying laps of Villa Regalia
+(**1:39.758**, then 1:42.292), captured from the cockpit. Same pipeline as the five-lap reel: raw `gl.readPixels`
 captures at 6 fps, motion-interpolated to 24 fps, upscaled, HUD/vignette/grain burned in, audio
 synthesised from telemetry.
 
