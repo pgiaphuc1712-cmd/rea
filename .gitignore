@@ -83,3 +83,8 @@ website/.i18n-*/
 .impeccable/
 PRODUCT.md
 DESIGN.md
+
+# LUMEN game design docs are committed with the game
+!/DESIGN.md
+# Automated playtest artifacts (screenshots, logs)
+/lumen/test-artifacts/

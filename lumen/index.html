@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LUMEN — Keeper of the Drowned Light</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="objective-panel">
+        <div id="objective-text">Rekindle the three braziers</div>
+        <div id="brazier-pips">
+          <span class="pip" data-index="0"></span>
+          <span class="pip" data-index="1"></span>
+          <span class="pip" data-index="2"></span>
+        </div>
+      </div>
+      <div id="dawn-panel" class="hidden">
+        <div class="meter-label">DAWN</div>
+        <div class="meter"><div id="dawn-fill" class="meter-fill dawn"></div></div>
+      </div>
+      <div id="glow-panel">
+        <div class="meter-label">GLOW</div>
+        <div class="meter"><div id="glow-fill" class="meter-fill glow"></div></div>
+      </div>
+      <div id="carry-indicator" class="hidden">Carrying a mote</div>
+      <div id="prompt" class="hidden"></div>
+      <div id="toast" class="hidden"></div>
+      <div id="hint-bar">WASD move · Shift dash · Drag to look · Esc pause</div>
+    </div>
+
+    <div id="damage-flash"></div>
+    <div id="fade-overlay"></div>
+
+    <div id="title-screen" class="overlay">
+      <div class="overlay-inner title-inner">
+        <div class="title-mark">✦</div>
+        <h1 class="game-title">LUMEN</h1>
+        <p class="game-subtitle">Keeper of the Drowned Light</p>
+        <div class="menu">
+          <button id="btn-play" class="menu-button primary">Play</button>
+          <button id="btn-controls" class="menu-button">Controls</button>
+          <button id="btn-settings-title" class="menu-button">Settings</button>
+        </div>
+        <p class="title-hint">A 3–5 minute journey through the drowned shrine. Best with sound.</p>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="overlay-inner">
+        <h2 class="panel-title">Paused</h2>
+        <div class="menu">
+          <button id="btn-resume" class="menu-button primary">Resume</button>
+          <button id="btn-restart-pause" class="menu-button">Restart run</button>
+          <button id="btn-settings-pause" class="menu-button">Settings</button>
+          <button id="btn-title-pause" class="menu-button">Title screen</button>
+        </div>
+        <div class="key-list">
+          <span><b>WASD</b> move</span>
+          <span><b>Shift / Space</b> light dash</span>
+          <span><b>Drag / Q E</b> camera</span>
+          <span><b>Wheel</b> zoom</span>
+          <span><b>M</b> mute</span>
+          <span><b>Esc</b> pause</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="win-screen" class="overlay hidden">
+      <div class="overlay-inner">
+        <div class="title-mark">✦</div>
+        <h2 class="panel-title win-title">Dawn breaks</h2>
+        <p class="win-subtitle">The bell tolls. The shrine remembers the light.</p>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Time</span><span id="stat-time" class="stat-value">0:00</span></div>
+          <div class="stat"><span class="stat-label">Shadows banished</span><span id="stat-banished" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Fades</span><span id="stat-fades" class="stat-value">0</span></div>
+        </div>
+        <div class="menu">
+          <button id="btn-again" class="menu-button primary">Play again</button>
+          <button id="btn-title-win" class="menu-button">Title screen</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="controls-screen" class="overlay hidden">
+      <div class="overlay-inner">
+        <h2 class="panel-title">Controls</h2>
+        <div class="key-list wide">
+          <span><b>W A S D</b> / arrows — glide through the shrine</span>
+          <span><b>Shift</b> or <b>Space</b> — light dash: costs 18 glow, destroys nearby shadows</span>
+          <span><b>Mouse drag</b> or <b>Q</b> / <b>E</b> — orbit the camera</span>
+          <span><b>Mouse wheel</b> — zoom</span>
+          <span><b>Walk into a mote</b> — carry it to a cold brazier</span>
+          <span><b>Esc</b> — pause · <b>M</b> — mute</span>
+        </div>
+        <p class="panel-note">Glow refills on its own, and faster beside a lit brazier. At zero glow you fade and reform at the last light you kindled.</p>
+        <div class="menu">
+          <button id="btn-controls-back" class="menu-button primary">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-screen" class="overlay hidden">
+      <div class="overlay-inner">
+        <h2 class="panel-title">Settings</h2>
+        <div class="settings-grid">
+          <label for="set-master">Master volume</label>
+          <input id="set-master" type="range" min="0" max="1" step="0.05" />
+          <label for="set-music">Music</label>
+          <input id="set-music" type="range" min="0" max="1" step="0.05" />
+          <label for="set-sfx">Effects</label>
+          <input id="set-sfx" type="range" min="0" max="1" step="0.05" />
+          <label for="set-sensitivity">Camera sensitivity</label>
+          <input id="set-sensitivity" type="range" min="0.3" max="2.5" step="0.1" />
+          <label for="set-quality">Visual quality</label>
+          <select id="set-quality">
+            <option value="auto">Auto</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <p id="settings-note" class="panel-note"></p>
+        <div class="menu">
+          <button id="btn-settings-back" class="menu-button primary">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
